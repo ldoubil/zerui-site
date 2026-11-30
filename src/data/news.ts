@@ -30,6 +30,73 @@ export interface NewsPost {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: 'canopy-lift-strut',
+    date: '2026-12-05',
+    tagZh: '工艺',
+    tagEn: 'Craft',
+    titleZh: '顶棚是靠什么撑起来的',
+    titleEn: 'What Holds the Canopy Up',
+    summaryZh:
+      '顶棚不是靠人推的。撑起它的，是舱内的一根电动推杆——开关一开，慢慢升起，到位停住。',
+    summaryEn:
+      'The canopy is not pushed up by hand. An electric strut inside the pod does the lifting — press the switch, and it rises slowly and stops in place.',
+    bodyZh: [
+      '买家问得最多的，除了价格，就是顶棚：这么大一片，是怎么打开的，靠人推吗？',
+      '不是人推的。顶棚靠电动推杆撑起来，就是照片里这根。开关一开，推杆慢慢把顶棚顶上去，到位停住；合上的时候再收回来。',
+      '推杆装在舱体里面，不淋雨、不晒太阳。顶棚合紧之后，能挡雨防尘，舱可以一直放在户外。',
+      '拍这张照片时，炉具旋钮上的保护膜还没撕。每台舱出厂前，推杆的升降都要再试一遍：顺不顺、有没有异响，试过才装箱。',
+    ],
+    bodyEn: [
+      'Apart from price, the canopy is what buyers ask about most: a panel that big — how does it open? Do you push it up by hand?',
+      "You don't. The canopy is lifted by an electric strut — the one in this photo. Press the switch and the strut raises the canopy slowly and stops in place; closing brings it back down.",
+      'The strut sits inside the pod, out of the rain and sun. With the canopy closed tight, the worktop and equipment inside stay dry and dust-free, and the pod can live outdoors.',
+      'When this photo was taken, the protective film was still on the grill knobs. Before any pod is crated, we run the strut up and down once more — checking it moves smoothly and quietly.',
+    ],
+    image: '/news-copper-lift.jpg',
+    imageAltZh: '顶棚电动推杆特写，就是它把顶棚撑起来',
+    imageAltEn: 'Close-up of the electric lift strut that raises the canopy',
+    related: [
+      { href: '/product/copper-studio/', zh: 'Copper Studio 铜色厨房舱', en: 'The Copper Studio pod' },
+      { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/custom/', zh: '定制与 OEM', en: 'Custom & OEM' },
+    ],
+  },
+  {
+    slug: 'mirror-pod-at-night',
+    date: '2026-12-03',
+    tagZh: '产品',
+    tagEn: 'Product',
+    titleZh: '镜面舱的夜晚',
+    titleEn: 'The Mirror Pod at Night',
+    summaryZh:
+      '镜面款的外壳是抛光不锈钢，白天照人影，晚上照院子。这组照片是前几天晚上在厂里院子里拍的。',
+    summaryEn:
+      'The mirror model has a polished stainless steel shell — it reflects people by day and the yard by night. These photos were taken in our factory yard a few nights ago.',
+    bodyZh: [
+      '这台是镜面款，外壳是抛光不锈钢。白天能照出人影，晚上开灯之后，照出来的是院子和篝火。',
+      '照片是前几天晚上在厂里院子里拍的。顶棚打开、灯带开着，这一台上装的是烤炉加披萨炉的组合，设备可以按需要搭配。',
+      '镜面这种表面，除了好看，也好打理：不锈钢不怕晒、不怕淋，脏了一擦就干净。放在院子、营地或者度假村里，它照着周围的环境，不抢景。',
+      '五个款式里，镜面是最出片的一个。',
+    ],
+    bodyEn: [
+      'This is the mirror model, with a polished stainless steel shell. In the daytime it reflects whoever walks past; at night, with the lights on, it reflects the yard and the bonfire.',
+      'The photos were taken a few nights ago in our factory yard. Canopy open, light strips on — this unit is fitted with a grill and a pizza oven together; the equipment can be combined to suit.',
+      'A mirror finish is easy to live with, apart from how it looks: stainless steel does not mind sun or rain, and it wipes clean. In a garden, at a campsite or a resort, it reflects its surroundings instead of standing out.',
+      'Of our five models, the mirror is the one that photographs best.',
+    ],
+    image: '/news-mirror-night.jpg',
+    imageAltZh: '镜面厨房舱在夜里，镜面外壳映着院子的灯光',
+    imageAltEn: 'The mirror kitchen pod at night, its polished shell reflecting the yard lights',
+    gallery: [
+      { src: '/news-barbecue-fire.jpg', altZh: '镜面舱旁边的篝火，镜面外壳映着火光', altEn: 'Bonfire beside the mirror pod, firelight reflected in its shell' },
+    ],
+    related: [
+      { href: '/product/mirror-edition/', zh: 'Mirror Edition 镜面厨房舱', en: 'The Mirror Edition pod' },
+      { href: '/products/', zh: '产品系列', en: 'The product range' },
+      { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
+    ],
+  },
+  {
     slug: 'complete-outdoor-kitchen-one-unit',
     date: '2026-12-01',
     tagZh: '产品',
