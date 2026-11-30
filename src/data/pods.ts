@@ -208,7 +208,7 @@ export const pods: Pod[] = [
       'Ordering starts with a single unit. Share your destination port and installation plans, and the packed dimensions and packed weight are listed above, and we will confirm a container loading plan with your quotation, together with the site preparation your configuration needs — a level foundation, water and drainage points, and the electrical or gas supply.',
       'Dealers can start with one Lumière unit as a showroom display and build a regional range around it; project buyers can repeat the same configuration across multiple sites with identical fit and finish.',
     ],
-    related: ['obsidian', 'copper-studio', 'chef-edition'],
+    related: ['copper-studio', 'chef-edition', 'mirror-edition'],
   },
   {
     slug: 'copper-studio',
@@ -304,7 +304,7 @@ export const pods: Pod[] = [
       'Ordering starts with a single unit. Share your destination port and installation plans, and we will confirm packed dimensions, gross weight and a container loading plan with your quotation, together with the site preparation your configuration needs — a level foundation, water and drainage points, and the electrical or gas supply.',
       'Dealers can start with one Copper Studio unit as a showroom display and build a regional range around it; project buyers can repeat the same configuration across multiple sites with identical fit and finish.',
     ],
-    related: ['obsidian', 'lumiere', 'chef-edition'],
+    related: ['chef-edition', 'mirror-edition', 'obsidian'],
   },
   {
     slug: 'chef-edition',
@@ -400,7 +400,7 @@ export const pods: Pod[] = [
       'Ordering starts with a single unit. Share your destination port and installation plans, and the packed dimensions and packed weight are listed above, and we will confirm a container loading plan with your quotation, together with the site preparation your configuration needs — a level foundation, water and drainage points, and the electrical or gas supply.',
       'Dealers can start with one Chef Edition unit as a showroom display and build a regional range around it; project buyers can repeat the same configuration across multiple sites with identical fit and finish.',
     ],
-    related: ['obsidian', 'lumiere', 'copper-studio'],
+    related: ['mirror-edition', 'obsidian', 'lumiere'],
   },
   {
     slug: 'mirror-edition',

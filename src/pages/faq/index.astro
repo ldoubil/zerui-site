@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
-import { faqGroups } from '../../data/faq';
+import { faqGroups, faqLinks } from '../../data/faq';
 import { SITE } from '../../data/site';
 
 const total = faqGroups.reduce((sum, group) => sum + group.items.length, 0);
@@ -73,6 +73,14 @@ const faqPage = {
                       <span data-en={item.q.en}>{item.q.zh}</span>
                     </h3>
                     <p class="faq-a" data-en={item.a.en}>{item.a.zh}</p>
+                    {faqLinks[item.id] && (
+                      <p class="faq-more">
+                        <a href={faqLinks[item.id].href}>
+                          <span data-en={faqLinks[item.id].en}>{faqLinks[item.id].zh}</span>
+                          {' →'}
+                        </a>
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
@@ -96,3 +104,14 @@ const faqPage = {
     </div>
   </section>
 </Layout>
+
+<style>
+  .faq-more {
+    margin: 10px 0 0;
+    font-size: 14px;
+  }
+  .faq-more a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

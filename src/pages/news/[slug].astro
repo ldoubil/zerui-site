@@ -100,6 +100,24 @@ const jsonLd = [
             </p>
           ))
         }
+        {
+          post.related && post.related.length > 0 && (
+            <aside class="article-related">
+              <h2 class="article-related-title" data-en="Related pages">
+                相关页面
+              </h2>
+              <ul>
+                {post.related.map((link) => (
+                  <li>
+                    <a href={link.href} data-en={link.en}>
+                      {link.zh}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )
+        }
       </div>
     </div>
   </section>
@@ -198,6 +216,27 @@ const jsonLd = [
     margin: 0 0 26px;
     font-size: 36px;
     line-height: 1.25;
+  }
+  .article-related {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line, #e3e1dc);
+  }
+  .article-related-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+  }
+  .article-related ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .article-related li {
+    margin: 8px 0;
+  }
+  .article-related a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .article-figure {
     margin: 0 0 26px;

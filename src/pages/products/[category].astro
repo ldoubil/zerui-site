@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+const otherCategories = categories.filter((c) => c.slug !== item.slug);
 
 // 只用于 head 的 meta description，避免为压长度而改动正文 intro
 const META_DESC_EN = {
@@ -189,6 +190,30 @@ const head = HEAD[item.slug] ?? {
 
   <section class="section section--tight">
     <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="PRODUCT LINES">产品线</p>
+          <h2 class="section-title" data-en="Other product lines.">其他产品线。</h2>
+        </div>
+        <a class="section-link" href="/products/" data-en="Kitchen pods">
+          厨房舱系列
+        </a>
+      </div>
+      <nav class="cat-links" aria-label="其他产品线">
+        {
+          otherCategories.map((c) => (
+            <a class="cat-link" href={`/products/${c.slug}/`}>
+              <span data-en={c.titleEn}>{c.titleZh}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
       <InquiryCard
         eyebrowZh="THIS FORM"
         eyebrowEn="THIS FORM"
@@ -200,3 +225,22 @@ const head = HEAD[item.slug] ?? {
     </div>
   </section>
 </Layout>
+
+<style>
+  .cat-links {
+    display: grid;
+    gap: 0;
+  }
+  .cat-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 2px;
+    border-top: 1px solid var(--line, #e3e1dc);
+    font-size: 17px;
+  }
+  .cat-links .cat-link:last-child {
+    border-bottom: 1px solid var(--line, #e3e1dc);
+  }
+</style>

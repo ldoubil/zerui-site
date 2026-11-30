@@ -1,6 +1,6 @@
 ---
 import logo from '../assets/brand/logo.svg';
-import { SITE, navItems } from '../data/site';
+import { SITE, navItems, categories } from '../data/site';
 
 const year = new Date().getFullYear();
 const siteNav = navItems.filter((item) => item.href !== '/contact/');
@@ -29,6 +29,25 @@ const siteNav = navItems.filter((item) => item.href !== '/contact/');
         >
           山东临沂 · 2,000 平方米工厂 · 2019 年成立
         </p>
+        <p class="footer-factory">
+          <a
+            href="https://www.facebook.com/profile.php?id=61597095447164"
+            target="_blank"
+            rel="noopener">Facebook</a
+          >
+          <span aria-hidden="true">·</span>
+          <a href="https://www.instagram.com/zeruioutdoor/" target="_blank" rel="noopener"
+            >Instagram</a
+          >
+          <span aria-hidden="true">·</span>
+          <a href="https://www.threads.net/@zeruioutdoor" target="_blank" rel="noopener">Threads</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.youtube.com/@zeruioutdoor" target="_blank" rel="noopener">YouTube</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/zeruioutdoor/" target="_blank" rel="noopener"
+            >LinkedIn</a
+          >
+        </p>
       </div>
 
       <div class="footer-col">
@@ -39,6 +58,19 @@ const siteNav = navItems.filter((item) => item.href !== '/contact/');
               <li>
                 <a href={item.href} data-en={item.en}>
                   {item.zh}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 data-en="Product lines">产品线</h3>
+        <ul>
+          <li><a href="/products/" data-en="Kitchen pods">厨房舱系列</a></li>
+          {
+            categories.map((item) => (
+              <li>
+                <a href={`/products/${item.slug}/`} data-en={item.titleEn}>
+                  {item.titleZh}
                 </a>
               </li>
             ))

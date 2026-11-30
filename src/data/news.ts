@@ -22,6 +22,8 @@ export interface NewsPost {
   image?: string;
   imageAltZh?: string;
   imageAltEn?: string;
+  /** 文末「相关页面」内链：产品页会反向链回引用它的动态 */
+  related?: { href: string; zh: string; en: string }[];
 }
 
 export const newsPosts: NewsPost[] = [
@@ -51,6 +53,11 @@ export const newsPosts: NewsPost[] = [
     image: '/canopy-pod.jpg',
     imageAltZh: '带顶棚的户外厨房舱整机，停放在工厂院内',
     imageAltEn: 'Complete canopy outdoor kitchen pod standing in the factory yard',
+    related: [
+      { href: '/product/obsidian/', zh: 'Obsidian 户外厨房舱', en: 'The Obsidian kitchen pod' },
+      { href: '/resources/installation/', zh: '安装前准备', en: 'Installation preparation' },
+      { href: '/custom/', zh: '定制与 OEM', en: 'Custom & OEM' },
+    ],
   },
   {
     slug: 'canopy-pod-factory-video',
@@ -75,6 +82,11 @@ export const newsPosts: NewsPost[] = [
       'Every pod is plumbed and wired on the factory floor and checked before crating, so installation on site is mainly positioning and connection. This unit stands 2.3 m high, with widths from 2.25 m to 3.5 m depending on the layout.',
       'The same video is on our Facebook Page and Instagram (@zeruioutdoor). If you would like this pod configured for your market — grill type, voltage, layout — send us your site size on WhatsApp and we will reply with a configuration and a quote.',
     ],
+    related: [
+      { href: '/product/obsidian/', zh: 'Obsidian 户外厨房舱', en: 'The Obsidian kitchen pod' },
+      { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/resources/installation/', zh: '安装前准备', en: 'Installation preparation' },
+    ],
   },
   {
     slug: 'website-live',
@@ -98,6 +110,11 @@ export const newsPosts: NewsPost[] = [
       'The guides and FAQ sections answer the questions buyers ask us most: minimum order (one unit), production time (about 20 days for a standard build), export packing, and how custom sizes and OEM branding work.',
       'ZERUI is a 2,000 m² factory in Linyi, Shandong, building outdoor kitchens since 2019. Everything on this site is made by us — there is no trading company in between.',
       'This News section is where we will post production updates, new models and shipments from now on. For a quote, message us on WhatsApp or through the contact page.',
+    ],
+    related: [
+      { href: '/products/', zh: '产品系列', en: 'The product range' },
+      { href: '/guides/', zh: '采购指南', en: 'Buying guides' },
+      { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
     ],
   },
 ];
