@@ -18,6 +18,7 @@ export const navItems = [
   { href: '/projects/', zh: '经销商', en: 'Dealer Program' },
   { href: '/factory/', zh: '工厂', en: 'Factory' },
   { href: '/guides/', zh: '指南', en: 'Buying Guide' },
+  { href: '/news/', zh: '动态', en: 'News' },
   { href: '/about/', zh: '关于', en: 'About' },
   { href: '/contact/', zh: '联系', en: 'Contact' },
 ];
