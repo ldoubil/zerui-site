@@ -82,6 +82,9 @@ export const newsPosts: NewsPost[] = [
       'Every pod is plumbed and wired on the factory floor and checked before crating, so installation on site is mainly positioning and connection. This unit stands 2.3 m high, with widths from 2.25 m to 3.5 m depending on the layout.',
       'The same video is on our Facebook Page and Instagram (@zeruioutdoor). If you would like this pod configured for your market — grill type, voltage, layout — send us your site size on WhatsApp and we will reply with a configuration and a quote.',
     ],
+    image: '/canopy-pod.jpg',
+    imageAltZh: '带顶棚的户外厨房舱整机，停放在工厂院内',
+    imageAltEn: 'Complete canopy outdoor kitchen pod standing in the factory yard',
     related: [
       { href: '/product/obsidian/', zh: 'Obsidian 户外厨房舱', en: 'The Obsidian kitchen pod' },
       { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
@@ -111,6 +114,9 @@ export const newsPosts: NewsPost[] = [
       'ZERUI is a 2,000 m² factory in Linyi, Shandong, building outdoor kitchens since 2019. Everything on this site is made by us — there is no trading company in between.',
       'This News section is where we will post production updates, new models and shipments from now on. For a quote, message us on WhatsApp or through the contact page.',
     ],
+    image: '/og-image.png',
+    imageAltZh: 'ZERUI 户外厨房舱',
+    imageAltEn: 'ZERUI outdoor kitchen pod',
     related: [
       { href: '/products/', zh: '产品系列', en: 'The product range' },
       { href: '/guides/', zh: '采购指南', en: 'Buying guides' },
