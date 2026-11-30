@@ -22,6 +22,8 @@ export interface NewsPost {
   image?: string;
   imageAltZh?: string;
   imageAltEn?: string;
+  /** 文末图集（可选）：正文之后、「相关页面」之前展示 */
+  gallery?: { src: string; altZh: string; altEn: string }[];
   /** 文末「相关页面」内链：产品页会反向链回引用它的动态 */
   related?: { href: string; zh: string; en: string }[];
 }
@@ -53,6 +55,10 @@ export const newsPosts: NewsPost[] = [
     image: '/canopy-pod.jpg',
     imageAltZh: '带顶棚的户外厨房舱整机，停放在工厂院内',
     imageAltEn: 'Complete canopy outdoor kitchen pod standing in the factory yard',
+    gallery: [
+      { src: '/news-obsidian-side.jpg', altZh: '黑色厨房舱侧面，顶棚打开，舱内设备一览', altEn: 'Side view of the black kitchen pod, canopy open, equipment visible inside' },
+      { src: '/news-obsidian-front.jpg', altZh: '黑色厨房舱正面，停放在厂门口', altEn: 'Front view of the black kitchen pod at the factory gate' },
+    ],
     related: [
       { href: '/product/obsidian/', zh: 'Obsidian 户外厨房舱', en: 'The Obsidian kitchen pod' },
       { href: '/resources/installation/', zh: '安装前准备', en: 'Installation preparation' },
@@ -85,6 +91,10 @@ export const newsPosts: NewsPost[] = [
     image: '/news-barbecue-night.jpg',
     imageAltZh: '夜晚，公司院子里的厨房舱亮着灯，篝火和烧烤正热闹',
     imageAltEn: 'A kitchen pod lit up in our yard at night, bonfire and barbecue in full swing',
+    gallery: [
+      { src: '/news-barbecue-trio.jpg', altZh: '三台厨房舱在夜里并排打开，灯带全开，前面生着篝火', altEn: 'Three kitchen pods open side by side at night, light strips on, bonfire in front' },
+      { src: '/news-barbecue-fire.jpg', altZh: '黑色舱与镜面舱之间，篝火烧得正旺', altEn: 'Bonfire burning between the black pod and the mirror pod' },
+    ],
     related: [
       { href: '/products/', zh: '产品系列', en: 'The product range' },
       { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
@@ -117,6 +127,10 @@ export const newsPosts: NewsPost[] = [
     image: '/news-copper-install.jpg',
     imageAltZh: '铜色厨房舱安装在客户办公楼外的院子里，秋树环绕，顶棚打开',
     imageAltEn: "Copper kitchen pod installed in the yard outside a customer's office building, canopy open among autumn trees",
+    gallery: [
+      { src: '/news-copper-closed.jpg', altZh: '铜色舱合拢的样子，工人正推着它移动位置，旁边是叉车', altEn: 'The copper pod closed up, being pushed into position by hand, forklift alongside' },
+      { src: '/news-copper-lift.jpg', altZh: '顶棚的电动推杆特写，就是它把顶棚撑起来', altEn: 'Close-up of the electric lift strut that raises the canopy' },
+    ],
     related: [
       { href: '/product/copper-studio/', zh: 'Copper Studio 铜色厨房舱', en: 'The Copper Studio pod' },
       { href: '/resources/installation/', zh: '安装前准备', en: 'Installation preparation' },

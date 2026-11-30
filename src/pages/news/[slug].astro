@@ -101,6 +101,23 @@ const jsonLd = [
           ))
         }
         {
+          post.gallery && post.gallery.length > 0 && (
+            <div class="article-gallery">
+              {post.gallery.map((item) => (
+                <figure class="article-figure">
+                  <img
+                    src={item.src}
+                    alt={item.altZh}
+                    data-alt-en={item.altEn}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ))}
+            </div>
+          )
+        }
+        {
           post.related && post.related.length > 0 && (
             <aside class="article-related">
               <h2 class="article-related-title" data-en="Related pages">
@@ -240,6 +257,12 @@ const jsonLd = [
   }
   .article-figure {
     margin: 0 0 26px;
+  }
+  .article-gallery {
+    margin-top: 26px;
+  }
+  .article-gallery .article-figure:last-child {
+    margin-bottom: 6px;
   }
   .article-figure img {
     display: block;
