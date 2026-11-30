@@ -17,6 +17,19 @@ function dateZh(iso: string) {
 }
 
 const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
+
+const siteOrigin = Astro.site ?? new URL('https://zeruioutdoor.com');
+const jsonLd = [
+  {
+    '@type': 'ItemList',
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: post.titleEn,
+      url: new URL(`/news/${post.slug}/`, siteOrigin).href,
+    })),
+  },
+];
 ---
 
 <Layout
@@ -26,14 +39,15 @@ const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
   titleEn="Company News & Updates | ZERUI"
   descZh="ZERUI 的生产进展、新款发布与出货记录：临沂工厂的实时动态。"
   descEn="Production updates, new models and shipments from ZERUI — news from our Linyi outdoor kitchen factory."
+  jsonLd={jsonLd}
 >
   <PageHero
     eyebrowZh="NEWS"
     eyebrowEn="NEWS"
     titleZh="公司动态"
     titleEn="News & Updates"
-    ledeZh="生产进展、新款与出货记录，都在这里发布。内容来自临沂工厂一线，不是转载。"
-    ledeEn="Production updates, new models and shipment records, posted here as they happen — direct from the factory floor in Linyi."
+    ledeZh="生产进展、新款与出货记录，都在这里发布。"
+    ledeEn="Production updates, new models and shipments — all posted here."
   />
 
   <section class="section">
@@ -42,6 +56,18 @@ const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
         {
           posts.map((post) => (
             <a class="news-card" href={`/news/${post.slug}/`}>
+              {
+                post.image && (
+                  <img
+                    class="news-thumb"
+                    src={post.image}
+                    alt={post.imageAltZh}
+                    data-alt-en={post.imageAltEn}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )
+              }
               <p class="news-meta">
                 <span class="news-tag" data-en={post.tagEn}>
                   {post.tagZh}
@@ -103,6 +129,14 @@ const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
   .news-card:hover {
     border-color: var(--ink, #14161a);
     transform: translateY(-2px);
+  }
+  .news-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
   }
   .news-meta {
     display: flex;

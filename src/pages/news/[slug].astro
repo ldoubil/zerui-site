@@ -38,9 +38,11 @@ const jsonLd = [
     headline: post.titleEn,
     description: post.summaryEn,
     datePublished: post.date,
+    dateModified: post.date,
     author: { '@type': 'Organization', name: 'ZERUI', url: siteOrigin.href },
     publisher: { '@id': `${siteOrigin.origin}/#organization` },
     mainEntityOfPage: pageUrl,
+    ...(post.image ? { image: [new URL(post.image, siteOrigin).href] } : {}),
   },
   {
     '@type': 'BreadcrumbList',
@@ -66,6 +68,7 @@ const jsonLd = [
   descZh={post.summaryZh}
   descEn={post.summaryEn}
   ogType="article"
+  ogImage={post.image ?? undefined}
   jsonLd={jsonLd}
 >
   <section class="section">
@@ -77,6 +80,19 @@ const jsonLd = [
           <time datetime={post.date} data-en={dateEn(post.date)}>{dateZh(post.date)}</time>
         </p>
         <h1 class="article-title" data-en={post.titleEn}>{post.titleZh}</h1>
+        {
+          post.image && (
+            <figure class="article-figure">
+              <img
+                src={post.image}
+                alt={post.imageAltZh}
+                data-alt-en={post.imageAltEn}
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          )
+        }
         {
           post.bodyZh.map((paragraph, index) => (
             <p class="article-p" data-en={post.bodyEn[index]}>
@@ -182,6 +198,15 @@ const jsonLd = [
     margin: 0 0 26px;
     font-size: 36px;
     line-height: 1.25;
+  }
+  .article-figure {
+    margin: 0 0 26px;
+  }
+  .article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
   }
   .article-p {
     margin: 0 0 18px;
