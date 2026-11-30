@@ -56,6 +56,18 @@ const jsonLd = [
         {
           posts.map((post) => (
             <a class="news-card" href={`/news/${post.slug}/`}>
+              {
+                post.image && (
+                  <img
+                    class="news-thumb"
+                    src={post.image}
+                    alt={post.imageAltZh}
+                    data-alt-en={post.imageAltEn}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )
+              }
               <p class="news-meta">
                 <span class="news-tag" data-en={post.tagEn}>
                   {post.tagZh}
@@ -117,6 +129,14 @@ const jsonLd = [
   .news-card:hover {
     border-color: var(--ink, #14161a);
     transform: translateY(-2px);
+  }
+  .news-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
   }
   .news-meta {
     display: flex;

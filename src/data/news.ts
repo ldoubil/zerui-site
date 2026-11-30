@@ -18,9 +18,40 @@ export interface NewsPost {
   summaryEn: string;
   bodyZh: string[];
   bodyEn: string[];
+  /** 可选配图：放在 public/ 下的图片路径，如 '/canopy-pod.jpg'；无图则不填 */
+  image?: string;
+  imageAltZh?: string;
+  imageAltEn?: string;
 }
 
 export const newsPosts: NewsPost[] = [
+  {
+    slug: 'complete-outdoor-kitchen-one-unit',
+    date: '2026-12-01',
+    tagZh: '产品',
+    tagEn: 'Product',
+    titleZh: '一台整机，就是一间完整的户外厨房',
+    titleEn: 'One Unit, One Whole Outdoor Kitchen — No Construction on Site',
+    summaryZh:
+      '不用打地基、砌筑，也不用多工种排队施工：整间厨房在工厂里做成一台整机，水电接通测试后再出厂，到场只需就位接通。',
+    summaryEn:
+      'No foundations, no masonry, no weeks of trades: the whole kitchen is built as one unit at our factory, plumbed and wired before it ships — on site it is just positioning and connection.',
+    bodyZh: [
+      '大多数户外厨房走的是慢路子：打地基、砌筑，然后水工、电工一个工种接一个工种，拖上好几周。这台舱走的是另一条路——整间厨房在我们工厂里做成一台整机，运到你场地时就已经是成品。',
+      '在这一个整体结构里：烧烤台、水槽、灶台、冰箱和储物，全在顶棚之下——顶棚打开做饭，合上罩住设备。水和电在工厂车间里就接通并测试过，所以到现场要做的只是把整机就位、接通接口。',
+      '整机高 2.3 米，宽度从 2.25 米到 3.5 米，有直排、L 型和岛台三种布局。尺寸、台面、设备和表面处理都在生产前用图纸确认；标准生产周期约 20 天，最低一台起订。',
+      '对经销商来说，这意味着展厅里摆的那台就是交付的产品——样品和货没有差距。对业主和工程项目来说，这意味着一次送货、一次上门安装，而且场地有变化时这间厨房还能整体移走。把你的场地尺寸通过 WhatsApp 发给我们，我们会给你推荐配置。',
+    ],
+    bodyEn: [
+      'Most outdoor kitchens are built the slow way: foundations, masonry, then plumbing and wiring trades one after another, over weeks. This pod takes the other route — the whole kitchen is built as one unit in our factory, and what arrives at your site is already finished.',
+      'Inside the single structure: a grill station, sink, hob, fridge and storage, under a canopy that opens for cooking and closes over the equipment. Water and power are connected and tested on our factory floor, so on site the work is just positioning the unit and hooking up the connections.',
+      'The unit stands 2.3 m high, with widths from 2.25 m to 3.5 m and straight, L-shaped or island layouts. Size, countertop, equipment and finish are confirmed on drawings before production; a standard build takes about 20 days, and the minimum order is one unit.',
+      'For dealers, that means the showroom piece is the product — no gap between sample and delivery. For homeowners and projects, it means one delivery, one installation visit, and a kitchen that can be moved if the site changes. Send us your site size on WhatsApp and we will suggest a configuration.',
+    ],
+    image: '/canopy-pod.jpg',
+    imageAltZh: '带顶棚的户外厨房舱整机，停放在工厂院内',
+    imageAltEn: 'Complete canopy outdoor kitchen pod standing in the factory yard',
+  },
   {
     slug: 'canopy-pod-factory-video',
     date: '2026-11-30',
