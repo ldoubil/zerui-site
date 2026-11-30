@@ -17,6 +17,19 @@ function dateZh(iso: string) {
 }
 
 const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
+
+const siteOrigin = Astro.site ?? new URL('https://zeruioutdoor.com');
+const jsonLd = [
+  {
+    '@type': 'ItemList',
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: post.titleEn,
+      url: new URL(`/news/${post.slug}/`, siteOrigin).href,
+    })),
+  },
+];
 ---
 
 <Layout
@@ -26,6 +39,7 @@ const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
   titleEn="Company News & Updates | ZERUI"
   descZh="ZERUI 的生产进展、新款发布与出货记录：临沂工厂的实时动态。"
   descEn="Production updates, new models and shipments from ZERUI — news from our Linyi outdoor kitchen factory."
+  jsonLd={jsonLd}
 >
   <PageHero
     eyebrowZh="NEWS"

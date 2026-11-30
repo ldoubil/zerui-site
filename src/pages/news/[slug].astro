@@ -38,6 +38,7 @@ const jsonLd = [
     headline: post.titleEn,
     description: post.summaryEn,
     datePublished: post.date,
+    dateModified: post.date,
     author: { '@type': 'Organization', name: 'ZERUI', url: siteOrigin.href },
     publisher: { '@id': `${siteOrigin.origin}/#organization` },
     mainEntityOfPage: pageUrl,

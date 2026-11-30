@@ -7,6 +7,21 @@ import { getHeroSources } from '../lib/hero-images';
 import { images } from '../lib/images';
 import { faqGroups } from '../data/faq';
 import { categories } from '../data/site';
+import { newsPosts } from '../data/news';
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function newsDateEn(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${MONTHS_EN[m - 1]} ${d}, ${y}`;
+}
+
+function newsDateZh(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${y} 年 ${m} 月 ${d} 日`;
+}
+
+const latestNews = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
 const { desktopAvif, mobileAvif } = await getHeroSources();
 
@@ -331,6 +346,34 @@ const coreFaq = faqGroups[0].items;
               </summary>
               <p class="acc-a" data-en={item.a.en}>{item.a.zh}</p>
             </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pale" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="NEWS">动态</p>
+          <h2 class="section-title" data-en="Latest from the factory.">工厂最新动态。</h2>
+        </div>
+        <a class="section-link" href="/news/" data-en="All news">全部动态</a>
+      </div>
+      <div class="principles">
+        {
+          latestNews.map((post) => (
+            <div class="principle">
+              <span class="step-no" data-en={newsDateEn(post.date)}>
+                {newsDateZh(post.date)}
+              </span>
+              <h3 data-en={post.titleEn}>{post.titleZh}</h3>
+              <p data-en={post.summaryEn}>{post.summaryZh}</p>
+              <a class="principle-link" href={`/news/${post.slug}/`} data-en="Read more">
+                阅读全文
+              </a>
+            </div>
           ))
         }
       </div>
