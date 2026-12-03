@@ -68,11 +68,18 @@ const jsonLd = [
     manufacturer: { '@type': 'Organization', name: 'ZERUI' },
     material: '304 stainless steel',
     url: pageUrl,
-    additionalProperty: pod.specs.map((spec) => ({
-      '@type': 'PropertyValue',
-      name: spec.labelEn,
-      value: spec.valueEn,
-    })),
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Minimum order quantity',
+        value: '1 unit',
+      },
+      ...pod.specs.map((spec) => ({
+        '@type': 'PropertyValue',
+        name: spec.labelEn,
+        value: spec.valueEn,
+      })),
+    ],
   },
   {
     '@type': 'BreadcrumbList',

@@ -31,7 +31,7 @@ export interface NewsPost {
 export const newsPosts: NewsPost[] = [
   {
     slug: 'canopy-lift-strut',
-    date: '2026-12-05',
+    date: '2026-11-30',
     tagZh: '工艺',
     tagEn: 'Craft',
     titleZh: '顶棚是靠什么撑起来的',

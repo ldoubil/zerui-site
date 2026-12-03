@@ -17,7 +17,7 @@ const ORIGIN = 'https://zeruioutdoor.com';
 const BUILD_TIME = new Date().toISOString();
 
 const EN_TITLES = {
-  '/': 'Outdoor Kitchen Pod Manufacturer | ZERUI',
+  '/': 'Stainless Steel Outdoor Kitchen Pod Manufacturer | ZERUI',
   '/about/': 'About ZERUI Outdoor Kitchen Manufacturer | ZERUI',
   '/contact/': 'Contact ZERUI: Request an Outdoor Kitchen Quote | ZERUI',
   '/custom/': 'Custom Outdoor Kitchen Manufacturing & OEM | ZERUI',
