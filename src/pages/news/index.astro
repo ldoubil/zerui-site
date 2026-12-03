@@ -115,7 +115,11 @@ const jsonLd = [
   .news-list {
     display: grid;
     gap: 20px;
-    max-width: 860px;
+  }
+  @media (min-width: 900px) {
+    .news-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .news-card {
     display: block;
@@ -133,7 +137,7 @@ const jsonLd = [
   .news-thumb {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     border-radius: 10px;
     margin-bottom: 18px;
