@@ -82,7 +82,7 @@ const jsonLd = [
         <h1 class="article-title" data-en={post.titleEn}>{post.titleZh}</h1>
         {
           post.image && (
-            <figure class="article-figure">
+            <figure class="article-figure article-figure--hero">
               <img
                 src={post.image}
                 alt={post.imageAltZh}
@@ -159,6 +159,18 @@ const jsonLd = [
           <div class="news-list">
             {others.map((item) => (
               <a class="news-card" href={`/news/${item.slug}/`}>
+                {
+                  item.image && (
+                    <img
+                      class="news-thumb"
+                      src={item.image}
+                      alt={item.imageAltZh}
+                      data-alt-en={item.imageAltEn}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )
+                }
                 <p class="news-meta">
                   <span class="news-tag" data-en={item.tagEn}>
                     {item.tagZh}
@@ -206,6 +218,7 @@ const jsonLd = [
 <style>
   .article {
     max-width: 760px;
+    margin: 0 auto;
   }
   .article-back {
     display: inline-block;
@@ -270,6 +283,10 @@ const jsonLd = [
     height: auto;
     border-radius: 14px;
   }
+  .article-figure--hero img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
   .article-p {
     margin: 0 0 18px;
     font-size: 17px;
@@ -278,7 +295,24 @@ const jsonLd = [
   .news-list {
     display: grid;
     gap: 20px;
-    max-width: 860px;
+  }
+  @media (min-width: 900px) {
+    .news-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1200px) {
+    .news-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .news-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
   }
   .news-card {
     display: block;

@@ -365,6 +365,18 @@ const coreFaq = faqGroups[0].items;
         {
           latestNews.map((post) => (
             <div class="principle">
+              {
+                post.image && (
+                  <img
+                    class="principle-thumb"
+                    src={post.image}
+                    alt={post.imageAltZh}
+                    data-alt-en={post.imageAltEn}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )
+              }
               <span class="step-no" data-en={newsDateEn(post.date)}>
                 {newsDateZh(post.date)}
               </span>
