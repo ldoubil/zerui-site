@@ -3,7 +3,7 @@ import logo from '../assets/brand/logo.svg';
 import { SITE, navItems, categories } from '../data/site';
 
 const year = new Date().getFullYear();
-const siteNav = navItems.filter((item) => item.href !== '/contact/');
+const siteNav = navItems;
 ---
 
 <footer class="site-footer">
@@ -102,7 +102,7 @@ const siteNav = navItems.filter((item) => item.href !== '/contact/');
             </a>
           </li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li><a href="/contact/" data-en="Contact page">联系页面</a></li>
+          <li><a href="/about/#contact" data-en="Contact">联系</a></li>
         </ul>
       </div>
     </div>

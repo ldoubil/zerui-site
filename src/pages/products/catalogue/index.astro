@@ -1,0 +1,112 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { rangeFamilies, containers, packModel } from '../../../data/range';
+import { configModels, featureDefs } from '../../../data/config';
+import '../../../styles/product-tools.css';
+
+const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
+const count40 = (m: { w: number; d: number; h: number }) => packModel(m, containers[0]).count;
+
+const CHIP_ORDER = ['actuator', 'wallCabinet', 'induction', 'hood', 'audio', 'fridge', 'liftingEyes'] as const;
+
+const chipsFor = (familyId: string, model: string) => {
+  const cfg = configModels.find((c) => c.id === `${familyId}-${model}`);
+  if (!cfg) return [];
+  const picks = CHIP_ORDER.map((key) => featureDefs.find((f) => f.key === key)).filter(
+    (f): f is NonNullable<typeof f> => Boolean(f) && cfg.include.includes(f!.key)
+  );
+  if (!picks.length) {
+    const base = featureDefs.find((f) => f.key === 'worktop');
+    return base ? [base] : [];
+  }
+  return picks.slice(0, 5);
+};
+---
+
+<Layout
+  path="/products/catalogue/"
+  current="/products/"
+  titleZh="完整目录 2026｜ZERUI 户外厨房"
+  titleEn="Full Catalogue 2026 | ZERUI Outdoor Kitchens"
+  descZh="ZERUI 2026 完整产品目录：四大系列、九款型号的尺寸、重量、装柜数与配置。"
+  descEn="The complete ZERUI 2026 catalogue: dimensions, weights, container counts and configurations for four families and nine models."
+>
+  <header class="tool-head">
+    <div class="wrap">
+      <div class="tool-crumb">
+        <a href="/products/" data-en="Products">商品</a>
+        <span class="sep">/</span>
+        <span data-en="Full catalogue">完整目录</span>
+        <span class="idx">02 / 05</span>
+      </div>
+      <div class="tool-head-row">
+        <h1 data-en="Full catalogue">完整目录</h1>
+        <p data-en="Nine models on one page: dimensions, packed weights, container counts and standard configuration.">
+          九款型号，一页看完：尺寸、包装重量、装柜数与标准配置。
+        </p>
+      </div>
+      <nav class="prod-subnav" aria-label="Product sections">
+        <a href="/products/" data-en="Overview">概览</a>
+        <a class="on" href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+        <a href="/products/configuration/" data-en="Configuration">配置差异</a>
+        <a href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
+        <a href="/products/loading/" data-en="Container loading">装柜方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="prod-section cat-page">
+    <div class="wrap">
+      {
+        rangeFamilies.map((f) => (
+          <section class="cat-family" id={f.id}>
+            <header class="cat-head">
+              <div class="cat-media">
+                <img
+                  src={f.image}
+                  alt={`${f.nameZh}户外厨房`}
+                  data-alt-en={`ZERUI ${f.nameEn} outdoor kitchen`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div>
+                <span class="prod-no">FAMILY {f.no}</span>
+                <h2 data-en={f.nameEn}>{f.nameZh}</h2>
+                <p class="cat-tag" data-en={f.tagEn}>{f.tagZh}</p>
+                <span class="cat-from">
+                  {money(f.from)} <span data-en="from">起</span>
+                </span>
+              </div>
+            </header>
+
+            <div class="cat-models">
+              {f.models.map((m) => (
+                <article class="cat-model">
+                  <div class="cat-model-top">
+                    <h3>{m.model}</h3>
+                    <span class="cat-price">{money(m.price)}</span>
+                  </div>
+                  <div class="cat-specs">
+                    <span>{m.size}</span>
+                    <span>{m.weight.toLocaleString('en-US')} kg</span>
+                    <span>40HQ · {count40(m)} <span data-en="units">台</span></span>
+                  </div>
+                  <div class="cat-chips">
+                    {chipsFor(f.id, m.model).map((c) => (
+                      <span data-en={c.en}>{c.zh}</span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+
+      <p class="specs-note" data-en="Prices are in USD and exclude tax and freight. Source: ZERUI Catalogue 2026.">
+        价格为 USD，不含税费与运费。数据来源：泽锐 2026 产品目录。
+      </p>
+    </div>
+  </section>
+</Layout>

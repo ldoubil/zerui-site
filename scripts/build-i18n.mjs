@@ -18,10 +18,8 @@ const BUILD_TIME = new Date().toISOString();
 
 const EN_TITLES = {
   '/': 'Stainless Steel Outdoor Kitchen Pod Manufacturer | ZERUI',
-  '/about/': 'About ZERUI Outdoor Kitchen Manufacturer | ZERUI',
-  '/contact/': 'Contact ZERUI: Request an Outdoor Kitchen Quote | ZERUI',
-  '/custom/': 'Custom Outdoor Kitchen Manufacturing & OEM | ZERUI',
-  '/factory/': 'Outdoor Kitchen Factory in China | ZERUI',
+  '/about/': 'About ZERUI: Factory, Manufacturing & Contact | ZERUI',
+  '/custom/': 'Custom, OEM & Dealer Program | ZERUI',
   '/faq/': 'Outdoor Kitchen FAQ: MOQ, Shipping & Certification | ZERUI',
   '/guides/': 'Outdoor Kitchen Buying & Installation Guide | ZERUI',
   '/news/': 'Outdoor Kitchen News & Factory Updates | ZERUI',
@@ -37,7 +35,6 @@ const EN_TITLES = {
   '/products/grills/': 'Outdoor Grill Manufacturer: Built-In & Freestanding | ZERUI',
   '/products/islands/': 'Outdoor Kitchen Islands Manufacturer | ZERUI',
   '/products/modular/': 'Modular Outdoor Kitchen Systems | ZERUI',
-  '/projects/': 'Outdoor Kitchen Dealer & Distributor Program | ZERUI',
   '/case-studies/': 'Outdoor Kitchen Project Case Studies | ZERUI',
   '/resources/': 'Buyer Resources: Compliance, Shipping & Installation | ZERUI',
   '/resources/compliance/': 'Outdoor Kitchen Compliance & Certification | ZERUI',
@@ -54,9 +51,7 @@ const EN_TITLES = {
 const SOURCE_FILES = {
   '/': 'src/pages/index.astro',
   '/about/': 'src/pages/about/index.astro',
-  '/contact/': 'src/pages/contact/index.astro',
   '/custom/': 'src/pages/custom/index.astro',
-  '/factory/': 'src/pages/factory/index.astro',
   '/faq/': 'src/pages/faq/index.astro',
   '/guides/': 'src/pages/guides/index.astro',
   '/news/': 'src/pages/news/index.astro',
@@ -68,7 +63,6 @@ const SOURCE_FILES = {
   '/news/how-to-become-outdoor-kitchen-dealer/': 'src/pages/news/[slug].astro',
   '/privacy/': 'src/pages/privacy/index.astro',
   '/products/': 'src/pages/products/index.astro',
-  '/projects/': 'src/pages/projects/index.astro',
   '/case-studies/': 'src/pages/case-studies/index.astro',
   '/resources/': 'src/pages/resources/index.astro',
   '/resources/compliance/': 'src/pages/resources/compliance/index.astro',

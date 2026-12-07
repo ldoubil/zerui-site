@@ -57,7 +57,7 @@ export const newsPosts: NewsPost[] = [
     imageAltEn: 'Close-up of the electric lift strut that raises the canopy',
     related: [
       { href: '/product/copper-studio/', zh: 'Copper Studio 铜色厨房舱', en: 'The Copper Studio pod' },
-      { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
       { href: '/custom/', zh: '定制与 OEM', en: 'Custom & OEM' },
     ],
   },
@@ -93,7 +93,7 @@ export const newsPosts: NewsPost[] = [
     related: [
       { href: '/product/mirror-edition/', zh: 'Mirror Edition 镜面厨房舱', en: 'The Mirror Edition pod' },
       { href: '/products/', zh: '产品系列', en: 'The product range' },
-      { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const newsPosts: NewsPost[] = [
     imageAltZh: '夜里厂区院子里的三台厨房舱，顶棚打开，灯带亮着，前面生着篝火',
     imageAltEn: 'Three kitchen pods open in the factory yard at night, lights on, bonfire burning in front',
     related: [
-      { href: '/projects/', zh: '经销商计划', en: 'Dealer program' },
+      { href: '/custom/#dealer', zh: '经销商计划', en: 'Dealer program' },
       { href: '/products/', zh: '产品系列', en: 'The product range' },
       { href: '/custom/oem/', zh: 'OEM 与自有品牌', en: 'OEM & private label' },
     ],
@@ -204,7 +204,7 @@ export const newsPosts: NewsPost[] = [
     ],
     related: [
       { href: '/products/', zh: '产品系列', en: 'The product range' },
-      { href: '/factory/', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
       { href: '/guides/', zh: '采购指南', en: 'Buying guides' },
     ],
   },

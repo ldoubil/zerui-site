@@ -13,14 +13,11 @@ export const SITE = {
 };
 
 export const navItems = [
-  { href: '/products/', zh: '收藏', en: 'Outdoor Kitchens' },
-  { href: '/custom/', zh: 'OEM 与定制', en: 'OEM & Custom' },
-  { href: '/projects/', zh: '经销商', en: 'Dealer Program' },
-  { href: '/factory/', zh: '工厂', en: 'Factory' },
+  { href: '/products/', zh: '商品列表', en: 'Outdoor Kitchens' },
+  { href: '/custom/', zh: '定制与经销', en: 'Custom & Dealers' },
   { href: '/guides/', zh: '指南', en: 'Buying Guide' },
   { href: '/news/', zh: '动态', en: 'News' },
   { href: '/about/', zh: '关于', en: 'About' },
-  { href: '/contact/', zh: '联系', en: 'Contact' },
 ];
 
 export interface Bi {

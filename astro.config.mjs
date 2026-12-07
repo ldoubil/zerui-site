@@ -8,6 +8,13 @@ export default defineConfig({
   site: SITE,
   output: 'static',
   trailingSlash: 'always',
+  redirects: {
+    '/factory/': '/about/#factory',
+    '/contact/': '/about/#contact',
+    '/projects/': '/custom/#dealer',
+    '/dealer-program/': '/custom/#dealer',
+    '/zh/projects/': '/zh/custom/#dealer',
+  },
   build: {
     format: 'directory',
   },

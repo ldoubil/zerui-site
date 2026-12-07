@@ -90,7 +90,7 @@
   /* 首页悬浮导航：离开 Hero 后变实底 */
   var overlayHeader = document.getElementById('site-header');
   if (overlayHeader && overlayHeader.classList.contains('site-header--overlay')) {
-    var hero = document.querySelector('.hero-photo');
+    var hero = document.querySelector('.hero');
     var ticking = false;
 
     var updateHeader = function () {

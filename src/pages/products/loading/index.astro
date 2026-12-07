@@ -1,0 +1,799 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { rangeModels, containers, packModel } from '../../../data/range';
+import '../../../styles/product-tools.css';
+
+const loadingData = {
+  containers,
+  models: rangeModels.map((m) => ({
+    id: `${m.family.id}-${m.model}`,
+    label: `${m.family.nameZh} ${m.model}`,
+    familyId: m.family.id,
+    w: m.w,
+    d: m.d,
+    h: m.h
+  }))
+};
+
+const count40 = (m: (typeof rangeModels)[number]) => packModel(m, containers[0]).count;
+const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1]).count;
+---
+
+<Layout
+  path="/products/loading/"
+  current="/products/"
+  titleZh="装柜方案｜ZERUI 户外厨房"
+  titleEn="Container Loading | ZERUI Outdoor Kitchens"
+  descZh="ZERUI 户外厨房舱装柜方案：支持多型号混装，3D 自动排柜并计算可装台数与容积利用率。"
+  descEn="Container loading for ZERUI outdoor kitchen pods: mix multiple models, auto-arrange in 3D, and calculate units and volume utilisation."
+>
+  <header class="tool-head">
+    <div class="wrap">
+      <div class="tool-crumb">
+        <a href="/products/" data-en="Products">商品</a>
+        <span class="sep">/</span>
+        <span data-en="Container loading">装柜方案</span>
+        <span class="idx">05 / 05</span>
+      </div>
+      <div class="tool-head-row">
+        <h1 data-en="Container loading">装柜方案</h1>
+        <p data-en="Mix any models. The plan fills gaps automatically and stages the overflow outside the container.">
+          任意型号混装，自动插空排柜；装不下的型号陈列在柜外。
+        </p>
+      </div>
+      <nav class="prod-subnav" aria-label="Product sections">
+        <a href="/products/" data-en="Overview">概览</a>
+        <a href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+        <a href="/products/configuration/" data-en="Configuration">配置差异</a>
+        <a href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
+        <a class="on" href="/products/loading/" data-en="Container loading">装柜方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="prod-section">
+    <div class="wrap">
+      <div class="load-panel">
+        <aside class="load-side">
+          <label>
+            <span data-en="Container">柜型</span>
+            <select id="loadContainer"></select>
+          </label>
+
+          <div class="mix-head">
+            <span data-en="MIX / QUANTITY">装载组合 / 数量</span>
+            <span id="mixTotal">0</span>
+          </div>
+          <div class="mix-list" id="mixList"></div>
+
+          <div class="load-stats">
+            <div><b id="loadCount">—</b><span>已装 / 需求 / Units</span></div>
+            <div><b id="loadFill">—</b><span>容积利用率 / Fill</span></div>
+            <div><b id="loadRows">—</b><span>占用长度 / Used</span></div>
+            <div><b id="loadKinds">—</b><span>使用型号 / Models</span></div>
+          </div>
+
+          <div class="load-actions">
+            <button type="button" class="primary" id="loadPlay" data-en="Play loading">播放装柜</button>
+            <button type="button" id="loadRotate" data-en="Auto-rotate">自动旋转</button>
+          </div>
+
+          <p class="load-note" data-en="Packs by loaded volume, searching many placement and gap combinations. Overflow units are staged outside the container. Final loading is subject to packed dimensions and carrier weight limits.">
+            按装载体积优先，自动搜索多种摆放与插空组合；未装下的型号陈列在柜外。实际以包装尺寸与船公司限重为准。
+          </p>
+        </aside>
+
+        <div class="load-stage">
+          <div id="loadCanvas"></div>
+          <div class="load-badge" id="loadBadge">40HQ · 18 units</div>
+          <div class="load-outside" id="loadOutside" hidden></div>
+          <div class="load-fallback" id="loadFallback" data-en="Loading 3D preview…">3D 预览加载中…</div>
+        </div>
+      </div>
+
+      <div class="load-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-en="Single-model max · 40HQ">单车最大 · 40 尺高柜</th>
+              <th scope="col" data-en="Family">系列</th>
+              <th scope="col" data-en="40 ft High-Cube">40 尺高柜</th>
+              <th scope="col" data-en="20 ft Standard">20 尺普柜</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rangeModels.map((m) => (
+                <tr>
+                  <td><b>{m.model}</b></td>
+                  <td>{m.family.nameZh}</td>
+                  <td class="load-num" data-en={`${count40(m)} units`}>{count40(m)} 台</td>
+                  <td class="load-num" data-en={`${count20(m)} units`}>{count20(m)} 台</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script type="application/json" id="load-data" set:html={JSON.stringify(loadingData)}></script>
+
+<script type="importmap" is:inline>
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+</script>
+
+<script type="module" is:inline>
+  (async function () {
+    var data = JSON.parse(document.getElementById('load-data').textContent);
+    var stage = document.getElementById('loadCanvas');
+    var fallback = document.getElementById('loadFallback');
+    var badge = document.getElementById('loadBadge');
+    var outsideEl = document.getElementById('loadOutside');
+    var mixList = document.getElementById('mixList');
+    var mixTotal = document.getElementById('mixTotal');
+    var contSel = document.getElementById('loadContainer');
+    var countEl = document.getElementById('loadCount');
+    var fillEl = document.getElementById('loadFill');
+    var rowsEl = document.getElementById('loadRows');
+    var kindsEl = document.getElementById('loadKinds');
+    var playBtn = document.getElementById('loadPlay');
+    var rotateBtn = document.getElementById('loadRotate');
+
+    var GAP = 0.04;
+    var EPS = 1e-6;
+    var COLORS = { gen2: 0xd8b07a, gen3: 0x8fa9c4, fold: 0x8fae94, simple: 0xb9a79c };
+    var DEFAULTS = { 'gen3-2850': 6, 'fold-2250': 14 };
+    var MAX_OUTSIDE_SHOWN = 8;
+
+    data.containers.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.id;
+      o.textContent = c.nameZh + ' · ' + c.nameEn;
+      contSel.appendChild(o);
+    });
+    contSel.value = '40HQ';
+
+    // 组合行
+    var rows = {};
+    data.models.forEach(function (m) {
+      var row = document.createElement('div');
+      row.className = 'mix-row';
+      row.dataset.id = m.id;
+      row.innerHTML =
+        '<i class="mix-dot" style="background:#' + COLORS[m.familyId].toString(16).padStart(6, '0') + '"></i>' +
+        '<span class="mix-name">' + m.label + '<em class="mix-stat"></em></span>' +
+        '<span class="mix-qty">' +
+        '<button type="button" data-step="-1" aria-label="minus">−</button>' +
+        '<input type="number" min="0" max="99" step="1" value="' + (DEFAULTS[m.id] || 0) + '">' +
+        '<button type="button" data-step="1" aria-label="plus">+</button>' +
+        '</span>';
+      mixList.appendChild(row);
+      rows[m.id] = row;
+    });
+
+    function currentContainer() {
+      return data.containers.filter(function (c) { return c.id === contSel.value; })[0];
+    }
+
+    function selected() {
+      var out = [];
+      data.models.forEach(function (m) {
+        var input = rows[m.id].querySelector('input');
+        var qty = Math.max(0, Math.min(99, parseInt(input.value || '0', 10) || 0));
+        input.value = qty;
+        if (qty > 0) out.push({ model: m, qty: qty });
+      });
+      return out;
+    }
+
+    // ---------- 排柜：剩余空间 + 自动插空 ----------
+    function volumeOf(m) { return m.w * m.d * m.h; }
+
+    function orientations(m, container) {
+      var out = [];
+      [[m.w, m.d], [m.d, m.w]].forEach(function (o) {
+        if (o[0] <= container.L + EPS && o[1] <= container.W + EPS && m.h <= container.H + EPS) {
+          out.push({ a: o[0], b: o[1] });
+        }
+      });
+      return out;
+    }
+
+    function fitsIn(space, a, h, b) {
+      return a <= space.x1 - space.x0 + EPS && h <= space.y1 - space.y0 + EPS && b <= space.z1 - space.z0 + EPS;
+    }
+
+    // 放下一个箱体后，把剩余空间切成三块：柜长方向、上方、柜宽方向
+    function splitSpace(space, a, h, b) {
+      var next = [];
+      if (space.x1 - (space.x0 + a + GAP) > EPS) {
+        next.push({ x0: space.x0 + a + GAP, x1: space.x1, y0: space.y0, y1: space.y1, z0: space.z0, z1: space.z1 });
+      }
+      if (space.y1 - (space.y0 + h + GAP) > EPS) {
+        next.push({
+          x0: space.x0,
+          x1: Math.min(space.x0 + a, space.x1),
+          y0: space.y0 + h + GAP,
+          y1: space.y1,
+          z0: space.z0,
+          z1: Math.min(space.z0 + b, space.z1)
+        });
+      }
+      if (space.z1 - (space.z0 + b + GAP) > EPS) {
+        next.push({
+          x0: space.x0,
+          x1: Math.min(space.x0 + a, space.x1),
+          y0: space.y0,
+          y1: space.y1,
+          z0: space.z0 + b + GAP,
+          z1: space.z1
+        });
+      }
+      return next;
+    }
+
+    // 合并在柜宽方向相邻的地面空间，避免被一列列切开
+    function mergeSpaces(spaces) {
+      var merged = true;
+      while (merged) {
+        merged = false;
+        for (var i = 0; i < spaces.length; i++) {
+          for (var j = i + 1; j < spaces.length; j++) {
+            var a = spaces[i];
+            var b = spaces[j];
+            if (Math.abs(a.x0 - b.x0) > EPS || Math.abs(a.x1 - b.x1) > EPS) continue;
+            if (Math.abs(a.y0 - b.y0) > EPS || Math.abs(a.y1 - b.y1) > EPS) continue;
+            if (Math.abs(a.y0) > 1e-9) continue;
+            if (b.z0 <= a.z1 + GAP + EPS && b.z1 >= a.z0 - GAP - EPS) {
+              a.z0 = Math.min(a.z0, b.z0);
+              a.z1 = Math.max(a.z1, b.z1);
+              spaces.splice(j, 1);
+              merged = true;
+              break;
+            }
+          }
+          if (merged) break;
+        }
+      }
+      return spaces;
+    }
+
+    var STRATEGIES = ['compact', 'floor', 'front', 'width', 'height'];
+
+    function candidateScore(space, waste, m, o, strategy) {
+      if (strategy === 'floor') return [space.y0, waste, space.x0];
+      if (strategy === 'front') return [space.x0, waste, space.y0];
+      if (strategy === 'width') return [Math.abs(space.z1 - space.z0 - o.b), waste, space.x0];
+      if (strategy === 'height') return [Math.abs(space.y1 - space.y0 - m.h), waste, space.x0];
+      return [waste, space.x0, space.y0];
+    }
+
+    function lessScore(a, b) {
+      for (var i = 0; i < a.length; i++) {
+        if (a[i] < b[i] - EPS) return true;
+        if (a[i] > b[i] + EPS) return false;
+      }
+      return false;
+    }
+
+    function packUnits(container, units, strategy) {
+      var spaces = [{ x0: 0, x1: container.L, y0: 0, y1: container.H, z0: -container.W / 2, z1: container.W / 2 }];
+      var placed = [];
+      var loaded = {};
+
+      function tryPlace(m) {
+        var opts = orientations(m, container);
+        if (!opts.length) return false;
+
+        var best = null;
+        for (var si = 0; si < spaces.length; si++) {
+          var s = spaces[si];
+          for (var oi = 0; oi < opts.length; oi++) {
+            var o = opts[oi];
+            if (!fitsIn(s, o.a, m.h, o.b)) continue;
+            var waste = (s.x1 - s.x0) * (s.y1 - s.y0) * (s.z1 - s.z0) - o.a * m.h * o.b;
+            var score = candidateScore(s, waste, m, o, strategy);
+            if (!best || lessScore(score, best.score)) {
+              best = { space: s, index: si, a: o.a, b: o.b, score: score };
+            }
+          }
+        }
+        if (!best) return false;
+
+        var s0 = best.space;
+        placed.push({
+          x: s0.x0 + best.a / 2,
+          y: s0.y0 + m.h / 2,
+          z: s0.z0 + best.b / 2,
+          w: best.a,
+          h: m.h,
+          d: best.b,
+          id: m.id,
+          familyId: m.familyId
+        });
+        loaded[m.id] = (loaded[m.id] || 0) + 1;
+        spaces.splice(best.index, 1);
+        splitSpace(s0, best.a, m.h, best.b).forEach(function (sp) { spaces.push(sp); });
+        mergeSpaces(spaces);
+        return true;
+      }
+
+      // 多轮尝试：这一轮放不下的，等空间合并后再试，直到没有进展
+      var pending = units.slice();
+      while (pending.length) {
+        var next = [];
+        var progress = false;
+        for (var i = 0; i < pending.length; i++) {
+          if (tryPlace(pending[i])) progress = true;
+          else next.push(pending[i]);
+        }
+        if (!progress) break;
+        pending = next;
+      }
+
+      var total = 0;
+      var usedLength = 0;
+      placed.forEach(function (p) {
+        total++;
+        usedLength = Math.max(usedLength, p.x + p.w / 2);
+      });
+      return { placed: placed, loaded: loaded, total: total, usedLength: usedLength };
+    }
+
+    function orderVariants(units) {
+      var buckets = {};
+      units.forEach(function (m) { (buckets[m.id] = buckets[m.id] || []).push(m); });
+      var keys = Object.keys(buckets);
+      var maxLen = 0;
+      var byModel = [];
+      keys.forEach(function (k) { maxLen = Math.max(maxLen, buckets[k].length); });
+      for (var i = 0; i < maxLen; i++) {
+        keys.forEach(function (k) {
+          if (buckets[k][i]) byModel.push(buckets[k][i]);
+        });
+      }
+
+      return [
+        units.slice().sort(function (a, b) { return volumeOf(b) - volumeOf(a); }),
+        units.slice().sort(function (a, b) { return b.w * b.d - a.w * a.d; }),
+        units.slice().sort(function (a, b) { return Math.max(b.w, b.d) - Math.max(a.w, a.d); }),
+        units.slice().sort(function (a, b) { return b.h - a.h; }),
+        units.slice(),
+        byModel
+      ];
+    }
+
+    function planVolume(r) {
+      var v = 0;
+      r.placed.forEach(function (p) { v += p.w * p.h * p.d; });
+      return v;
+    }
+
+    function betterPlan(r, best) {
+      if (!best) return true;
+      return (
+        r.volume > best.volume + 1e-6 ||
+        (Math.abs(r.volume - best.volume) <= 1e-6 &&
+          (r.total > best.total || (r.total === best.total && r.usedLength < best.usedLength - 0.01)))
+      );
+    }
+
+    // 快速模式只跑少数组合，用于数量搜索；最终方案跑全部组合
+    function packSearch(container, units, fast) {
+      if (!units.length) return { placed: [], loaded: {}, total: 0, usedLength: 0, volume: 0 };
+      var variants = orderVariants(units);
+      if (fast) variants = variants.slice(0, 3);
+      var strategies = fast ? ['compact', 'floor'] : STRATEGIES;
+
+      var combos = [];
+      variants.forEach(function (list) {
+        strategies.forEach(function (strategy) {
+          combos.push({ list: list, strategy: strategy });
+        });
+      });
+      if (units.length > 60 && !fast) {
+        combos = combos.filter(function (_, i) { return i % 3 === 0; });
+      }
+
+      var best = null;
+      combos.forEach(function (combo) {
+        var r = packUnits(container, combo.list, combo.strategy);
+        r.volume = planVolume(r);
+        if (betterPlan(r, best)) best = r;
+      });
+      return best;
+    }
+
+    function bestPack(container, entries) {
+      if (!entries.length) return { placed: [], loaded: {}, total: 0, usedLength: 0 };
+
+      var models = {};
+      var caps = {};
+      var keys = [];
+      entries.forEach(function (e) {
+        if (!models[e.model.id]) {
+          models[e.model.id] = e.model;
+          keys.push(e.model.id);
+        }
+        caps[e.model.id] = Math.min(e.qty, 30);
+      });
+
+      // 数量档位：不做 0..30 全枚举，保留有代表性的装载深度
+      function countOptions(cap) {
+        var opts = [0, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 30];
+        var out = opts.filter(function (v) { return v < cap; });
+        out.push(cap);
+        return out;
+      }
+
+      function unitsFor(counts) {
+        var units = [];
+        keys.forEach(function (k) {
+          for (var i = 0; i < counts[k]; i++) units.push(models[k]);
+        });
+        return units;
+      }
+
+      var cache = {};
+      function evalCounts(counts, fast) {
+        var sig = keys.map(function (k) { return counts[k]; }).join(',') + (fast ? 'f' : '');
+        if (!cache[sig]) cache[sig] = packSearch(container, unitsFor(counts), fast);
+        return cache[sig];
+      }
+
+      var current = {};
+      keys.forEach(function (k) { current[k] = caps[k]; });
+      var best = evalCounts(current, false);
+
+      // 坐标下降：逐个型号试不同数量，允许为大件让出整排空间给更多小件
+      if (keys.length > 1) {
+        for (var pass = 0; pass < 2; pass++) {
+          var improved = false;
+          keys.forEach(function (k) {
+            var localBest = current[k];
+            var localRes = evalCounts(current, true);
+            countOptions(caps[k]).forEach(function (v) {
+              if (v === current[k]) return;
+              var trial = {};
+              keys.forEach(function (kk) { trial[kk] = kk === k ? v : current[kk]; });
+              var r = evalCounts(trial, true);
+              if (betterPlan(r, localRes)) {
+                localRes = r;
+                localBest = v;
+              }
+            });
+            if (localBest !== current[k]) {
+              current[k] = localBest;
+              improved = true;
+            }
+          });
+          if (!improved) break;
+        }
+        best = evalCounts(current, false);
+      }
+      return best;
+    }
+
+    var result = null;
+
+    function refresh() {
+      var container = currentContainer();
+      var entries = selected();
+      var requested = entries.reduce(function (s, e) { return s + e.qty; }, 0);
+      result = bestPack(container, entries);
+
+      var missing = [];
+      entries.forEach(function (e) {
+        var got = result.loaded[e.model.id] || 0;
+        var miss = e.qty - got;
+        if (miss > 0) missing.push({ model: e.model, qty: miss });
+      });
+      result.missing = missing;
+
+      countEl.textContent = result.total + '/' + requested;
+      var vol = 0;
+      result.placed.forEach(function (p) { vol += p.w * p.h * p.d; });
+      fillEl.textContent = Math.round((vol / (container.L * container.W * container.H)) * 100) + '%';
+      rowsEl.textContent = result.usedLength.toFixed(2) + ' m';
+      var kinds = 0;
+      data.models.forEach(function (m) {
+        var loaded = result.loaded[m.id] || 0;
+        if (loaded > 0) kinds++;
+        var qty = entries.filter(function (e) { return e.model.id === m.id; })[0];
+        var want = qty ? qty.qty : 0;
+        var stat = rows[m.id].querySelector('.mix-stat');
+        if (want > 0) {
+          stat.textContent = loaded + '/' + want;
+          stat.className = 'mix-stat' + (loaded < want ? ' short' : '');
+        } else {
+          stat.textContent = '';
+          stat.className = 'mix-stat';
+        }
+      });
+      kindsEl.textContent = kinds;
+      mixTotal.textContent = requested + ' unit' + (requested === 1 ? '' : 's');
+      badge.textContent = container.id + ' · ' + result.total + ' / ' + requested + ' units';
+
+      if (missing.length) {
+        outsideEl.textContent =
+          '柜外 · ' + missing.map(function (o) { return o.model.label + ' ×' + o.qty; }).join(' / ');
+        outsideEl.hidden = false;
+      } else {
+        outsideEl.hidden = true;
+      }
+    }
+
+    mixList.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-step]');
+      if (!btn) return;
+      var input = btn.parentNode.querySelector('input');
+      var v = Math.max(0, Math.min(99, (parseInt(input.value || '0', 10) || 0) + parseInt(btn.dataset.step, 10)));
+      input.value = v;
+      refresh();
+      if (rebuild) rebuild();
+    });
+    mixList.addEventListener('change', function (e) {
+      if (e.target.tagName !== 'INPUT') return;
+      refresh();
+      if (rebuild) rebuild();
+    });
+    contSel.addEventListener('change', function () {
+      refresh();
+      if (rebuild) rebuild();
+    });
+
+    refresh();
+
+    try {
+      var THREE = await import('three');
+      var orbit = await import('three/addons/controls/OrbitControls.js');
+      var OrbitControls = orbit.OrbitControls;
+
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.domElement.style.position = 'absolute';
+      renderer.domElement.style.inset = '0';
+      stage.appendChild(renderer.domElement);
+      fallback.style.display = 'none';
+
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+      var controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.autoRotateSpeed = 0.7;
+      controls.minDistance = 4;
+      controls.maxDistance = 80;
+      controls.maxPolarAngle = Math.PI * 0.49;
+
+      scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x0a0d12, 1.6));
+      var dir = new THREE.DirectionalLight(0xfff0d8, 2.1);
+      dir.position.set(8, 14, 6);
+      scene.add(dir);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.28));
+
+      var shell = new THREE.Group();
+      var units = new THREE.Group();
+      var outsideG = new THREE.Group();
+      scene.add(shell);
+      scene.add(units);
+      scene.add(outsideG);
+
+      var playing = false;
+      var dims = null;
+
+      function clearGroup(g) {
+        while (g.children.length) {
+          var ch = g.children.pop();
+          if (ch.geometry) ch.geometry.dispose();
+          if (ch.material) {
+            if (Array.isArray(ch.material)) ch.material.forEach(function (m) { m.dispose(); });
+            else ch.material.dispose();
+          }
+        }
+      }
+
+      function frame(spanX, spanZ, H, centerX, centerZ) {
+        dims = { x: spanX, z: spanZ, h: H, cx: centerX, cz: centerZ };
+        var vFov = (camera.fov * Math.PI) / 180;
+        var aspect = camera.aspect || 1.4;
+        var hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+        var distW = ((Math.max(spanX, spanZ) / 2) * 1.42) / Math.tan(hFov / 2);
+        var distH = ((H / 2) * 1.9) / Math.tan(vFov / 2);
+        var dist = Math.max(distW, distH, 6);
+        var targetY = H * 0.4;
+        var v = new THREE.Vector3(0.55, 0.55, 0.62).normalize().multiplyScalar(dist);
+        camera.position.set(centerX + v.x, targetY + v.y, centerZ + v.z);
+        controls.target.set(centerX, targetY, centerZ);
+        controls.update();
+      }
+
+      var rebuild = null;
+
+      function build() {
+        var container = currentContainer();
+        var p = result;
+
+        clearGroup(shell);
+        clearGroup(units);
+        clearGroup(outsideG);
+        playing = false;
+
+        var box = new THREE.BoxGeometry(container.L, container.H, container.W);
+        var edges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(box),
+          new THREE.LineBasicMaterial({ color: 0xe2b87d, transparent: true, opacity: 0.42 })
+        );
+        edges.position.y = container.H / 2;
+        shell.add(edges);
+        box.dispose();
+
+        // 未装下的型号：柜外陈列（每种最多两台，总数封顶）
+        var outList = [];
+        (p.missing || []).forEach(function (o) {
+          for (var k = 0; k < Math.min(o.qty, 2) && outList.length < MAX_OUTSIDE_SHOWN; k++) outList.push(o.model);
+        });
+        (p.missing || []).forEach(function (o) {
+          for (var k = 2; k < o.qty && outList.length < MAX_OUTSIDE_SHOWN; k++) outList.push(o.model);
+        });
+
+        var minX = -container.L / 2;
+
+        // 未装下的型号：紧挨柜头左侧整齐陈列
+        if (outList.length) {
+          var gapZ = 0.35;
+          var colRight = -container.L / 2 - 1.1;
+          var colW = 0;
+          var zCursor = -container.W / 2;
+          minX = colRight - 0.1;
+          outList.forEach(function (m) {
+            if (zCursor + m.d > container.W / 2 + 1e-9) {
+              colRight -= colW + 0.7;
+              colW = 0;
+              zCursor = -container.W / 2;
+            }
+            addOutsideBox(m, colRight - m.w / 2, m.h / 2, zCursor + m.d / 2);
+            zCursor += m.d + gapZ;
+            colW = Math.max(colW, m.w);
+            minX = Math.min(minX, colRight - m.w);
+          });
+        }
+
+        var rightX = container.L / 2;
+        var spanX = rightX - minX + 1.2;
+        var centerX = (minX - 1.2 + rightX) / 2;
+
+        var floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(spanX + 2, container.W + 3),
+          new THREE.MeshStandardMaterial({ color: 0x0e1319, roughness: 1, metalness: 0 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.set(centerX, 0.001, 0);
+        shell.add(floor);
+
+        var grid = new THREE.GridHelper(Math.max(spanX, container.W) + 2, 20, 0x2a3038, 0x1b2028);
+        grid.position.set(centerX, 0.012, 0);
+        shell.add(grid);
+
+        var edgeMat = new THREE.LineBasicMaterial({ color: 0xe2b87d, transparent: true, opacity: 0.32 });
+        var geos = {};
+        var now = performance.now();
+
+        p.placed.forEach(function (pos, i) {
+          var key = pos.w + '|' + pos.h + '|' + pos.d;
+          if (!geos[key]) {
+            geos[key] = {
+              geo: new THREE.BoxGeometry(pos.w, pos.h, pos.d),
+              edges: new THREE.EdgesGeometry(new THREE.BoxGeometry(pos.w, pos.h, pos.d))
+            };
+          }
+          var base = COLORS[pos.familyId] || 0x9aa3b2;
+          var color = new THREE.Color(base);
+          if (pos.y > pos.h + 0.01) color.multiplyScalar(0.86);
+          var mat = new THREE.MeshStandardMaterial({
+            color: color,
+            metalness: 0.25,
+            roughness: 0.62,
+            transparent: true,
+            opacity: 0.96
+          });
+          var mesh = new THREE.Mesh(geos[key].geo, mat);
+          mesh.position.set(pos.x - container.L / 2, pos.y, pos.z);
+          mesh.userData.targetY = pos.y;
+          mesh.userData.t0 = now + i * 18;
+          mesh.userData.startY = pos.y + 2.4;
+          mesh.position.y = mesh.userData.startY;
+          mesh.material.opacity = 0.05;
+          mesh.add(new THREE.LineSegments(geos[key].edges, edgeMat));
+          units.add(mesh);
+        });
+
+        frame(spanX, container.W + 2, container.H, centerX, 0);
+        playing = true;
+      }
+
+      function addOutsideBox(m, x, y, z) {
+        var geo = new THREE.BoxGeometry(m.w, m.h, m.d);
+        var mesh = new THREE.Mesh(
+          geo,
+          new THREE.MeshStandardMaterial({
+            color: COLORS[m.familyId] || 0x9aa3b2,
+            metalness: 0.15,
+            roughness: 0.75,
+            transparent: true,
+            opacity: 0.22
+          })
+        );
+        mesh.position.set(x, y, z);
+        mesh.add(
+          new THREE.LineSegments(
+            new THREE.EdgesGeometry(geo),
+            new THREE.LineBasicMaterial({ color: 0xe0a08f, transparent: true, opacity: 0.72 })
+          )
+        );
+        outsideG.add(mesh);
+      }
+
+      rebuild = build;
+      build();
+
+      playBtn.addEventListener('click', function () {
+        var now = performance.now();
+        units.children.forEach(function (mesh, i) {
+          mesh.userData.t0 = now + i * 18;
+          mesh.position.y = mesh.userData.startY;
+          mesh.material.opacity = 0.05;
+        });
+        playing = true;
+      });
+
+      rotateBtn.addEventListener('click', function () {
+        controls.autoRotate = !controls.autoRotate;
+        rotateBtn.style.background = controls.autoRotate ? 'rgba(226,184,125,.2)' : '';
+      });
+
+      function resize() {
+        var w = stage.clientWidth;
+        var h = stage.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        if (dims) frame(dims.x, dims.z, dims.h, dims.cx, dims.cz);
+      }
+      new ResizeObserver(resize).observe(stage);
+      resize();
+
+      function tick() {
+        requestAnimationFrame(tick);
+        var now = performance.now();
+        var done = true;
+        if (playing) {
+          units.children.forEach(function (mesh) {
+            var d = mesh.userData;
+            var t = Math.min(1, Math.max(0, (now - d.t0) / 620));
+            if (t < 1) done = false;
+            var k = 1 - Math.pow(1 - t, 3);
+            mesh.position.y = d.targetY + (1 - k) * 2.4;
+            mesh.material.opacity = 0.05 + 0.91 * k;
+          });
+          if (done) playing = false;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      tick();
+    } catch (err) {
+      fallback.style.display = 'flex';
+      fallback.textContent = '当前浏览器无法显示 3D，请查看下方装柜速查表。';
+    }
+  })();
+</script>

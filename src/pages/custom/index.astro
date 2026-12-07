@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
+import { images } from '../../lib/images';
 import { customScope, customSteps } from '../../data/site';
 import { faqGroups } from '../../data/faq';
 
@@ -9,32 +11,62 @@ const customFaqIds = ['customisable', 'samples', 'quote-info', 'drawing-changes'
 const customFaq = faqGroups
   .flatMap((group) => group.items)
   .filter((item) => customFaqIds.includes(item.id));
+
+const dealerSteps = [
+  {
+    no: '01',
+    titleZh: '发询盘',
+    titleEn: 'Send an enquiry',
+    descZh: '告诉我们国家与城市、销售方式（展厅、网店或工程）和预计数量。',
+    descEn: 'Tell us your country and city, how you sell (showroom, online or projects) and expected quantities.',
+  },
+  {
+    no: '02',
+    titleZh: '报价与条款',
+    titleEn: 'Quote & terms',
+    descZh: '确认价格阶梯、样机条件与区域安排，商务条款写清楚。',
+    descEn: 'Pricing tiers, display terms and territory are agreed and put in writing.',
+  },
+  {
+    no: '03',
+    titleZh: '首台样机',
+    titleEn: 'First unit',
+    descZh: '下单后约 20 天生产完成，整机木箱出运，进店或上线。',
+    descEn: 'Produced about 20 days after order, shipped whole in a crate for your showroom or online listing.',
+  },
+  {
+    no: '04',
+    titleZh: '批量翻单',
+    titleEn: 'Reorder at volume',
+    descZh: '按阶梯价补货，翻单沿用同一份确认规格。',
+    descEn: 'Reorder at volume pricing; repeat orders follow the same confirmed specification.',
+  },
+];
 ---
 
 <Layout
   path="/custom/"
   current="/custom/"
-  titleZh="定制与 OEM｜ZERUI"
-  titleEn="Custom & OEM | ZERUI Outdoor Kitchens"
-  descZh="泽锐 zerui 的户外厨房定制与 OEM：临沂自有工厂，尺寸、台面、开孔、设备与品牌按项目调整，1 件起订，标准周期 20 天。"
-  descEn="Custom and OEM outdoor kitchens from our own factory in Linyi, Shandong: dimensions, worktops, cut-outs, equipment and branding set per project, from one unit."
+  titleZh="定制、OEM 与经销计划｜ZERUI"
+  titleEn="Custom, OEM & Dealer Program | ZERUI"
+  descZh="泽锐 zerui 的户外厨房定制、OEM 与经销计划：临沂自有工厂，尺寸、台面、设备与品牌按项目调整；经销商一台起订、工厂直供。"
+  descEn="Custom and OEM outdoor kitchens plus a factory-direct dealer program: dimensions, worktops, equipment and branding set per project; dealers start with one unit."
 >
   <PageHero
     eyebrowZh="CUSTOM & OEM"
     eyebrowEn="CUSTOM & OEM"
     titleZh="按你的市场，做你的产品线"
     titleEn="Built for your market"
-    ledeZh="面向经销商、进口商与项目采购的定制与 OEM。围绕目标市场确定尺寸、台面、开孔、设备与品牌，1 件起订，标准生产周期 20 天。"
-    ledeEn="Custom and OEM outdoor kitchens for dealers, importers and project buyers. Dimensions, worktops, cut-outs, equipment and branding are set around your market — from one unit, on a 20-day standard production cycle."
+    ledeZh="面向经销商、进口商与项目采购的定制、OEM 与经销合作。尺寸、台面、开孔、设备与品牌按市场确定，1 件起订，标准生产周期 20 天。"
+    ledeEn="Custom, OEM and dealer partnerships for dealers, importers and project buyers. Dimensions, worktops, cut-outs, equipment and branding are set around your market — from one unit, on a 20-day standard cycle."
   >
-    <div class="page-hero-meta">
-      <span data-en="From 1 unit">1 件起订</span>
-      <span data-en="20-day standard cycle">20 天标准周期</span>
-      <span data-en="Private label & packing">贴牌与包装</span>
-    </div>
+    <nav class="company-nav" aria-label="Custom and dealer sections">
+      <a class="on" href="#custom" data-en="Custom & OEM">定制与 OEM</a>
+      <a href="#dealer" data-en="Dealer program">经销商</a>
+    </nav>
   </PageHero>
 
-  <section class="section">
+  <section id="custom" class="section section-anchor">
     <div class="wrap">
       <div class="split split--text">
         <div class="split-copy">
@@ -237,6 +269,127 @@ const customFaq = faqGroups
     </div>
   </section>
 
+  <section id="dealer" class="section section--pale section-anchor">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" data-en="Dealer & distributor program">经销商与分销商计划</h2>
+        <span class="section-note" data-en="Start with one unit">一台起步</span>
+      </div>
+      <p
+        class="section-lede"
+        data-en="Factory-direct pods for importers, BBQ retailers, outdoor furniture distributors, builders and showrooms. Take one showroom unit first, then grow into volume."
+      >
+        工厂直供户外厨房舱，面向进口商、烧烤零售、户外家具分销、建筑商与独立展厅；先用一台样机起步，
+        卖得动再进入批量。
+      </p>
+
+      <div class="trio">
+        <article>
+          <span class="number">01</span>
+          <h3 data-en="Showroom entry">展厅起步</h3>
+          <p data-en="Evaluate a single, fully specified sample before planning a larger range.">
+            在规划更大的产品线之前，先用一台完整配置的样机做评估。
+          </p>
+        </article>
+        <article>
+          <span class="number">02</span>
+          <h3 data-en="Private label">贴牌</h3>
+          <p data-en="Discuss finishes, branding and regional preferences for your product line.">
+            围绕你的产品线，确认饰面、品牌与区域偏好。
+          </p>
+        </article>
+        <article>
+          <span class="number">03</span>
+          <h3 data-en="Bulk supply">批量供货</h3>
+          <p data-en="Request a consolidated packing and shipment plan for multi-unit orders.">
+            多台订单可索取合并包装与出运计划。
+          </p>
+        </article>
+      </div>
+
+      <h3 class="dealer-sub" data-en="What dealers get">经销商能得到什么</h3>
+      <div class="principles">
+        <div class="principle">
+          <span class="step-no">01</span>
+          <h3 data-en="Factory-direct pricing">工厂直供价</h3>
+          <p data-en="No middlemen. Prices step down with volume and are agreed for your market and quantity.">
+            没有中间商。价格按数量阶梯走，量越大越低，按你的市场和数量来谈。
+          </p>
+        </div>
+        <div class="principle">
+          <span class="step-no">02</span>
+          <h3 data-en="Start with one unit">一台起步</h3>
+          <p data-en="Take a single showroom unit first and order in volume once it sells — no large opening order.">
+            先拿一台样机放展厅，卖得动再批量进，不用压一大笔首单。
+          </p>
+        </div>
+        <div class="principle">
+          <span class="step-no">03</span>
+          <h3 data-en="Display unit discount">样机优惠</h3>
+          <p data-en="Showroom display units are priced at a dealer discount, confirmed in your quotation.">
+            展厅展示用的样机给经销优惠价，具体在报价里确认。
+          </p>
+        </div>
+        <div class="principle">
+          <span class="step-no">04</span>
+          <h3 data-en="Territory exclusivity">区域独家</h3>
+          <p data-en="Exclusivity is available for dealers who meet agreed conditions, set by territory size and expected volume.">
+            达到约定条件的经销商，可以谈一个区域的独家销售，按区域大小和预计量来定。
+          </p>
+        </div>
+        <div class="principle">
+          <span class="step-no">05</span>
+          <h3 data-en="Marketing assets, free">素材免费提供</h3>
+          <p data-en="Product photos, videos, spec sheets and catalog files, free of charge and ready for your listings.">
+            产品图、视频、参数表、画册免费提供，拿去就能上架和宣传。
+          </p>
+        </div>
+        <div class="principle">
+          <span class="step-no">06</span>
+          <h3 data-en="Private label & custom">贴牌与定制</h3>
+          <p data-en="Sell under your own brand, and adapt sizes, layouts and equipment to your market.">
+            可以贴你自己的牌子，尺寸、布局和配置也能按当地市场改。
+          </p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:52px;">
+        <h2 class="section-title" data-en="How it works">怎么开始</h2>
+        <span class="section-note" data-en="Four steps">四步</span>
+      </div>
+      <div class="steps steps--four">
+        {
+          dealerSteps.map((step) => (
+            <div class="step">
+              <span class="step-no">{step.no}</span>
+              <h3 class="step-title" data-en={step.titleEn}>{step.titleZh}</h3>
+              <p class="step-desc" data-en={step.descEn}>{step.descZh}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <p
+        class="note"
+        data-en="There is no public price list: pricing is agreed by volume and market. Territorial exclusivity is not implied and requires a separate written agreement."
+      >
+        没有公开价目表，价格按数量与市场确认；区域独家不会默认给予，需另签书面协议。
+      </p>
+
+      <figure class="dealer-wide" style="margin-top:44px;">
+        <Image
+          src={images.aboutBand}
+          alt="工厂内不同饰面的多台户外厨房舱，含柜体、烤炉与冷藏配置"
+          data-alt-en="Multiple kitchen pod finishes in our factory, with cabinets, grills and refrigeration"
+          widths={[800, 1200, 1600]}
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="split split--text">
@@ -338,7 +491,7 @@ const customFaq = faqGroups
         descEn="Send the dimensions, worktop and equipment requirements, target market and approximate quantity; we will come back with a structural direction and an indicative price range."
         secondaryLabelZh="先看工厂工艺"
         secondaryLabelEn="See the factory"
-        secondaryHref="/factory/"
+        secondaryHref="/about/#factory"
         noteZh="图纸、照片与清单可以直接在 WhatsApp 中发送。"
         noteEn="Drawings, photos and lists can be sent directly in WhatsApp."
       />

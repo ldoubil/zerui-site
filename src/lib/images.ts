@@ -13,6 +13,7 @@ import factoryPack from '../assets/images/factory-pack.jpg';
 import aboutBand from '../assets/images/about-band.jpg';
 import project01 from '../assets/images/project-01.jpg';
 import project02 from '../assets/images/project-02.jpg';
+import heroNight from '../assets/images/hero-night.jpg';
 
 export const images = {
   islands: productIslands,
@@ -25,4 +26,5 @@ export const images = {
   aboutBand,
   project01,
   project02,
+  heroNight,
 };

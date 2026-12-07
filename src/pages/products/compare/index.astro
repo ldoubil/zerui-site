@@ -1,0 +1,377 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { rangeModels } from '../../../data/range';
+import '../../../styles/product-tools.css';
+
+const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
+
+const compareData = rangeModels.map((m) => ({
+  id: `${m.family.id}-${m.model}`,
+  label: `${m.family.nameZh} ${m.model}`,
+  w: m.w,
+  d: m.d,
+  h: m.h,
+  weight: m.weight
+}));
+---
+
+<Layout
+  path="/products/compare/"
+  current="/products/"
+  titleZh="尺寸对比｜ZERUI 户外厨房"
+  titleEn="Size Comparison | ZERUI Outdoor Kitchens"
+  descZh="按同一比例对比 ZERUI 九款户外厨房舱的宽度、深度与高度，并查看完整尺寸与重量。"
+  descEn="Compare ZERUI outdoor kitchen pod widths, depths and heights to scale, with full dimensions and weights."
+>
+  <header class="tool-head">
+    <div class="wrap">
+      <div class="tool-crumb">
+        <a href="/products/" data-en="Products">商品</a>
+        <span class="sep">/</span>
+        <span data-en="Size comparison">尺寸对比</span>
+        <span class="idx">04 / 05</span>
+      </div>
+      <div class="tool-head-row">
+        <h1 data-en="Size comparison">尺寸对比</h1>
+        <p data-en="Pick two models. The elevation and numbers update together at the same scale.">
+          选两台型号，按同一比例查看宽度、深度与高度差异。
+        </p>
+      </div>
+      <nav class="prod-subnav" aria-label="Product sections">
+        <a href="/products/" data-en="Overview">概览</a>
+        <a href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+        <a href="/products/configuration/" data-en="Configuration">配置差异</a>
+        <a class="on" href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
+        <a href="/products/loading/" data-en="Container loading">装柜方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="prod-section">
+    <div class="wrap">
+      <div class="cmp-panel">
+        <div class="cmp-bar">
+          <label class="cmp-select">
+            <span>A</span>
+            <select id="cmpA" aria-label="Model A"></select>
+          </label>
+          <label class="cmp-select">
+            <span>B</span>
+            <select id="cmpB" aria-label="Model B"></select>
+          </label>
+          <div class="cmp-view" role="group" aria-label="View mode">
+            <button type="button" data-view="3d" class="on" data-en="3D">3D</button>
+            <button type="button" data-view="2d" data-en="Elevation">立面</button>
+          </div>
+        </div>
+        <div class="cmp-body">
+          <div class="cmp-stage" id="cmpStage" data-view="3d">
+            <div class="cmp-canvas" id="cmpCanvas"></div>
+            <svg id="cmpSvg" viewBox="0 0 620 340" role="img" aria-label="尺寸对比示意图"></svg>
+            <div class="cmp-tags">
+              <span class="tag-a"><i></i>A <b id="cmpTagA">—</b></span>
+              <span class="tag-b"><i></i>B <b id="cmpTagB">—</b></span>
+            </div>
+            <div class="cmp-hint" data-en="Drag to orbit · scroll to zoom">拖拽旋转 · 滚轮缩放</div>
+            <div class="cmp-fallback" id="cmpFallback" hidden data-en="3D unavailable — showing elevation.">3D 不可用，已切回立面图。</div>
+          </div>
+          <div class="cmp-facts" id="cmpFacts"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-section">
+    <div class="wrap">
+      <header class="prod-head">
+        <span class="prod-no">02</span>
+        <h2 data-en="Full dimensions">完整尺寸</h2>
+      </header>
+      <div class="table-scroll">
+        <table class="spec-table spec-table--wide">
+          <thead>
+            <tr>
+              <th scope="col" data-en="Family">系列</th>
+              <th scope="col" data-en="Model">型号</th>
+              <th scope="col" data-en="Unit size">单台尺寸</th>
+              <th scope="col" data-en="Unit weight">单台重量</th>
+              <th scope="col" data-en="Packed size">包装尺寸</th>
+              <th scope="col" data-en="Packed weight">包装重量</th>
+              <th scope="col" data-en="Price (USD)">价格（USD）</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rangeModels.map((m) => (
+                <tr>
+                  <th scope="row">{m.family.no} · {m.family.nameZh}</th>
+                  <td>{m.model}</td>
+                  <td>{m.size}</td>
+                  <td>{m.weight.toLocaleString('en-US')} kg</td>
+                  <td>{m.carton}</td>
+                  <td>{m.gross.toLocaleString('en-US')} kg</td>
+                  <td>{money(m.price)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="specs-note" data-en="Prices are in USD and exclude tax and freight. Source: ZERUI Catalogue 2026.">
+        价格为 USD，不含税费与运费。数据来源：泽锐 2026 产品目录。
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script type="application/json" id="compare-data" set:html={JSON.stringify(compareData)}></script>
+
+<script is:inline>
+  (function () {
+    var models = JSON.parse(document.getElementById('compare-data').textContent);
+    var selA = document.getElementById('cmpA');
+    var selB = document.getElementById('cmpB');
+    var svg = document.getElementById('cmpSvg');
+    var facts = document.getElementById('cmpFacts');
+    var S = 80;
+    var BASE = 272;
+    var AX = 44;
+    var BX = 330;
+
+    models.forEach(function (m) {
+      [selA, selB].forEach(function (sel) {
+        var o = document.createElement('option');
+        o.value = m.id;
+        o.textContent = m.label;
+        sel.appendChild(o);
+      });
+    });
+
+    var find = function (id) {
+      return models.filter(function (m) { return m.id === id; })[0];
+    };
+    function fmt(n) { return n.toFixed(2); }
+    function delta(a, b) { var d = a - b; return (d >= 0 ? '+' : '') + d.toFixed(2); }
+
+    function draw() {
+      var a = find(selA.value) || models[0];
+      var b = find(selB.value) || models[1];
+      var aw = a.w * S, ah = a.h * S, ay = BASE - ah;
+      var bw = b.w * S, bh = b.h * S, by = BASE - bh;
+
+      svg.innerHTML =
+        '<text x="16" y="22" fill="rgba(203,213,225,.7)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">ELEVATION / 正立面</text>' +
+        '<line x1="16" y1="' + BASE + '" x2="604" y2="' + BASE + '" stroke="rgba(255,255,255,.16)"/>' +
+        '<rect x="' + AX + '" y="' + ay + '" width="' + aw + '" height="' + ah +
+        '" rx="5" fill="rgba(226,184,125,.20)" stroke="#e2b87d" stroke-width="1.5"/>' +
+        '<rect x="' + BX + '" y="' + by + '" width="' + bw + '" height="' + bh +
+        '" rx="5" fill="rgba(203,213,225,.05)" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="7 5"/>' +
+        '<text x="' + AX + '" y="' + (ay - 10) + '" fill="#e2b87d" font-family="JetBrains Mono, monospace" font-size="10">A</text>' +
+        '<text x="' + BX + '" y="' + (by - 10) + '" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">B</text>' +
+        '<line x1="' + AX + '" y1="' + (BASE + 12) + '" x2="' + (AX + aw) + '" y2="' + (BASE + 12) + '" stroke="rgba(226,184,125,.6)" stroke-width="1"/>' +
+        '<line x1="' + BX + '" y1="' + (BASE + 12) + '" x2="' + (BX + bw) + '" y2="' + (BASE + 12) + '" stroke="rgba(203,213,225,.5)" stroke-width="1"/>' +
+        '<text x="' + (AX + aw / 2) + '" y="' + (BASE + 30) + '" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">' + fmt(a.w) + ' m</text>' +
+        '<text x="' + (BX + bw / 2) + '" y="' + (BASE + 30) + '" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">' + fmt(b.w) + ' m</text>' +
+        '<text x="' + AX + '" y="' + (BASE + 52) + '" fill="rgba(203,213,225,.65)" font-family="JetBrains Mono, monospace" font-size="9">H ' + fmt(a.h) + ' m</text>' +
+        '<text x="' + BX + '" y="' + (BASE + 52) + '" fill="rgba(203,213,225,.65)" font-family="JetBrains Mono, monospace" font-size="9">H ' + fmt(b.h) + ' m</text>';
+
+      facts.innerHTML =
+        '<div class="fact"><span>宽度 / W</span><b>A ' + fmt(a.w) + ' m</b><b class="b">B ' + fmt(b.w) + ' m</b><em>' + delta(a.w, b.w) + ' m</em></div>' +
+        '<div class="fact"><span>深度 / D</span><b>A ' + fmt(a.d) + ' m</b><b class="b">B ' + fmt(b.d) + ' m</b><em>' + delta(a.d, b.d) + ' m</em></div>' +
+        '<div class="fact"><span>高度 / H</span><b>A ' + fmt(a.h) + ' m</b><b class="b">B ' + fmt(b.h) + ' m</b><em>' + delta(a.h, b.h) + ' m</em></div>' +
+        '<div class="fact"><span>单机重量 / Weight</span><b>A ' + a.weight.toLocaleString('en-US') + ' kg</b><b class="b">B ' + b.weight.toLocaleString('en-US') + ' kg</b><em>' +
+        (a.weight - b.weight >= 0 ? '+' : '') + (a.weight - b.weight).toLocaleString('en-US') + ' kg</em></div>';
+    }
+
+    selA.value = 'gen3-2850';
+    selB.value = 'fold-2250';
+    selA.addEventListener('change', draw);
+    selB.addEventListener('change', draw);
+    draw();
+  })();
+</script>
+
+<script type="importmap" is:inline>
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+</script>
+
+<script type="module" is:inline>
+  (async function () {
+    var data = JSON.parse(document.getElementById('compare-data').textContent);
+    var stage = document.getElementById('cmpStage');
+    var canvasHost = document.getElementById('cmpCanvas');
+    var fallback = document.getElementById('cmpFallback');
+    var selA = document.getElementById('cmpA');
+    var selB = document.getElementById('cmpB');
+    var tagA = document.getElementById('cmpTagA');
+    var tagB = document.getElementById('cmpTagB');
+    var viewBtns = [].slice.call(document.querySelectorAll('.cmp-view button'));
+
+    function find(id) {
+      return data.filter(function (m) { return m.id === id; })[0];
+    }
+
+    function setView(v) {
+      stage.dataset.view = v;
+      viewBtns.forEach(function (b) {
+        b.classList.toggle('on', b.dataset.view === v);
+      });
+    }
+
+    viewBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.disabled) return;
+        setView(b.dataset.view);
+      });
+    });
+
+    try {
+      var THREE = await import('three');
+      var orbit = await import('three/addons/controls/OrbitControls.js');
+      var OrbitControls = orbit.OrbitControls;
+
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.domElement.style.position = 'absolute';
+      renderer.domElement.style.inset = '0';
+      canvasHost.appendChild(renderer.domElement);
+      stage.classList.add('ready');
+
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      var controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.09;
+      controls.enablePan = false;
+      controls.minDistance = 2.5;
+      controls.maxDistance = 40;
+      controls.maxPolarAngle = Math.PI * 0.49;
+
+      scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x0a0d12, 1.5));
+      var dir = new THREE.DirectionalLight(0xfff0d8, 2.0);
+      dir.position.set(6, 10, 7);
+      scene.add(dir);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+
+      var root = new THREE.Group();
+      scene.add(root);
+
+      function clear() {
+        while (root.children.length) {
+          var ch = root.children.pop();
+          ch.traverse(function (o) {
+            if (o.geometry) o.geometry.dispose();
+            if (o.material) {
+              if (Array.isArray(o.material)) o.material.forEach(function (m) { m.dispose(); });
+              else o.material.dispose();
+            }
+          });
+        }
+      }
+
+      var dims = null;
+
+      function frame(spanX, spanZ, spanY) {
+        dims = { x: spanX, z: spanZ, y: spanY };
+        var vFov = (camera.fov * Math.PI) / 180;
+        var aspect = camera.aspect || 1.4;
+        var hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+        var distW = ((Math.max(spanX, spanZ) / 2) * 1.15) / Math.tan(hFov / 2);
+        var distH = ((spanY / 2) * 1.7) / Math.tan(vFov / 2);
+        var dist = Math.max(distW, distH, 3.5);
+        var ty = spanY * 0.45;
+        var v = new THREE.Vector3(0.58, 0.5, 0.64).normalize().multiplyScalar(dist);
+        camera.position.set(v.x, ty + v.y, v.z);
+        controls.target.set(0, ty, 0);
+        controls.update();
+      }
+
+      function addUnit(m, x, color, opacity, edgeColor) {
+        var geo = new THREE.BoxGeometry(m.w, m.h, m.d);
+        var mesh = new THREE.Mesh(
+          geo,
+          new THREE.MeshStandardMaterial({
+            color: color,
+            metalness: 0.25,
+            roughness: 0.55,
+            transparent: opacity < 1,
+            opacity: opacity
+          })
+        );
+        mesh.position.set(x, m.h / 2, 0);
+        mesh.add(
+          new THREE.LineSegments(
+            new THREE.EdgesGeometry(geo),
+            new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity: 0.9 })
+          )
+        );
+        root.add(mesh);
+      }
+
+      function build() {
+        clear();
+        var a = find(selA.value) || data[0];
+        var b = find(selB.value) || data[1];
+        tagA.textContent = a.label;
+        tagB.textContent = b.label;
+
+        var gap = Math.max(0.6, Math.max(a.w, b.w) * 0.16);
+        var spanX = a.w + gap + b.w;
+        var maxD = Math.max(a.d, b.d);
+        var maxH = Math.max(a.h, b.h);
+
+        addUnit(a, -spanX / 2 + a.w / 2, 0xe2b87d, 0.9, 0xf2d6a8);
+        addUnit(b, spanX / 2 - b.w / 2, 0xb9c6d6, 0.34, 0xe6edf5);
+
+        var floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(spanX * 1.5, maxD * 6),
+          new THREE.MeshStandardMaterial({ color: 0x0e1319, roughness: 1, metalness: 0 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = 0.001;
+        root.add(floor);
+
+        var grid = new THREE.GridHelper(Math.max(spanX, maxD * 5), 14, 0x2a3038, 0x1b2028);
+        grid.position.y = 0.01;
+        root.add(grid);
+
+        frame(spanX, maxD * 2.4, maxH);
+      }
+
+      function resize() {
+        var w = stage.clientWidth;
+        var h = stage.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        if (dims) frame(dims.x, dims.z, dims.y);
+      }
+      new ResizeObserver(resize).observe(stage);
+
+      selA.addEventListener('change', build);
+      selB.addEventListener('change', build);
+
+      build();
+      resize();
+
+      function tick() {
+        requestAnimationFrame(tick);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      tick();
+    } catch (err) {
+      setView('2d');
+      viewBtns.forEach(function (b) {
+        if (b.dataset.view === '3d') b.disabled = true;
+      });
+      fallback.hidden = false;
+    }
+  })();
+</script>

@@ -106,7 +106,14 @@ const structuredData = {
       name="robots"
       content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}
     />
-    <meta name="theme-color" content="#0e1116" />
+    <meta name="theme-color" content="#0A0D12" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="canonical" href={canonical} />
     {
@@ -213,6 +220,109 @@ const structuredData = {
           fill="currentColor"></path>
       </svg>
     </a>
+
+    {
+      import.meta.env.DEV && (
+        <script is:inline>
+          (function () {
+            var KEY = 'zerui-lang';
+            var root = document.documentElement;
+            var body = document.body;
+            var toggle = document.getElementById('lang-toggle');
+
+            function swapText(enabled) {
+              document.querySelectorAll('[data-en]').forEach(function (el) {
+                if (enabled) {
+                  if (!el.dataset.zh) el.dataset.zh = el.textContent;
+                  el.textContent = el.getAttribute('data-en');
+                } else if (typeof el.dataset.zh === 'string') {
+                  el.textContent = el.dataset.zh;
+                }
+              });
+              document.querySelectorAll('[data-alt-en]').forEach(function (el) {
+                if (enabled) {
+                  if (!el.dataset.altZh) el.dataset.altZh = el.alt;
+                  el.alt = el.getAttribute('data-alt-en');
+                } else if (typeof el.dataset.altZh === 'string') {
+                  el.alt = el.dataset.altZh;
+                }
+              });
+              document.querySelectorAll('[data-aria-en]').forEach(function (el) {
+                if (enabled) {
+                  if (!el.dataset.ariaZh) el.dataset.ariaZh = el.getAttribute('aria-label') || '';
+                  el.setAttribute('aria-label', el.getAttribute('data-aria-en'));
+                } else if (typeof el.dataset.ariaZh === 'string') {
+                  el.setAttribute('aria-label', el.dataset.ariaZh);
+                }
+              });
+              document.querySelectorAll('[data-ph-en]').forEach(function (el) {
+                if (enabled) {
+                  if (!el.dataset.phZh) el.dataset.phZh = el.placeholder || '';
+                  el.placeholder = el.getAttribute('data-ph-en');
+                } else if (typeof el.dataset.phZh === 'string') {
+                  el.placeholder = el.dataset.phZh;
+                }
+              });
+              document.querySelectorAll('.model-zh').forEach(function (el) {
+                el.hidden = enabled;
+              });
+            }
+
+            function applyMeta(enabled) {
+              if (!body) return;
+              var title = enabled ? body.dataset.titleEn : body.dataset.titleZh;
+              var desc = enabled ? body.dataset.descEn : body.dataset.descZh;
+              if (title) {
+                document.title = title;
+                document
+                  .querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')
+                  .forEach(function (m) {
+                    m.setAttribute('content', title);
+                  });
+              }
+              if (desc) {
+                document
+                  .querySelectorAll(
+                    'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]'
+                  )
+                  .forEach(function (m) {
+                    m.setAttribute('content', desc);
+                  });
+              }
+            }
+
+            function setLang(lang) {
+              var isEn = lang === 'en';
+              root.lang = isEn ? 'en' : 'zh-CN';
+              root.dataset.lang = isEn ? 'en' : 'zh';
+              swapText(isEn);
+              applyMeta(isEn);
+              if (toggle) {
+                toggle.textContent = isEn ? '中文' : 'EN';
+                toggle.setAttribute('aria-label', isEn ? 'Switch to Chinese' : 'Switch to English');
+              }
+            }
+
+            var saved = null;
+            try {
+              saved = localStorage.getItem(KEY);
+            } catch (e) {}
+            setLang(saved === 'zh' ? 'zh' : 'en');
+
+            if (toggle) {
+              toggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                var next = root.dataset.lang === 'en' ? 'zh' : 'en';
+                setLang(next);
+                try {
+                  localStorage.setItem(KEY, next);
+                } catch (err) {}
+              });
+            }
+          })();
+        </script>
+      )
+    }
 
     <script>
       import '../scripts/main.js';

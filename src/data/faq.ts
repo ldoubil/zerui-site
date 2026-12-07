@@ -234,7 +234,7 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
 // 部分问答文末的「相关页面」内链，按条目 id 对应
 export const faqLinks: Record<string, { href: string; zh: string; en: string }> = {
   'what-is-a-pod': { href: '/products/', zh: '相关页面：产品系列', en: 'Related: the product range' },
-  'minimum-order': { href: '/dealer-program/', zh: '相关页面：经销商计划', en: 'Related: dealer program' },
+  'minimum-order': { href: '/custom/#dealer', zh: '相关页面：经销商计划', en: 'Related: dealer program' },
   'lead-time': { href: '/resources/shipping/', zh: '相关页面：包装与运输', en: 'Related: packing & shipping' },
   customise: { href: '/custom/', zh: '相关页面：定制与 OEM', en: 'Related: custom & OEM' },
   'international-shipping': {
@@ -252,7 +252,7 @@ export const faqLinks: Record<string, { href: string; zh: string; en: string }> 
     zh: '相关页面：安装前准备',
     en: 'Related: installation preparation',
   },
-  'quote-info': { href: '/contact/', zh: '相关页面：联系我们', en: 'Related: contact us' },
+  'quote-info': { href: '/about/#contact', zh: '相关页面：联系我们', en: 'Related: contact us' },
   'whole-or-module': {
     href: '/products/modular/',
     zh: '相关页面：模块化户外厨房',
@@ -269,6 +269,6 @@ export const faqLinks: Record<string, { href: string; zh: string; en: string }> 
     zh: '相关页面：安装前准备',
     en: 'Related: installation preparation',
   },
-  'after-sales': { href: '/contact/', zh: '相关页面：联系我们', en: 'Related: contact us' },
-  'spare-parts': { href: '/contact/', zh: '相关页面：联系我们', en: 'Related: contact us' },
+  'after-sales': { href: '/about/#contact', zh: '相关页面：联系我们', en: 'Related: contact us' },
+  'spare-parts': { href: '/about/#contact', zh: '相关页面：联系我们', en: 'Related: contact us' },
 };

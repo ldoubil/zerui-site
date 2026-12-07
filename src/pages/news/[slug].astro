@@ -205,7 +205,7 @@ const jsonLd = [
         titleEn="Interested in this pod or configuration?"
         descZh="把场地尺寸与目标市场发过来，我们按你的配置确认尺寸、设备与出运方案。"
         descEn="Send your site dimensions and target market; we will confirm dimensions, equipment and shipping for your configuration."
-        secondaryLabelZh="查看收藏"
+        secondaryLabelZh="查看商品列表"
         secondaryLabelEn="See the collection"
         secondaryHref="/products/"
         noteZh="中文 / English 均可沟通；图纸与照片可直接在 WhatsApp 发送。"
@@ -265,8 +265,11 @@ const jsonLd = [
     margin: 8px 0;
   }
   .article-related a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--brass);
+    transition: color 0.2s;
+  }
+  .article-related a:hover {
+    color: var(--ink);
   }
   .article-figure {
     margin: 0 0 26px;

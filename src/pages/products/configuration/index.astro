@@ -1,0 +1,117 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { configModels, configFamilies, featureDefs } from '../../../data/config';
+import '../../../styles/product-tools.css';
+---
+
+<Layout
+  path="/products/configuration/"
+  current="/products/"
+  titleZh="配置差异｜ZERUI 户外厨房"
+  titleEn="Configuration Differences | ZERUI Outdoor Kitchens"
+  descZh="ZERUI 九款户外厨房舱的配置差异：推杆、水槽、吊柜、电磁炉、油烟机、音响与冰箱。"
+  descEn="Configuration differences across nine ZERUI outdoor kitchen pods: actuators, sink, wall units, induction, hood, audio and fridge."
+>
+  <header class="tool-head">
+    <div class="wrap">
+      <div class="tool-crumb">
+        <a href="/products/" data-en="Products">商品</a>
+        <span class="sep">/</span>
+        <span data-en="Configuration differences">配置差异</span>
+        <span class="idx">03 / 05</span>
+      </div>
+      <div class="tool-head-row">
+        <h1 data-en="Configuration differences">配置差异</h1>
+        <p data-en="Nine models, item by item. A checkmark means standard; a dash means not included.">
+          九款型号逐项对照：勾选为标配，横线为不含。
+        </p>
+      </div>
+      <nav class="prod-subnav" aria-label="Product sections">
+        <a href="/products/" data-en="Overview">概览</a>
+        <a href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+        <a class="on" href="/products/configuration/" data-en="Configuration">配置差异</a>
+        <a href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
+        <a href="/products/loading/" data-en="Container loading">装柜方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="prod-section">
+    <div class="wrap">
+      <div class="cfg-bar" id="cfgBar">
+        <button type="button" class="on" data-filter="all" data-en="All">全部</button>
+        {
+          configFamilies.map((f) => (
+            <button type="button" data-filter={f.id} data-en={f.en}>{f.zh}</button>
+          ))
+        }
+      </div>
+
+      <div class="cfg-wrap">
+        <table class="cfg">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              {
+                configModels.map((m) => (
+                  <th scope="col" data-family={m.familyId}>
+                    <span data-en={m.familyEn}>{m.familyZh}</span>
+                    <b>{m.model}</b>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody>
+            {
+              featureDefs.map((f) => (
+                <tr>
+                  <th scope="row" data-en={f.en}>{f.zh}</th>
+                  {configModels.map((m) => (
+                    <td data-family={m.familyId}>
+                      {m.include.includes(f.key) ? (
+                        <span class="yes" aria-label="included">✓</span>
+                      ) : (
+                        <span class="no" aria-label="not included">—</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="cfg-note" data-en="Based on the 2026 configuration sheets. Custom fit-outs can add or remove items.">
+        依据 2026 配置表整理；定制配置可增减项目。
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('cfgBar');
+    var cells = document.querySelectorAll('.cfg [data-family]');
+
+    function apply(filter) {
+      bar.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('on', b.dataset.filter === filter);
+      });
+      cells.forEach(function (cell) {
+        cell.classList.toggle('is-off', filter !== 'all' && cell.dataset.family !== filter);
+      });
+    }
+
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      apply(btn.dataset.filter);
+      if (history.replaceState) history.replaceState(null, '', '#' + btn.dataset.filter);
+    });
+
+    var hash = (location.hash || '').replace('#', '');
+    if (['gen2', 'gen3', 'fold', 'simple'].indexOf(hash) >= 0) apply(hash);
+  })();
+</script>

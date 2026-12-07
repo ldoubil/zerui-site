@@ -1,57 +1,27 @@
 ---
-import { getHeroSources } from '../lib/hero-images';
-
-const { desktopAvif, desktopWebp, mobileAvif, mobileWebp } = await getHeroSources();
+import { Image } from 'astro:assets';
+import { images } from '../lib/images';
 ---
 
 <section class="hero hero-photo" aria-labelledby="hero-title">
   <div class="hero-media" aria-hidden="true">
-    <picture>
-      <source
-        media="(max-width: 900px)"
-        type="image/avif"
-        srcset={mobileAvif.srcSet.attribute}
-        sizes="100vw"
-      />
-      <source
-        media="(max-width: 900px)"
-        type="image/webp"
-        srcset={mobileWebp.srcSet.attribute}
-        sizes="100vw"
-      />
-      <source type="image/avif" srcset={desktopAvif.srcSet.attribute} sizes="100vw" />
-      <source type="image/webp" srcset={desktopWebp.srcSet.attribute} sizes="100vw" />
-      <img
-        src={desktopWebp.src}
-        width={desktopWebp.attributes.width}
-        height={desktopWebp.attributes.height}
-        alt=""
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="hero-photo-img"
-      />
-    </picture>
+    <Image
+      src={images.heroNight}
+      alt=""
+      widths={[640, 960, 1280, 1600, 2048]}
+      sizes="100vw"
+      quality={92}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-photo-img"
+    />
     <div class="hero-scrim"></div>
   </div>
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow" data-en="Outdoor Kitchen Manufacturer · OEM / ODM">
-        OUTDOOR KITCHEN MANUFACTURER · OEM / ODM
-      </p>
-
-      <h1 id="hero-title">
-        <span class="h1-line" data-en="Stainless Steel Outdoor Kitchen Pod">不锈钢户外厨房舱</span>{' '}
-        <span class="h1-line brass" data-en="Manufacturer">制造商</span>
-      </h1>
-
-      <p
-        class="lede"
-        data-en="Stainless steel outdoor kitchens, made in our own factory. Built to your site and market, with OEM options."
-      >
-        不锈钢户外厨房，自有工厂制造。按场地与市场定制，可做 OEM。
-      </p>
+      <h1 id="hero-title" class="hero-title-solo" data-en="Outdoor Kitchen">户外厨房</h1>
 
       <div class="cta-row">
         <a
@@ -60,9 +30,38 @@ const { desktopAvif, desktopWebp, mobileAvif, mobileWebp } = await getHeroSource
           href="https://wa.me/8617853993611"
           target="_blank"
           rel="noopener"
-          data-en="Request a Proposal">获取定制方案</a
+          data-en="Get a Quote">获取报价</a
         >
-        <a class="btn btn-line" href="/factory/" data-en="Tour the Factory">参观工厂与工艺</a>
+        <a class="btn btn-line" href="/products/" data-en="Explore the Range">浏览全系产品</a>
+      </div>
+
+      <div class="hero-spec" aria-label="Factory benchmark">
+        <div class="hero-spec-top">
+          <span>Factory Benchmark</span>
+          <span>EST. 2019 · LINYI</span>
+        </div>
+        <div class="hero-spec-grid">
+          <div class="hero-spec-cell">
+            <b>2.24–3.50 m</b>
+            <span data-en="Widths">整机宽度</span>
+          </div>
+          <div class="hero-spec-cell">
+            <b>530–1,000 kg</b>
+            <span data-en="Unit Weight">单机重量</span>
+          </div>
+          <div class="hero-spec-cell">
+            <b>1 Unit</b>
+            <span data-en="Minimum Order">起订量</span>
+          </div>
+          <div class="hero-spec-cell">
+            <b>20 Days</b>
+            <span data-en="Production Cycle">生产周期</span>
+          </div>
+        </div>
+        <div class="hero-spec-foot">
+          <span>WhatsApp · +86 178 5399 3611</span>
+          <i>★</i>
+        </div>
       </div>
     </div>
   </div>

@@ -1,75 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import PageHero from '../../components/PageHero.astro';
-import InquiryCard from '../../components/InquiryCard.astro';
-import { images } from '../../lib/images';
-import { pods } from '../../data/pods';
+import { rangeFamilies } from '../../data/range';
+import '../../styles/product-tools.css';
 
-const rangeRows = [
-  {
-    model: 'Standard',
-    modelZh: '标准款',
-    size: '2.85 × 0.73 × 2.28 m',
-    sizeImperial: '112 × 29 × 90 in',
-    weight: '800 kg',
-    weightImperial: '1,764 lb',
-    packedSize: '2.93 × 0.78 × 2.46 m',
-    packedSizeImperial: '115 × 31 × 97 in',
-    packedWeight: '900 kg',
-    packedWeightImperial: '1,984 lb',
-  },
-  {
-    model: 'Original',
-    modelZh: '原创款',
-    size: '2.25 × 0.73 × 2.28 m',
-    sizeImperial: '89 × 29 × 90 in',
-    weight: '650 kg',
-    weightImperial: '1,433 lb',
-    packedSize: '2.33 × 0.78 × 2.46 m',
-    packedSizeImperial: '92 × 31 × 97 in',
-    packedWeight: '760 kg',
-    packedWeightImperial: '1,676 lb',
-  },
-  {
-    model: 'Flagship',
-    modelZh: '旗舰款',
-    size: '3.50 × 0.73 × 2.28 m',
-    sizeImperial: '138 × 29 × 90 in',
-    weight: '900 kg',
-    weightImperial: '1,984 lb',
-    packedSize: '3.58 × 0.78 × 2.46 m',
-    packedSizeImperial: '141 × 31 × 97 in',
-    packedWeight: '1,030 kg',
-    packedWeightImperial: '2,271 lb',
-  },
-  {
-    model: 'Foldable',
-    modelZh: '折叠款',
-    size: '2.80 × 0.96 × 1.15 m',
-    sizeNoteZh: '顶篷收起',
-    sizeNoteEn: 'canopy closed',
-    sizeImperial: '110 × 38 × 45 in',
-    weight: '600 kg',
-    weightImperial: '1,323 lb',
-    packedSize: '2.93 × 1.04 × 1.24 m',
-    packedSizeImperial: '115 × 41 × 49 in',
-    packedWeight: '680 kg',
-    packedWeightImperial: '1,499 lb',
-  },
-  {
-    model: 'Simple (Terrace)',
-    modelZh: '简版（露台）',
-    size: '2.85 × 0.91 × 2.37 m',
-    sizeImperial: '112 × 36 × 93 in',
-    weight: '600 kg',
-    weightImperial: '1,323 lb',
-    packedSize: '2.93 × 1.12 × 2.47 m',
-    packedSizeImperial: '115 × 44 × 97 in',
-    packedWeight: '700 kg',
-    packedWeightImperial: '1,543 lb',
-  },
-];
+const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
 ---
 
 <Layout
@@ -77,195 +11,134 @@ const rangeRows = [
   current="/products/"
   titleZh="户外厨房舱与预制厨房｜ZERUI"
   titleEn="Outdoor Kitchen Pods & Prefab Kitchens | ZERUI"
-  descZh="户外厨房舱与预制户外厨房：五款工厂型号，不锈钢结构、集成烹饪台与可升降顶篷。"
-  descEn="Outdoor kitchen pods and prefab outdoor kitchens: five factory models with stainless steel structures, integrated cooking stations and lift-up canopies."
+  descZh="户外厨房舱与预制户外厨房：四大系列、九款工厂型号，不锈钢结构、集成烹饪台与可升降顶篷。"
+  descEn="Outdoor kitchen pods and prefab outdoor kitchens: four families and nine factory models with stainless steel structures, integrated cooking stations and lift-up canopies."
 >
-  <PageHero
-    eyebrowZh="系列 / 01"
-    eyebrowEn="THE COLLECTION / 01"
-    titleZh="户外厨房舱与预制厨房。"
-    titleEn="Outdoor kitchen pods and prefab kitchens."
-    ledeZh="预制的一体化户外厨房舱和模块化户外厨房套件——在我们工厂预制，配备可配置的不锈钢结构、集成烹饪台和可升降式遮阳篷。"
-    ledeEn="Prefabricated, all-in-one outdoor kitchen pods and modular outdoor kitchen kits — pre-built at our factory with configurable stainless steel structures, integrated cooking stations and lift-up canopies."
-  />
+  <section class="prod-hero">
+    <div class="wrap prod-hero-grid">
+      <div class="prod-hero-copy">
+        <p class="eyebrow" data-en="PRODUCT RANGE · 2026">产品系列 · 2026</p>
+        <h1>
+          <span data-en="Four families.">四大系列。</span><br />
+          <span class="brass" data-en="Nine models.">九款型号。</span>
+        </h1>
+        <p class="lede" data-en="Pick a family. Configuration, size and container loading each have their own page.">
+          先选系列。配置差异、尺寸对比与装柜方案，各自单独一页。
+        </p>
+        <nav class="prod-subnav" aria-label="Product sections">
+          <a class="on" href="/products/" data-en="Overview">概览</a>
+          <a href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+          <a href="/products/configuration/" data-en="Configuration">配置差异</a>
+          <a href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
+          <a href="/products/loading/" data-en="Container loading">装柜方案</a>
+        </nav>
+      </div>
+      <figure class="prod-hero-media">
+        <img
+          src="/images/catalogue/family-6.webp"
+          alt="泽锐三代户外厨房舱，顶篷升起"
+          data-alt-en="ZERUI 3rd generation outdoor kitchen pod with canopy raised"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </section>
 
-  <section class="section">
+  <section class="prod-section">
     <div class="wrap">
-      <div class="pod-grid">
+      <header class="prod-head">
+        <span class="prod-no">01</span>
+        <h2 data-en="Choose a family">先选系列</h2>
+      </header>
+
+      <div class="fam-grid">
         {
-          pods.map((pod) => (
-            <a class="pod-card" href={`/product/${pod.slug}/`}>
-              <div class="pod-media">
-                <Image
-                  src={images[pod.image]}
-                  alt={pod.altZh}
-                  data-alt-en={pod.altEn}
-                  widths={[480, 800, 1200]}
-                  sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+          rangeFamilies.map((f) => (
+            <article class="fam" data-family={f.id}>
+              <div class="fam-media">
+                <img
+                  src={f.image}
+                  alt={`${f.nameZh}户外厨房`}
+                  data-alt-en={`ZERUI ${f.nameEn} outdoor kitchen`}
                   loading="lazy"
                   decoding="async"
                 />
               </div>
-              <div class="pod-copy">
-                <p class="pod-full">{pod.fullEn}</p>
-                <span class="eyebrow" data-en={pod.seriesEn}>{pod.seriesZh}</span>
-                <h3 class="pod-name" data-en={pod.nameEn}>{pod.nameZh}</h3>
-                <span class="pod-link" data-en="Explore configuration ↗">探索配置 ↗</span>
+              <div class="fam-body">
+                <div class="fam-row">
+                  <span>FAMILY {f.no}</span>
+                  <span data-en={`${f.models.length} models`}>{f.models.length} 款</span>
+                </div>
+                <h3 data-en={f.nameEn}>{f.nameZh}</h3>
+                <p class="fam-tag" data-en={f.tagEn}>{f.tagZh}</p>
+                <div class="fam-foot">
+                  <span class="fam-price">
+                    {money(f.from)}
+                    <small data-en="from">起</small>
+                  </span>
+                  <a class="fam-pick" href={`/products/configuration/#${f.id}`} data-en="Configure →">
+                    配置 →
+                  </a>
+                </div>
               </div>
-            </a>
+            </article>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="prod-section">
     <div class="wrap">
-      <div class="editorial">
-        <h2 data-en="Designed as a complete outdoor kitchen">按一整套户外厨房来设计</h2>
-        <p
-          data-en="Unlike a standalone grill or cabinet, a kitchen pod brings cooking, preparation, storage and optional refrigeration together in a single coordinated unit. Specify the footprint, opening mechanism, finish and equipment according to your market. Standard dimensions and packed weights for every model are listed in the full range table below. If the grill is the centre of your outdoor cooking, our professional grills bring the most cooking-focused configurations together in one place."
-        >
-          与一台独立的烤炉或<a href="/products/cabinets/">一组柜体</a>不同，厨房舱把烹饪、备餐、收纳和可选的冷藏放在同一个协同单元里。
-          按你的市场确定占地尺寸、开合方式、表面与设备。每个型号的标准尺寸与装箱重量都列在下方全系表中。
-          如果烧烤才是户外烹饪的核心，我们的<a href="/products/grills/">专业烧烤炉</a>把最偏烹饪的配置集中在一起。
-        </p>
+      <header class="prod-head">
+        <span class="prod-no">02</span>
+        <h2 data-en="Go deeper">继续了解</h2>
+      </header>
 
-        <h2 data-en="Choose a configuration, not just a finish">先定配置，不只是选表面</h2>
-        <p
-          data-en="Discuss stainless steel grade, corrosion exposure, canopy operation, heat sources and electrical specifications before approval. Components, appliance availability and compliance documentation vary by destination."
-        >
-          确认之前，先讨论不锈钢牌号、腐蚀环境、顶篷操作、热源与电气规格。
-          部件、设备供应与合规文件随目的地不同而变化。
-        </p>
-
-        <h2 data-en="Built as modular outdoor kitchen kits">以模块化户外厨房套件来制造</h2>
-        <p
-          data-en="Every pod is planned as a modular outdoor kitchen kit: a stainless steel structure module, a cooking module, a preparation and sink module, and storage or refrigeration modules, all configured around one shared frame and canopy. Dealers can take a complete pod as a single unit, or build a market-specific range by combining the same modules in different layouts, finishes and widths. Because the modules are engineered together at our factory, the finished pod works as one coordinated unit rather than a run of separate cabinets to align on site."
-        >
-          每个舱都按模块化户外厨房套件来规划：不锈钢结构模块、烹饪模块、备餐与水槽模块，
-          以及收纳或冷藏模块，全部围绕同一套框架与顶篷配置。经销商可以整舱采购，
-          也可以用同一批模块，按不同布局、表面和宽度组合出适合本地市场的产品线。
-          因为模块在工厂里一起设计，成品舱是一个协同工作的整体，而不是到场后还要对齐的一排独立柜体。
-        </p>
-        <p
-          data-en="Tell us your market and the configurations you want to offer. We confirm the module combination, equipment list and drawings in writing before production, so the pods you receive match the range you planned. The full system is explained on our modular outdoor kitchen page."
-        >
-          告诉我们你的市场和想提供的配置。投产前，我们会以书面确认模块组合、设备清单与图纸，
-          确保收到的舱与你规划的产品线一致。完整系统见<a href="/products/modular/">模块化户外厨房</a>页面。
-        </p>
-
-        <h2 data-en="Prefab layouts, including L-shaped kitchens">预制布局，包括 L 型厨房</h2>
-        <p
-          data-en="Because every pod is pre-built on a shared frame, the layout can follow the space: a straight island run for a narrow terrace, or a prefab L-shaped outdoor kitchen that turns a corner and separates the cooking zone from preparation and serving. L-shaped and corner arrangements are planned from the same modules and confirmed by drawing before production, so the finished kitchen arrives as one coordinated unit rather than a run of separate cabinets to align on site. Our integrated islands page looks at the straight and L-shaped layouts in detail."
-        >
-          因为每个舱都在共享框架上预制，布局可以跟着空间走：窄露台用直排岛台，
-          转角处用预制 L 型户外厨房，把烹饪区与备餐、服务区分开。L 型与转角布局由同一批模块规划，
-          并在生产前以图纸确认，成品到场就是一个协同单元，而不是一排需要现场对齐的独立柜体。
-          <a href="/products/islands/">一体化岛台</a>页面详细说明直排与 L 型布局。
-        </p>
+      <div class="tool-grid">
+        <a class="tool" href="/products/configuration/">
+          <span class="tool-no">01 / CONFIGURATION</span>
+          <h3 data-en="Configuration">配置差异</h3>
+          <p data-en="Which model gets wall units, induction, audio or a hood. One matrix, no guessing.">
+            哪款有吊柜、电磁炉、音响或油烟机。一张表看清。
+          </p>
+          <span class="tool-go" data-en="Open matrix →">打开配置矩阵 →</span>
+        </a>
+        <a class="tool" href="/products/compare/">
+          <span class="tool-no">02 / SIZE</span>
+          <h3 data-en="Size comparison">尺寸对比</h3>
+          <p data-en="Two models drawn to scale, plus the full dimension table.">
+            两台型号按比例叠加，附完整尺寸表。
+          </p>
+          <span class="tool-go" data-en="Compare models →">对比型号 →</span>
+        </a>
+        <a class="tool" href="/products/loading/">
+          <span class="tool-no">03 / LOADING</span>
+          <h3 data-en="Container loading">装柜方案</h3>
+          <p data-en="See a 40 ft container fill itself. 12 units or 30, depending on the model.">
+            40 尺柜自动排满：同样的柜，12 台或 30 台。
+          </p>
+          <span class="tool-go" data-en="Open 3D plan →">打开 3D 装柜 →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section--pale" id="range">
+  <section class="prod-section">
     <div class="wrap">
-      <div class="editorial">
-        <h2 data-en="The full range">全系尺寸与重量</h2>
-        <p
-          data-en="Every ZERUI pod is built on one of five factory models. The table below lists the standard dimensions and packed weights we build to — the figures your freight forwarder will ask for first. Two of our series present range models directly: the Chef Edition is the Flagship model, and the Lumière is the Standard model. Talk to us about the Foldable and Simple (Terrace) models for your market."
-        >
-          每个泽锐厨房舱都基于五种工厂型号。下表是标准尺寸与装箱重量——也是货代最先会问的数据。
-          其中两个系列直接对应型号：Chef Edition 是旗舰款，Lumière 是标准款。
-          折叠款与简版（露台）可以按你的市场单独沟通。
-        </p>
+      <div class="cta-band">
+        <div>
+          <h3 data-en="Need the full catalogue?">需要完整目录？</h3>
+          <p data-en="Nine models, dimensions, container counts and configuration — all on the site.">
+            九款型号、尺寸、装柜数与配置，站内直接看。
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-solid" href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+          <a class="btn btn-line" href="/about/#contact" data-en="Talk to us">联系我们</a>
+        </div>
       </div>
-
-      <div class="table-scroll table-scroll--wide">
-        <table class="spec-table spec-table--wide">
-          <thead>
-            <tr>
-              <th scope="col" data-en="Model">型号</th>
-              <th scope="col" data-en="Unit size (W × D × H)">单台尺寸（宽 × 深 × 高）</th>
-              <th scope="col" data-en="Unit weight">单台重量</th>
-              <th scope="col" data-en="Packed size">包装尺寸</th>
-              <th scope="col" data-en="Packed weight">包装重量</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              rangeRows.map((row) => (
-                <tr>
-                  <th scope="row">
-                    {row.model}
-                    <span class="model-zh">{row.modelZh}</span>
-                  </th>
-                  <td>
-                    {row.size}
-                    <span class="cell-note">{row.sizeImperial}</span>
-                    {row.sizeNoteZh && (
-                      <span class="cell-note" data-en={row.sizeNoteEn}>({row.sizeNoteZh})</span>
-                    )}
-                  </td>
-                  <td>
-                    {row.weight}
-                    <span class="cell-note">{row.weightImperial}</span>
-                  </td>
-                  <td>
-                    {row.packedSize}
-                    <span class="cell-note">{row.packedSizeImperial}</span>
-                  </td>
-                  <td>
-                    {row.packedWeight}
-                    <span class="cell-note">{row.packedWeightImperial}</span>
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-
-      <p class="table-hint" data-en="Swipe sideways to see packed sizes and weights.">
-        左右滑动查看包装尺寸与重量。
-      </p>
-
-      <div class="editorial editorial--after">
-        <p
-          data-en="The Simple (Terrace) takes a different approach: an open-frame structure under a fixed roof, with no enclosed canopy and no range hood — a lighter terrace kitchen for covered patios and garden rooms, with the grill, sink and refrigeration set into an open steel frame."
-        >
-          简版（露台）采用另一种做法：固定顶棚下的开放框架，没有封闭顶篷，也不带油烟机——
-          更轻的露台厨房，适合有顶的庭院与花园房，烤炉、水槽与冷藏安装在开放的钢框架内。
-        </p>
-      </div>
-
-      <figure class="range-figure">
-        <Image
-          src={images.modular}
-          alt="简版（露台）开放框架户外厨房舱，固定顶棚，集成烤炉、水槽与收纳"
-          data-alt-en="Simple (Terrace) open-frame outdoor kitchen pod with fixed roof, built-in grill, sink and storage"
-          widths={[640, 900, 1200]}
-          sizes="(max-width: 760px) 100vw, 720px"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption data-en="The Simple (Terrace): our open-frame model for covered terraces.">
-          简版（露台）：固定顶棚的开放框架型号。
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <InquiryCard
-        eyebrowZh="从你的项目开始"
-        eyebrowEn="YOUR PROJECT STARTS HERE"
-        titleZh="让户外，值得聚在一起。"
-        titleEn="Make the outdoors worth gathering in."
-        descZh="告诉我们市场、配置与数量，我们帮你把下一台厨房舱定下来。"
-        descEn="Tell us your market, configuration and quantity. We will help define your next kitchen pod."
-      />
     </div>
   </section>
 </Layout>

@@ -115,7 +115,7 @@ export const pods: Pod[] = [
   {
     slug: 'lumiere',
     fullEn: 'Lumière integrated outdoor kitchen pod',
-    seriesZh: '庭院收藏',
+    seriesZh: '庭院系列',
     seriesEn: 'Courtyard collection',
     nameZh: '卢米埃尔',
     nameEn: 'Lumière',
@@ -213,7 +213,7 @@ export const pods: Pod[] = [
   {
     slug: 'copper-studio',
     fullEn: 'Copper Studio integrated outdoor kitchen pod',
-    seriesZh: '娱乐收藏',
+    seriesZh: '娱乐系列',
     seriesEn: 'Entertainment collection',
     nameZh: 'Copper Studio',
     nameEn: 'Copper Studio',
@@ -309,7 +309,7 @@ export const pods: Pod[] = [
   {
     slug: 'chef-edition',
     fullEn: 'Chef Edition integrated outdoor kitchen pod',
-    seriesZh: '烹饪收藏',
+    seriesZh: '烹饪系列',
     seriesEn: 'Cooking collection',
     nameZh: '厨师版',
     nameEn: 'Chef Edition',
@@ -405,7 +405,7 @@ export const pods: Pod[] = [
   {
     slug: 'mirror-edition',
     fullEn: 'Mirror Edition integrated outdoor kitchen pod',
-    seriesZh: '建筑收藏',
+    seriesZh: '建筑系列',
     seriesEn: 'Architectural collection',
     nameZh: '镜像版',
     nameEn: 'Mirror Edition',

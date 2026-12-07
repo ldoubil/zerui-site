@@ -1,134 +1,381 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import MediaBand from '../../components/MediaBand.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { images } from '../../lib/images';
-import { principles, audiences } from '../../data/site';
+import { principles, audiences, SITE } from '../../data/site';
+
+const waHref = `https://wa.me/${SITE.waNumber}`;
+
+const factoryImages = [
+  {
+    image: images.aboutBand,
+    captionZh: '材料准备',
+    captionEn: 'Material preparation',
+    altZh: '待加工的不锈钢板材与型材',
+    altEn: 'Raw stainless steel sheet stock prepared for outdoor kitchen pod fabrication',
+  },
+  {
+    image: images.factoryWeld,
+    captionZh: '金工加工区',
+    captionEn: 'Metal fabrication area',
+    altZh: '舱体框架与柜体面板开料、折弯与焊接的加工区',
+    altEn: 'Fabrication area where pod frames and cabinet panels are cut, bent and welded',
+  },
+  {
+    image: images.factoryLine,
+    captionZh: '成品与装配',
+    captionEn: 'Finished units & assembly',
+    altZh: '工厂内装配并检查完成的户外厨房舱',
+    altEn: 'Finished outdoor kitchen pods assembled and checked on the factory floor',
+  },
+  {
+    image: images.factoryPack,
+    captionZh: '出口木箱，待装柜',
+    captionEn: 'Export crates, ready for loading',
+    altZh: '临沂工厂内待装柜的出口木箱包装',
+    altEn: 'Finished outdoor kitchen pods packed in timber export crates at the Linyi factory',
+  },
+  {
+    image: images.project02,
+    captionZh: '车间入口',
+    captionEn: 'Workshop entrance',
+    altZh: '临沂工厂车间入口',
+    altEn: 'Entrance to the Linyi factory workshop',
+  },
+];
+
+const factoryVideos = [
+  {
+    src: '/videos/packing.mp4',
+    poster: '/videos/poster-packing.webp',
+    captionZh: '缠膜与木箱包装',
+    captionEn: 'Wrapping and timber crating',
+  },
+  {
+    src: '/videos/loading.mp4',
+    poster: '/videos/poster-loading.webp',
+    captionZh: '工厂装柜',
+    captionEn: 'Container loading at the factory',
+  },
+  {
+    src: '/videos/showroom.mp4',
+    poster: '/videos/poster-showroom.webp',
+    captionZh: '临沂展厅整列',
+    captionEn: 'The showroom line-up at Linyi',
+  },
+];
+
+const contactNotes = [
+  {
+    titleZh: '响应方式',
+    titleEn: 'How we reply',
+    descZh: '工作时间内会陆续处理消息。跨时区时直接留言即可，我们看到后会按顺序回复；具体项目问题以书面信息为准。',
+    descEn: 'Messages are handled through working hours. Across time zones, just leave a message and we reply in order; project specifics are confirmed in writing.',
+  },
+  {
+    titleZh: '带上这些信息',
+    titleEn: 'What to include',
+    descZh: '场地照片或草图、可用尺寸、想放的设备、目标市场与大致数量。信息越完整，第一版建议越具体。',
+    descEn: 'Site photos or a sketch, available dimensions, intended equipment, target market and approximate quantity. The more complete, the more specific the first response.',
+  },
+  {
+    titleZh: '沟通语言',
+    titleEn: 'Languages',
+    descZh: '中文与英文都可以。图纸、清单与照片可以直接在 WhatsApp 对话中发送，不需要先整理成正式文件。',
+    descEn: 'Chinese and English both work. Drawings, lists and photos can be sent directly in WhatsApp; there is no need to prepare a formal document first.',
+  },
+];
 ---
 
 <Layout
   path="/about/"
   current="/about/"
-  titleZh="关于泽锐｜ZERUI 不锈钢户外厨房制造"
-  titleEn="About ZERUI | Stainless Steel Outdoor Kitchen Manufacturing"
-  descZh="泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂。我们相信结构优先、暗处用料与整机交付，为经销商、设计机构与庭院业主提供可定制的户外厨房。"
-  descEn="ZERUI is a stainless steel outdoor kitchen manufacturer built on three ideas: structure first, materials where they are hidden, and delivery as a whole unit."
+  titleZh="关于泽锐｜工厂、做法与联系"
+  titleEn="About ZERUI | Factory, Approach and Contact"
+  descZh="泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂。了解我们的做法、临沂工厂、制造与出口能力，以及联系方式。"
+  descEn="ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China. Our approach, factory, manufacturing capability and contact details."
 >
   <PageHero
-    eyebrowZh="ABOUT ZERUI"
+    eyebrowZh="关于泽锐"
     eyebrowEn="ABOUT ZERUI"
-    titleZh="把户外厨房当成建筑的一部分"
-    titleEn="Treating an outdoor kitchen as part of the building"
-    ledeZh="户外厨房看起来像家具，实际更接近建筑：要经得住日晒、雨水、盐雾与温差，还要在几年之后仍然好用。泽锐只做这一件事。"
-    ledeEn="An outdoor kitchen looks like furniture but behaves more like a building: it has to take sun, rain, salt air and temperature swings, and still work years later. This is the one thing ZERUI does."
-  />
+    titleZh="工厂、做法与联系"
+    titleEn="Factory, approach and contact"
+    ledeZh="一家只做不锈钢户外厨房的制造工厂：我们的做法、临沂工厂与联系方式，都放在这一页。"
+    ledeEn="A factory that only builds stainless steel outdoor kitchens: our approach, the Linyi workshop and how to reach us."
+  >
+    <nav class="company-nav" aria-label="About sections">
+      <a class="on" href="#about" data-en="About">关于</a>
+      <a href="#factory" data-en="Factory">工厂</a>
+      <a href="#contact" data-en="Contact">联系</a>
+    </nav>
+  </PageHero>
 
-  <MediaBand
-    image={images.aboutBand}
-    altZh="户外厨房与工厂车间"
-    altEn="Outdoor kitchen and factory workshop"
-    captionZh="泽锐 zerui · 不锈钢户外厨房"
-    captionEn="ZERUI · stainless steel outdoor kitchens"
-  />
+  <section id="about" class="section-anchor">
+    <MediaBand
+      image={images.aboutBand}
+      altZh="户外厨房与工厂车间"
+      altEn="Outdoor kitchen and factory workshop"
+      captionZh="泽锐 zerui · 不锈钢户外厨房"
+      captionEn="ZERUI · stainless steel outdoor kitchens"
+    />
 
-  <section class="section">
-    <div class="wrap">
-      <div class="split split--text">
-        <div class="split-copy">
-          <p class="eyebrow" data-en="WHY OUTDOOR KITCHENS">为什么是户外厨房</p>
-          <h2 class="section-title" data-en="The hard part is not how it looks">
-            难的不是好看
-          </h2>
+    <div class="section">
+      <div class="wrap">
+        <div class="split split--text">
+          <div class="split-copy">
+            <p class="eyebrow" data-en="WHY OUTDOOR KITCHENS">为什么是户外厨房</p>
+            <h2 class="section-title" data-en="The hard part is not how it looks">
+              难的不是好看
+            </h2>
+          </div>
+          <div class="split-copy">
+            <p
+              class="lede"
+              data-en="Most outdoor kitchens fail quietly: a corner that holds water, a cabinet interior that was never specified for humidity, a unit that cannot be serviced without cutting a panel open. None of this shows in a photograph."
+            >
+              大多数户外厨房的问题都发生得不响：转角积水、柜体内部从未按潮湿环境选材、想检修却
+              得先拆开一块封死的面板。这些都不会出现在照片里。
+            </p>
+            <p
+              class="lede"
+              data-en="So we start from the parts that are hard to change later — structure, drainage, ventilation, service access — and only then settle the surface."
+            >
+              所以我们从那些后期很难改的地方开始：结构、排水、通风、检修口，最后才定表面。
+            </p>
+            <p
+              class="lede"
+              data-en="ZERUI is a manufacturer, not a trading desk. Design, metalwork, finishing and assembly sit in the same factory, which is what makes it possible to answer for the whole unit."
+            >
+              泽锐是制造工厂，不是贸易商。设计、钣金、表面与装配在同一间工厂里，才有可能为一台整机
+              负责到底。
+            </p>
+          </div>
         </div>
-        <div class="split-copy">
+      </div>
+    </div>
+
+    <div class="section section--dark">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" data-en="Three things we hold to">三条坚持</h2>
+          <span class="section-note" data-en="Not slogans">不是口号</span>
+        </div>
+        <div class="principles">
+          {
+            principles.map((item) => (
+              <div class="principle">
+                <span class="step-no">{item.no}</span>
+                <h3 data-en={item.titleEn}>{item.titleZh}</h3>
+                <p data-en={item.descEn}>{item.descZh}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p
+          class="note"
+          style="border-left-color:var(--brass-light); color:rgba(245,242,234,0.58);"
+          data-en="These are working rules rather than marketing language: they decide what we quote, what we refuse to change late, and what we check before a crate is closed."
+        >
+          这些是工作规则，不是宣传语：它们决定我们怎么报价、什么改动到了后期不再接，以及封箱前
+          还要检查什么。
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" data-en="Who we work with">服务对象</h2>
+          <a class="section-link" href="#factory" data-en="See the factory">看工厂与工艺</a>
+        </div>
+        <div class="principles">
+          {
+            audiences.map((item, index) => (
+              <div class="principle">
+                <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
+                <h3 data-en={item.titleEn}>{item.titleZh}</h3>
+                <p data-en={item.descEn}>{item.descZh}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="factory" class="section-anchor">
+    <div class="band-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" data-en="The Linyi factory">临沂工厂</h2>
+          <span class="section-note" data-en="Since 2019">始于 2019</span>
+        </div>
+        <div class="stat-band">
+          <div class="stat">
+            <p class="stat-value">2019</p>
+            <p class="stat-label" data-en="Factory established">工厂成立</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">
+              2,000
+              <span class="stat-unit" data-en="m²">㎡</span>
+            </p>
+            <p class="stat-label" data-en="Factory area">工厂面积</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">
+              60
+              <span class="stat-unit">+</span>
+            </p>
+            <p class="stat-label" data-en="Production team">生产团队</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">
+              200
+              <span class="stat-unit">+</span>
+            </p>
+            <p class="stat-label" data-en="Monthly capacity">月产能</p>
+          </div>
+        </div>
+        <p class="smallnote" data-en="Manufacturing base: our own factory in Linyi, Shandong, China.">
+          制造基地：中国山东临沂的自有工厂。
+        </p>
+
+        <div class="factory-grid">
+          {
+            factoryImages.map((item) => (
+              <figure>
+                <div class="factory-media">
+                  <Image
+                    src={item.image}
+                    alt={item.altZh}
+                    data-alt-en={item.altEn}
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 760px) 50vw, 33vw"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption data-en={item.captionEn}>{item.captionZh}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="section section--tight">
+      <div class="wrap">
+        <div class="editorial">
+          <p class="eyebrow" data-en="Export packing">出口包装</p>
+          <h2 data-en="Packed and loaded by our own team">由我们自己的团队包装与装柜</h2>
           <p
-            class="lede"
-            data-en="Most outdoor kitchens fail quietly: a corner that holds water, a cabinet interior that was never specified for humidity, a unit that cannot be serviced without cutting a panel open. None of this shows in a photograph."
+            data-en="Every pod is film-wrapped and crated in timber by our own team at Linyi, then loaded into the container under our supervision. A 40HQ container loads 12–24 pods, depending on the model."
           >
-            大多数户外厨房的问题都发生得不响：转角积水、柜体内部从未按潮湿环境选材、想检修却
-            得先拆开一块封死的面板。这些都不会出现在照片里。
+            每一台舱都由我们临沂的团队在厂内缠膜、装入木箱，并在我们的监督下装进集装箱。一个 40HQ
+            集装箱可装 12–24 台，视型号而定。
           </p>
+        </div>
+
+        <div class="factory-grid factory-videos">
+          {
+            factoryVideos.map((item) => (
+              <figure>
+                <video
+                  src={item.src}
+                  poster={item.poster}
+                  width="720"
+                  height="1280"
+                  controls
+                  preload="none"
+                  playsinline
+                ></video>
+                <figcaption data-en={item.captionEn}>{item.captionZh}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        <div class="editorial editorial--after">
+          <h2 data-en="Quality and export readiness">质量与出口就绪</h2>
           <p
-            class="lede"
-            data-en="So we start from the parts that are hard to change later — structure, drainage, ventilation, service access — and only then settle the surface. It makes the first conversation slower and the third year easier."
+            data-en="The process includes material selection, cutting, bending, welding, finishing, assembly checks and packing. Request model-specific material details, test records, appliance documentation and packing specifications before ordering. Every finished pod is covered by a one-year warranty."
           >
-            所以我们从那些后期很难改的地方开始：结构、排水、通风、检修口，最后才定表面。这样第一
-            次沟通会慢一点，但第三年会轻松很多。
+            制造流程包括选材、开料、折弯、焊接、表面处理、装配检查与包装。下单前可索取对应型号的材料说明、
+            检测记录、设备文件与包装规格。每台成品舱提供一年保修。
           </p>
+
+          <h2 data-en="From steel sheet to a finished pod">从一块钢板到一台成品舱</h2>
           <p
-            class="lede"
-            data-en="ZERUI is a manufacturer, not a trading desk. Design, metalwork, finishing and assembly sit in the same factory, which is what makes it possible to answer for the whole unit."
+            data-en="Sheet and profile cutting, frame welding, cabinet fabrication, surface finishing, canopy assembly, equipment fitting and final inspection all happen under one roof, then every pod is checked against its order drawing and packed for export."
           >
-            泽锐是制造工厂，不是贸易商。设计、钣金、表面与装配在同一间工厂里，才有可能为一台整机
-            负责到底。
+            板材与型材开料、框架焊接、柜体制作、表面处理、顶篷装配、设备安装与最终检查，全部在同一屋檐下完成；
+            成品舱按订单图纸逐台核对，做好出口防护后装入木箱，等待装柜。
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--dark">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" data-en="Three things we hold to">三条坚持</h2>
-        <span class="section-note" data-en="Not slogans">不是口号</span>
-      </div>
-      <div class="principles">
-        {
-          principles.map((item) => (
-            <div class="principle">
-              <span class="step-no">{item.no}</span>
-              <h3 data-en={item.titleEn}>{item.titleZh}</h3>
-              <p data-en={item.descEn}>{item.descZh}</p>
-            </div>
-          ))
-        }
-      </div>
-      <p
-        class="note"
-        style="border-left-color:var(--brass-light); color:rgba(245,242,234,0.58);"
-        data-en="These are working rules rather than marketing language: they decide what we quote, what we refuse to change late, and what we check before a crate is closed."
-      >
-        这些是工作规则，不是宣传语：它们决定我们怎么报价、什么改动到了后期不再接，以及封箱前
-        还要检查什么。
-      </p>
-    </div>
-  </section>
+  <section id="contact" class="section-anchor">
+    <div class="section">
+      <div class="wrap">
+        <div class="split split--text">
+          <div class="split-copy">
+            <p class="eyebrow" data-en="CONTACT">联系</p>
+            <h2 class="section-title" data-en="Tell us the site and the requirement">
+              把场地和需求说清楚
+            </h2>
+          </div>
+          <div class="split-copy">
+            <p
+              class="lede"
+              data-en="WhatsApp, email and the form all work. Share the site, equipment and market, and we reply to the actual situation."
+            >
+              WhatsApp、邮箱与表单都可以。说明场地、设备与市场，我们按实际情况回复。
+            </p>
+            <p class="contact-lines">
+              <a href={waHref} target="_blank" rel="noopener">WhatsApp · {SITE.phoneDisplay}</a>
+              <span>{SITE.email}</span>
+            </p>
+          </div>
+        </div>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" data-en="Who we work with">服务对象</h2>
-        <a class="section-link" href="/factory/" data-en="See the factory">看工厂与工艺</a>
-      </div>
-      <div class="principles">
-        {
-          audiences.map((item, index) => (
-            <div class="principle">
-              <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
-              <h3 data-en={item.titleEn}>{item.titleZh}</h3>
-              <p data-en={item.descEn}>{item.descZh}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+        <div class="contact-card">
+          <InquiryCard
+            eyebrowZh="CONTACT / WHATSAPP"
+            eyebrowEn="CONTACT / WHATSAPP"
+            titleZh="聊聊你的庭院适合哪一种配置"
+            titleEn="Let’s talk about what fits your space"
+            descZh="留下联系方式，或直接在 WhatsApp 对话里说明场地与设备；我们按实际情况给出布局与配置方向。"
+            descEn="Leave your details, or tell us about the site and equipment on WhatsApp; we reply with a layout and configuration that fits."
+            secondaryLabelZh="写邮件"
+            secondaryLabelEn="Send an email"
+            secondaryHref={`mailto:${SITE.email}`}
+            noteZh="中文 / English 均可沟通；图纸、清单与照片可以直接在对话中发送。"
+            noteEn="Chinese and English both work; drawings, lists and photos can be shared directly in the chat."
+          />
+        </div>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <InquiryCard
-        eyebrowZh="NEXT STEP"
-        eyebrowEn="NEXT STEP"
-        titleZh="继续看工厂，或者直接聊项目"
-        titleEn="See the factory, or talk about the project"
-        descZh="如果你更关心制造能力，可以先看工厂与工艺；如果已经有场地和想法，直接发给我们更快。"
-        descEn="If manufacturing capability matters most, start with the factory page. If you already have a site and an idea, sending them over is faster."
-        secondaryLabelZh="工厂与工艺"
-        secondaryLabelEn="Factory & craft"
-        secondaryHref="/factory/"
-      />
+        <div class="section-head">
+          <h2 class="section-title" data-en="Before you write">发消息之前</h2>
+          <span class="section-note" data-en="Form · WhatsApp · Email">表单 · WhatsApp · 邮箱</span>
+        </div>
+        <div class="principles">
+          {
+            contactNotes.map((item, index) => (
+              <div class="principle">
+                <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
+                <h3 data-en={item.titleEn}>{item.titleZh}</h3>
+                <p data-en={item.descEn}>{item.descZh}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
