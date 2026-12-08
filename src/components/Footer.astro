@@ -1,6 +1,7 @@
 ---
 import logo from '../assets/brand/logo.svg';
-import { SITE, navItems, categories } from '../data/site';
+import { SITE, navItems } from '../data/site';
+import { rangeFamilies } from '../data/range';
 
 const year = new Date().getFullYear();
 const siteNav = navItems;
@@ -25,9 +26,9 @@ const siteNav = navItems;
         <p class="footer-tagline" data-en={SITE.taglineEn}>{SITE.taglineZh}</p>
         <p
           class="footer-factory"
-          data-en="Linyi, Shandong · 2,000 m² factory · Established 2019"
+          data-en="Linyi, Shandong · 5,000 m² factory · Established 2019"
         >
-          山东临沂 · 2,000 平方米工厂 · 2019 年成立
+          山东临沂 · 5,000 平方米工厂 · 2019 年成立
         </p>
         <p class="footer-factory">
           <a
@@ -70,14 +71,15 @@ const siteNav = navItems;
         <ul>
           <li><a href="/products/" data-en="Kitchen pods">厨房舱系列</a></li>
           {
-            categories.map((item) => (
+            rangeFamilies.map((family) => (
               <li>
-                <a href={`/products/${item.slug}/`} data-en={item.titleEn}>
-                  {item.titleZh}
+                <a href={`/products/configuration/#${family.id}`} data-en={family.nameEn}>
+                  {family.nameZh}
                 </a>
               </li>
             ))
           }
+          <li><a href="/products/catalogue/" data-en="Full catalogue">完整目录</a></li>
         </ul>
       </div>
 

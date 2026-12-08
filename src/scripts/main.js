@@ -87,6 +87,34 @@
     });
   }
 
+  /* 获取报价：先弹窗给联系方式，而不是直接跳转 */
+  var quoteDialog = document.getElementById('quote-dialog');
+  if (quoteDialog && typeof quoteDialog.showModal === 'function') {
+    var quoteClose = document.getElementById('quote-close');
+
+    document.querySelectorAll('[data-wa="quote"]').forEach(function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        quoteDialog.showModal();
+        body.classList.add('quote-open');
+      });
+    });
+
+    if (quoteClose) {
+      quoteClose.addEventListener('click', function () {
+        quoteDialog.close();
+      });
+    }
+
+    quoteDialog.addEventListener('click', function (event) {
+      if (event.target === quoteDialog) quoteDialog.close();
+    });
+
+    quoteDialog.addEventListener('close', function () {
+      body.classList.remove('quote-open');
+    });
+  }
+
   /* 首页悬浮导航：离开 Hero 后变实底 */
   var overlayHeader = document.getElementById('site-header');
   if (overlayHeader && overlayHeader.classList.contains('site-header--overlay')) {

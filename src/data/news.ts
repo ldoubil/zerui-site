@@ -22,6 +22,11 @@ export interface NewsPost {
   image?: string;
   imageAltZh?: string;
   imageAltEn?: string;
+  /** 可选视频：放在 public/ 下，如 '/videos/wiring-conduit.mp4' */
+  video?: string;
+  videoPoster?: string;
+  videoAltZh?: string;
+  videoAltEn?: string;
   /** 文末图集（可选）：正文之后、「相关页面」之前展示 */
   gallery?: { src: string; altZh: string; altEn: string }[];
   /** 文末「相关页面」内链：产品页会反向链回引用它的动态 */
@@ -29,6 +34,122 @@ export interface NewsPost {
 }
 
 export const newsPosts: NewsPost[] = [
+  {
+    slug: 'yard-at-dusk',
+    date: '2026-12-08',
+    tagZh: '场景',
+    tagEn: 'Scene',
+    titleZh: '先看院子，再选舱',
+    titleEn: 'Look at the Yard Before the Pod',
+    summaryZh:
+      '傍晚的院子最能看出一个位置好不好：光从哪来、风从哪边过、地面排不排水。选舱之前，先在院子里站十分钟。',
+    summaryEn:
+      'A yard at dusk tells you whether a spot actually works: where the light falls, where the wind comes from, whether the ground drains. Before choosing a pod, stand in your yard for ten minutes.',
+    bodyZh: [
+      '视频拍的是傍晚的院子：深色的顶棚把光挡在外檐，木格栅隔开风，地面铺着碎石。这个时间点最能看出一块户外空间好不好用——光线斜下来，哪里晒、哪里暗、风从哪边来，都藏不住。',
+      '很多人选舱，先看型号、尺寸和配置。其实第一件事是看院子：舱放在哪一面墙，顶棚朝哪个方向抬，人站在操作位时背对什么、面对什么。位置选错，再好的舱也用得少。',
+      '顶棚抬起来，就是操作区的屋顶，挡太阳也挡小雨。院子本来就有屋檐或廊架，舱可以贴着放；如果完全空旷，最好加一面挡风的格栅或矮墙，火才稳，人也坐得住。',
+      '地面：碎石、木平台、瓷砖都能放，关键是平整、能排水。舱体背后要留出检修和走线的空间，别贴死墙——电线穿管、检修口都在背板这一侧。',
+      '光：傍晚最舒服的是自然光加一两盏低位的灯。如果舱里预留了照明和插座，灯挂在哪里、开关放在哪里，最好在安装之前就想好。',
+      '产品是在工厂做的，日子是在院子里过的。选舱之前，先在自家院子站十分钟，看看傍晚的光和风从哪边来，再决定它该放在哪里。',
+    ],
+    bodyEn: [
+      'The video shows a yard at dusk: a dark canopy holding the light off the eaves, a timber screen breaking the wind, gravel underfoot. This is the hour that shows whether an outdoor space actually works — the light comes in low, and there is nowhere to hide which side is sunlit, which is dark, and where the wind comes from.',
+      'Most people start with the model, the size and the options. The first thing to look at is the yard: which wall the pod goes against, which way the canopy should open, what you face and what is behind you at the cooking position. Pick the wrong spot and even a good pod gets used rarely.',
+      'The canopy, raised, is the roof over the cooking area — it blocks sun and light rain. If the yard already has eaves or a pergola, the pod can sit under it; if it is completely open, add a windbreak screen or a low wall so the fire stays steady and people stay seated.',
+      'Ground: gravel, timber deck and tile all work; what matters is a level surface that drains. Leave service and cable space behind the pod rather than pushing it flat to the wall — the conduit runs and the access panel are on the back side.',
+      'Light: the most comfortable evening light is daylight plus one or two low fixtures. If the pod has lighting and sockets, decide where the lights hang and where the switches sit before installation, not after.',
+      'The product is made in a factory; the evenings happen in the yard. Before choosing a pod, stand in your own yard for ten minutes, see where the light and wind come from at dusk, and let that decide where it goes.',
+    ],
+    image: '/videos/poster-yard.webp',
+    imageAltZh: '傍晚的院子：顶棚、木格栅与碎石地面',
+    imageAltEn: 'A yard at dusk: canopy, timber screen and gravel ground',
+    video: '/videos/yard-dusk.mp4',
+    videoPoster: '/videos/poster-yard.webp',
+    videoAltZh: '傍晚的院子，光从顶棚下斜进来',
+    videoAltEn: 'The yard at dusk, with light slanting in under the canopy',
+    related: [
+      { href: '/products/', zh: '产品系列', en: 'Product range' },
+      { href: '/resources/installation', zh: '安装与基础', en: 'Installation & base' },
+      { href: '/contact/', zh: '联系我们', en: 'Contact us' },
+    ],
+  },
+  {
+    slug: 'wiring-in-conduit',
+    date: '2026-12-08',
+    tagZh: '工艺',
+    tagEn: 'Craft',
+    titleZh: '看不见的线路，也走管',
+    titleEn: 'Wiring You Cannot See, Still in Conduit',
+    summaryZh:
+      '装好柜门和台面之后，舱里的电线基本看不见。看不见，不代表可以随便走——我们的每一根线都穿管，进盒处加护圈。',
+    summaryEn:
+      'Once the doors and worktop go on, you barely see the wiring inside a pod. Out of sight does not mean it can be done carelessly — every cable runs in conduit, with a protective collar where it enters a box.',
+    bodyZh: [
+      '视频拍的是舱体背面，柜门和台面还没装。红色的是阻燃穿线管，所有电线都从管子里走，沿背板横向固定，再分到各个接线盒。',
+      '为什么要穿管：户外温差大、湿度高，舱体在运输和推杆启停时还会有震动。线皮长期贴着钢板磨，或者在穿孔处被毛刺划开，一开始不会出问题，两三年后才突然短路。穿管等于给每一根线加了一层保护。',
+      '细节在接口：管子进接线盒的位置都加了护圈，线不会直接蹭金属边；管身用固定卡扣压住，不会因为震动松脱、下垂。这些零件不贵，费的是工时。',
+      '装好之后，柜门一关、台面一盖，这些线路就看不见了。有些工序就是做在看不见的地方——不会因为客户看不到，就少装一个护圈、少打一颗卡扣。',
+      '这样做也方便以后维修：线在管子里，哪一路出问题可以抽出来换，不用拆整面背板。户外厨房要用很多年，线路要经得起修，也要经得起改。',
+      '判断一台舱的做工，不看展厅里擦得最亮的那一面，看的是装好之后看不到的那一面。',
+    ],
+    bodyEn: [
+      'The video shows the back of a pod before the doors and worktop go on. The red parts are flame-retardant conduits; every cable runs inside them, fixed horizontally along the back panel and then split off to the junction boxes.',
+      'Why conduit: outdoors there is a wide temperature range, high humidity, and vibration from transport and from the strut opening and closing. A cable sheath rubbing against steel, or cut by a burr at a pass-through hole, will not fail straight away — it fails two or three years later, suddenly. Conduit gives every cable a protective layer.',
+      'The details are at the joints: every conduit entry into a box has a collar, so the cable never rubs on a bare metal edge; the conduit itself is held by clips so it cannot work loose or sag under vibration. These parts are cheap; the cost is in the labour.',
+      'Once the doors and worktop are on, none of this is visible. Some steps are done precisely where no one will look — we do not skip a collar or a clip just because the customer will never see it.',
+      'It also makes future service easier: with the cable inside conduit, a faulty run can be pulled out and replaced without stripping the whole back panel. An outdoor kitchen is used for years, and its wiring has to survive repair and modification.',
+      'Judge a pod not by the panel polished brightest in the showroom, but by the side you will never see once it is assembled.',
+    ],
+    image: '/videos/poster-wiring.webp',
+    imageAltZh: '舱体背面：电线穿管后进入接线盒',
+    imageAltEn: 'Back of the pod: wiring running in conduit into junction boxes',
+    video: '/videos/wiring-conduit.mp4',
+    videoPoster: '/videos/poster-wiring.webp',
+    videoAltZh: '舱体背板背面，所有内部线路穿红色阻燃管并固定',
+    videoAltEn: 'The back panel of a pod, with all internal wiring run in red flame-retardant conduit',
+    related: [
+      { href: '/products/configuration', zh: '配置与电路', en: 'Configuration & electrics' },
+      { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/contact/', zh: '联系我们', en: 'Contact us' },
+    ],
+  },
+  {
+    slug: 'stainless-steel-vs-aluminium',
+    date: '2026-12-08',
+    tagZh: '工艺',
+    tagEn: 'Craft',
+    titleZh: '为什么我们用不锈钢，不用铝',
+    titleEn: 'Why We Use Stainless Steel, Not Aluminium',
+    summaryZh:
+      '铝更轻、更便宜，也常见——入门级舱体里常见的是夹芯铝板。但一台常年放在户外的厨房舱，要承重、要靠近炉火、还要能修，这几件事上，不锈钢更合适。',
+    summaryEn:
+      'Aluminium is lighter, cheaper and common — often as a sandwich panel in entry-level pods. But an outdoor kitchen pod that stays outside all year has to carry weight, sit next to a hot grill and be repairable, and on those points stainless steel is the better fit.',
+    bodyZh: [
+      '铝更轻、更便宜，这没什么好回避的。只是便宜通常有便宜的代价：市面上不少入门级舱体用的是夹芯铝板，看上去很厚，其实一磕就凹。我们不会为了省成本改用铝。不是铝不能用，而是这台舱常年放在户外，要承重、要靠近炉火、还要能修。这几件事上，不锈钢更合适。',
+      '刚性：舱体要挂柜门、台面、油烟机和顶棚推杆。夹芯铝板的面板通常只有零点几毫米，铰链和推杆的固定点一受力就下陷；要做到和不锈钢一样的刚性，得加厚、加筋、加背板，重量和成本优势也就没了。我们的舱体是 304 不锈钢板，日常磕碰不容易留下坑。',
+      '热：烤炉和油烟机附近温度高。铝受热后强度掉得比不锈钢快，夹芯板中间的塑料或泡沫芯更怕长期烘烤，会老化、脱层。不锈钢在高温下更稳，舱体包着烹饪设备，这个余量很重要。',
+      '切边和接缝：夹芯板切开后芯材是露在外面的，潮气从缝里进去，芯材老化、面板起鼓；铝皮和不锈钢紧固件在潮湿含盐的环境里接触，还会有电偶腐蚀。整舱用一种金属，就少一个隐患。但 304 不是不生锈：海边盐雾、含氯清洁剂会留下水痕甚至点蚀，定期用清水冲洗、擦干，比什么涂层都管用。',
+      '修复：不锈钢可以焊接、打磨、重新拉丝，局部修复后不明显；夹芯铝板凹了基本只能换板，换板还得拆台面、拆设备。我们卖的不是一张钢板，是一台要在户外用很多年的舱，所以选了更重、更难加工的那一个。',
+      '如果只是要一个轻便、短期使用的柜子，铝有它的位置；但如果是常年放在院子里的户外厨房，我们宁愿用更重、更贵的不锈钢。材料上省下来的钱，最后往往会以维修和更换的方式还回去。',
+    ],
+    bodyEn: [
+      'Aluminium is lighter and cheaper — there is no point pretending otherwise. But cheaper usually comes at a price: many entry-level pods use aluminium sandwich panels that look thick but dent easily. We would not switch to aluminium to save cost. It is not that aluminium cannot work; it is that this pod lives outdoors all year, carries equipment and a canopy, sits next to a hot grill and has to be repairable. On those points, stainless steel is the better fit.',
+      'Rigidity: the body carries cabinet doors, the worktop, the range hood and the canopy strut. The skins on a sandwich panel are often under a millimetre thick, so hinge and strut anchor points sink under load. Matching stainless stiffness means thicker skins, stiffeners and backing plates — which erodes the weight and cost advantage. Our body is 304 stainless, which resists dents in daily use.',
+      'Heat: around the grill and the hood, temperatures are high. Aluminium loses strength faster than stainless as it heats up, and the plastic or foam core of a sandwich panel ages and delaminates under long-term heat. Stainless stays more stable; for a body that surrounds cooking equipment, that margin matters.',
+      'Cut edges and joints: once a sandwich panel is cut, the core is exposed, moisture gets in and the skins start to blister. Aluminium in contact with stainless fasteners in a damp, salty environment also invites galvanic corrosion. Building the body in one metal removes that risk. But 304 is not rust-proof: coastal salt and chlorine-based cleaners can leave tea staining or pitting. Rinsing with fresh water and drying is more effective than any coating.',
+      'Repair: stainless can be welded, ground and re-brushed; a local repair is hard to spot. A dented sandwich panel usually means a new panel, and replacing it means stripping the worktop and equipment. We are not selling sheet metal — we are selling a pod that should last years outdoors, so we chose the heavier, harder-to-machine material.',
+      'If you need a light, short-term cabinet, aluminium has its place. But for an outdoor kitchen that stays outside year after year, we would rather use the heavier, more expensive stainless steel. What is saved on material tends to come back as repair and replacement costs.',
+    ],
+    image: '/stainless-steel-sheets.jpg',
+    imageAltZh: '车间里码放的 304 不锈钢板材与液压冷压设备',
+    imageAltEn: '304 stainless steel panels stacked in the workshop beside the hydraulic press',
+    related: [
+      { href: '/products/catalogue/', zh: '完整目录', en: 'Full catalogue' },
+      { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/custom/oem/', zh: '定制与 OEM', en: 'Custom & OEM' },
+    ],
+  },
   {
     slug: 'canopy-lift-strut',
     date: '2026-11-30',

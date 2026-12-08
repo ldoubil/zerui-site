@@ -11,13 +11,6 @@ const waHref = `https://wa.me/${SITE.waNumber}`;
 
 const factoryImages = [
   {
-    image: images.aboutBand,
-    captionZh: '材料准备',
-    captionEn: 'Material preparation',
-    altZh: '待加工的不锈钢板材与型材',
-    altEn: 'Raw stainless steel sheet stock prepared for outdoor kitchen pod fabrication',
-  },
-  {
     image: images.factoryWeld,
     captionZh: '金工加工区',
     captionEn: 'Metal fabrication area',
@@ -113,11 +106,12 @@ const contactNotes = [
     </nav>
   </PageHero>
 
+  <div class="about-page">
   <section id="about" class="section-anchor">
     <MediaBand
-      image={images.aboutBand}
-      altZh="户外厨房与工厂车间"
-      altEn="Outdoor kitchen and factory workshop"
+      image={images.heroNight}
+      altZh="夜间亮灯的三台户外厨房舱"
+      altEn="Three outdoor kitchen pods lit at night"
       captionZh="泽锐 zerui · 不锈钢户外厨房"
       captionEn="ZERUI · stainless steel outdoor kitchens"
     />
@@ -191,7 +185,7 @@ const contactNotes = [
           <h2 class="section-title" data-en="Who we work with">服务对象</h2>
           <a class="section-link" href="#factory" data-en="See the factory">看工厂与工艺</a>
         </div>
-        <div class="principles">
+        <div class="principles audience-list">
           {
             audiences.map((item, index) => (
               <div class="principle">
@@ -220,7 +214,7 @@ const contactNotes = [
           </div>
           <div class="stat">
             <p class="stat-value">
-              2,000
+              5,000
               <span class="stat-unit" data-en="m²">㎡</span>
             </p>
             <p class="stat-label" data-en="Factory area">工厂面积</p>
@@ -299,22 +293,26 @@ const contactNotes = [
           }
         </div>
 
-        <div class="editorial editorial--after">
-          <h2 data-en="Quality and export readiness">质量与出口就绪</h2>
-          <p
-            data-en="The process includes material selection, cutting, bending, welding, finishing, assembly checks and packing. Request model-specific material details, test records, appliance documentation and packing specifications before ordering. Every finished pod is covered by a one-year warranty."
-          >
-            制造流程包括选材、开料、折弯、焊接、表面处理、装配检查与包装。下单前可索取对应型号的材料说明、
-            检测记录、设备文件与包装规格。每台成品舱提供一年保修。
-          </p>
+        <div class="editorial editorial--after editorial--cols">
+          <div>
+            <h2 data-en="Quality and export readiness">质量与出口就绪</h2>
+            <p
+              data-en="The process includes material selection, cutting, bending, welding, finishing, assembly checks and packing. Request model-specific material details, test records, appliance documentation and packing specifications before ordering. Every finished pod is covered by a one-year warranty."
+            >
+              制造流程包括选材、开料、折弯、焊接、表面处理、装配检查与包装。下单前可索取对应型号的材料说明、
+              检测记录、设备文件与包装规格。每台成品舱提供一年保修。
+            </p>
+          </div>
 
-          <h2 data-en="From steel sheet to a finished pod">从一块钢板到一台成品舱</h2>
-          <p
-            data-en="Sheet and profile cutting, frame welding, cabinet fabrication, surface finishing, canopy assembly, equipment fitting and final inspection all happen under one roof, then every pod is checked against its order drawing and packed for export."
-          >
-            板材与型材开料、框架焊接、柜体制作、表面处理、顶篷装配、设备安装与最终检查，全部在同一屋檐下完成；
-            成品舱按订单图纸逐台核对，做好出口防护后装入木箱，等待装柜。
-          </p>
+          <div>
+            <h2 data-en="From steel sheet to a finished pod">从一块钢板到一台成品舱</h2>
+            <p
+              data-en="Sheet and profile cutting, frame welding, cabinet fabrication, surface finishing, canopy assembly, equipment fitting and final inspection all happen under one roof, then every pod is checked against its order drawing and packed for export."
+            >
+              板材与型材开料、框架焊接、柜体制作、表面处理、顶篷装配、设备安装与最终检查，全部在同一屋檐下完成；
+              成品舱按订单图纸逐台核对，做好出口防护后装入木箱，等待装柜。
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -364,7 +362,7 @@ const contactNotes = [
           <h2 class="section-title" data-en="Before you write">发消息之前</h2>
           <span class="section-note" data-en="Form · WhatsApp · Email">表单 · WhatsApp · 邮箱</span>
         </div>
-        <div class="principles">
+        <div class="principles contact-notes">
           {
             contactNotes.map((item, index) => (
               <div class="principle">
@@ -378,4 +376,102 @@ const contactNotes = [
       </div>
     </div>
   </section>
+  </div>
 </Layout>
+
+<style>
+  .about-page :global(.factory-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .about-page :global(.factory-media) {
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+  }
+
+  .about-page :global(.factory-grid figcaption) {
+    padding-top: 10px;
+    font-size: 12px;
+  }
+
+  .about-page :global(.factory-videos) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 960px;
+    margin: 28px auto 0;
+    gap: 18px;
+  }
+
+  .about-page :global(.factory-videos video) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+  }
+
+  .about-page :global(.editorial--cols) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 56px;
+    max-width: none;
+  }
+
+  .about-page :global(.editorial--cols h2) {
+    margin-top: 0;
+  }
+
+  .about-page :global(.audience-list),
+  .about-page :global(.contact-notes) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+  }
+
+  .about-page :global(.audience-list .principle),
+  .about-page :global(.contact-notes .principle) {
+    padding: 24px 26px 0 0;
+    background: transparent;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .about-page :global(.audience-list .principle:last-child),
+  .about-page :global(.contact-notes .principle:last-child) {
+    border-right: 0;
+  }
+
+  @media (max-width: 900px) {
+    .about-page :global(.factory-grid) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-page :global(.factory-media) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-page :global(.factory-videos) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-page :global(.editorial--cols) {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .about-page :global(.audience-list),
+    .about-page :global(.contact-notes) {
+      grid-template-columns: 1fr;
+      border-top: 0;
+    }
+
+    .about-page :global(.audience-list .principle),
+    .about-page :global(.contact-notes .principle) {
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 0;
+    }
+  }
+</style>

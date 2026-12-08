@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import QuoteDialog from '../components/QuoteDialog.astro';
 import { SITE } from '../data/site';
 import { enPath, zhPath } from '../lib/i18n';
 
@@ -199,6 +200,8 @@ const structuredData = {
     </main>
 
     <Footer />
+
+    <QuoteDialog />
 
     <a
       class="wa-float"

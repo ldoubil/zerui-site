@@ -1,0 +1,181 @@
+---
+import { SITE } from '../data/site';
+---
+
+<dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-dialog-title">
+  <div class="quote-dialog-inner">
+    <button
+      class="quote-close"
+      id="quote-close"
+      type="button"
+      aria-label="关闭"
+      data-aria-en="Close"
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <p class="quote-eyebrow" data-en="GET A QUOTE">获取报价</p>
+    <h2 class="quote-title" id="quote-dialog-title" data-en="Send the site, we send the price">
+      发来场地，我们给报价
+    </h2>
+    <p
+      class="quote-desc"
+      data-en="Send a site photo, the available dimensions and the equipment you want. We will suggest complete unit or modular first, then come back with configuration and price."
+    >
+      把场地照片、可用尺寸和想放的设备发给我们。先判断适合整机还是模块，再给配置和报价。
+    </p>
+
+    <ul class="quote-list">
+      <li>
+        <span class="quote-label">WhatsApp</span>
+        <a
+          href={`https://wa.me/${SITE.waNumber}`}
+          data-wa="quote"
+          target="_blank"
+          rel="noopener">{SITE.phoneDisplay}</a
+        >
+      </li>
+      <li>
+        <span class="quote-label" data-en="Email">邮箱</span>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </li>
+      <li>
+        <span class="quote-label" data-en="Phone">电话</span>
+        <a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a>
+      </li>
+    </ul>
+
+    <p
+      class="quote-note"
+      data-en="We work in Chinese and English. Drawings and dimensions can be sent directly in the chat."
+    >
+      中文 / English 均可沟通；图纸与尺寸可以直接在对话中发送。
+    </p>
+  </div>
+</dialog>
+
+<style>
+  .quote-dialog {
+    width: min(440px, calc(100vw - 32px));
+    max-width: 440px;
+    padding: 0;
+    border: 1px solid rgba(244, 241, 234, 0.14);
+    border-radius: 18px;
+    background: #0c1016;
+    color: #f4f1ea;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  }
+
+  .quote-dialog::backdrop {
+    background: rgba(6, 8, 11, 0.64);
+    backdrop-filter: blur(3px);
+  }
+
+  .quote-dialog-inner {
+    position: relative;
+    padding: 34px 32px 28px;
+  }
+
+  .quote-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .quote-close span {
+    position: absolute;
+    width: 14px;
+    height: 1px;
+    background: rgba(244, 241, 234, 0.7);
+  }
+
+  .quote-close span:first-child {
+    transform: rotate(45deg);
+  }
+
+  .quote-close span:last-child {
+    transform: rotate(-45deg);
+  }
+
+  .quote-close:hover span {
+    background: #e2b87d;
+  }
+
+  .quote-eyebrow {
+    margin: 0 0 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e2b87d;
+  }
+
+  .quote-title {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .quote-desc {
+    margin: 0 0 22px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(244, 241, 234, 0.66);
+  }
+
+  .quote-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(244, 241, 234, 0.12);
+  }
+
+  .quote-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+  }
+
+  .quote-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.45);
+  }
+
+  .quote-list a {
+    font-size: 14.5px;
+    color: #f4f1ea;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(226, 184, 125, 0.5);
+    padding-bottom: 2px;
+  }
+
+  .quote-list a:hover {
+    color: #e2b87d;
+  }
+
+  .quote-note {
+    margin: 18px 0 0;
+    font-size: 11px;
+    line-height: 1.7;
+    color: rgba(244, 241, 234, 0.4);
+  }
+
+  :global(body.quote-open) {
+    overflow: hidden;
+  }
+</style>

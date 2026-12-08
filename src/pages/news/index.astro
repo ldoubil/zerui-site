@@ -6,17 +6,26 @@ import { newsPosts } from '../../data/news';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function dateEn(iso: string) {
+function dateBlock(iso: string) {
   const [y, m, d] = iso.split('-').map(Number);
-  return `${MONTHS_EN[m - 1]} ${d}, ${y}`;
+  return {
+    day: String(d).padStart(2, '0'),
+    monthZh: `${y}.${String(m).padStart(2, '0')}`,
+    monthEn: `${MONTHS_EN[m - 1]} ${y}`,
+  };
 }
 
-function dateZh(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${y} 年 ${m} 月 ${d} 日`;
+function readMinutes(texts: string[]) {
+  const chars = texts.join('').replace(/\s+/g, '').length;
+  return Math.max(2, Math.round(chars / 400));
 }
 
 const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
+
+const tags: { zh: string; en: string }[] = [];
+posts.forEach((post) => {
+  if (!tags.some((tag) => tag.en === post.tagEn)) tags.push({ zh: post.tagZh, en: post.tagEn });
+});
 
 const siteOrigin = Astro.site ?? new URL('https://zeruioutdoor.com');
 const jsonLd = [
@@ -50,44 +59,60 @@ const jsonLd = [
     ledeEn="Production updates, new models and shipments — all posted here."
   />
 
-  <section class="section">
+  <section class="section news-section">
     <div class="wrap">
-      <div class="news-list">
-        {
-          posts.map((post) => (
-            <a class="news-card" href={`/news/${post.slug}/`}>
-              {
-                post.image && (
+      <div class="news-toolbar">
+        <p class="news-count">
+          <b>{posts.length}</b>
+          <span data-en="entries">篇动态</span>
+        </p>
+        <div class="news-filters" role="group" aria-label="Filter news">
+          <button type="button" class="news-filter is-active" data-filter="all" data-en="All">全部</button>
+          {tags.map((tag) => (
+            <button type="button" class="news-filter" data-filter={tag.en} data-en={tag.en}>
+              {tag.zh}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="news-rows">
+        {posts.map((post) => {
+          const date = dateBlock(post.date);
+          const minutes = readMinutes(post.bodyZh);
+          return (
+            <a class="news-row" href={`/news/${post.slug}/`} data-tag={post.tagEn}>
+              <div class="news-date">
+                <b>{date.day}</b>
+                <span data-en={date.monthEn}>{date.monthZh}</span>
+              </div>
+
+              <div class="news-row-body">
+                <p class="news-row-meta">
+                  <span class="news-tag" data-en={post.tagEn}>{post.tagZh}</span>
+                  <span class="news-dot" aria-hidden="true"></span>
+                  <span data-en={`${minutes} min read`}>约 {minutes} 分钟</span>
+                </p>
+                <h2 class="news-row-title" data-en={post.titleEn}>{post.titleZh}</h2>
+                <p class="news-row-summary" data-en={post.summaryEn}>{post.summaryZh}</p>
+              </div>
+
+              {post.image && (
+                <figure class="news-row-media">
                   <img
-                    class="news-thumb"
                     src={post.image}
                     alt={post.imageAltZh}
                     data-alt-en={post.imageAltEn}
                     loading="lazy"
                     decoding="async"
                   />
-                )
-              }
-              <p class="news-meta">
-                <span class="news-tag" data-en={post.tagEn}>
-                  {post.tagZh}
-                </span>
-                <time datetime={post.date} data-en={dateEn(post.date)}>
-                  {dateZh(post.date)}
-                </time>
-              </p>
-              <h2 class="news-title" data-en={post.titleEn}>
-                {post.titleZh}
-              </h2>
-              <p class="news-summary" data-en={post.summaryEn}>
-                {post.summaryZh}
-              </p>
-              <span class="news-more" data-en="Read more →">
-                阅读全文 →
-              </span>
+                </figure>
+              )}
+
+              <span class="news-row-arrow" aria-hidden="true">↗</span>
             </a>
-          ))
-        }
+          );
+        })}
       </div>
     </div>
   </section>
@@ -111,72 +136,260 @@ const jsonLd = [
   </section>
 </Layout>
 
+<script is:inline>
+  (function () {
+    var filters = document.querySelectorAll('.news-filter');
+    var rows = document.querySelectorAll('.news-row');
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filters.forEach(function (item) {
+          item.classList.remove('is-active');
+        });
+        btn.classList.add('is-active');
+        var filter = btn.getAttribute('data-filter');
+        rows.forEach(function (row) {
+          row.hidden = filter !== 'all' && row.getAttribute('data-tag') !== filter;
+        });
+      });
+    });
+  })();
+</script>
+
 <style>
-  .news-list {
-    display: grid;
-    gap: 20px;
+  .news-section {
+    padding: 38px 0 76px;
   }
-  @media (min-width: 900px) {
-    .news-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  .news-card {
-    display: block;
-    padding: 28px 30px;
-    border: 1px solid var(--line, #e3e5e8);
-    border-radius: 14px;
-    background: var(--card, #fff);
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-  .news-card:hover {
-    border-color: var(--ink, #14161a);
-    transform: translateY(-2px);
-  }
-  .news-thumb {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 18px;
-  }
-  .news-meta {
+
+  .news-toolbar {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 0 0 12px;
-    font-size: 13px;
-    color: var(--muted, #6b6f76);
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
   }
-  .news-tag {
-    padding: 3px 10px;
+
+  .news-count {
+    margin: 0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.4);
+  }
+
+  .news-count b {
+    margin-right: 6px;
+    color: var(--brass-light, #e2b87d);
+    font-weight: 500;
+  }
+
+  .news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .news-filter {
+    padding: 7px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 999px;
-    background: var(--pale, #f2f3f5);
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    background: transparent;
+    color: rgba(244, 241, 234, 0.58);
+    font-family: inherit;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
-  .news-title {
-    margin: 0 0 10px;
-    font-size: 24px;
-    line-height: 1.3;
+
+  .news-filter:hover {
+    border-color: rgba(226, 184, 125, 0.45);
+    color: #f4f1ea;
   }
-  .news-summary {
-    margin: 0 0 14px;
-    line-height: 1.7;
-    color: var(--muted, #4a4f57);
+
+  .news-filter.is-active {
+    border-color: var(--brass-light, #e2b87d);
+    background: var(--brass-light, #e2b87d);
+    color: #15130f;
   }
-  .news-more {
+
+  .news-rows {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .news-row {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr) 232px 38px;
+    align-items: center;
+    gap: 28px;
+    padding: 26px 16px;
+    margin: 0 -16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .news-row[hidden] {
+    display: none;
+  }
+
+  .news-row:hover {
+    background: rgba(255, 255, 255, 0.026);
+  }
+
+  .news-date b {
+    display: block;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #f4f1ea;
+  }
+
+  .news-date span {
+    display: block;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.38);
+  }
+
+  .news-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 9px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.42);
+  }
+
+  .news-tag {
+    display: inline-block;
+    padding: 4px 9px;
+    border: 1px solid rgba(226, 184, 125, 0.3);
+    border-radius: 999px;
+    color: var(--brass-light, #e2b87d);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .news-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .news-row-title {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.2vw, 27px);
+    font-weight: 400;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: #f4f1ea;
+    transition: color 0.2s ease;
+  }
+
+  .news-row:hover .news-row-title {
+    color: var(--brass-light, #e2b87d);
+  }
+
+  .news-row-summary {
+    display: -webkit-box;
+    margin: 0;
+    max-width: 60ch;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(244, 241, 234, 0.52);
+  }
+
+  .news-row-media {
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .news-row-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+
+  .news-row:hover .news-row-media img {
+    transform: scale(1.04);
+  }
+
+  .news-row-arrow {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
     font-size: 14px;
-    font-weight: 600;
+    color: #f4f1ea;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
-  @media (max-width: 640px) {
-    .news-card {
-      padding: 22px 20px;
+
+  .news-row:hover .news-row-arrow {
+    border-color: var(--brass-light, #e2b87d);
+    background: var(--brass-light, #e2b87d);
+    color: #15130f;
+  }
+
+  @media (max-width: 920px) {
+    .news-section {
+      padding: 28px 0 56px;
     }
-    .news-title {
-      font-size: 20px;
+
+    .news-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 24px 0;
+      margin: 0;
+    }
+
+    .news-date {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .news-date b {
+      font-size: 18px;
+    }
+
+    .news-date span {
+      margin: 0;
+    }
+
+    .news-row-media {
+      order: 2;
+      aspect-ratio: 16 / 9;
+    }
+
+    .news-row-arrow {
+      display: none;
+    }
+
+    .news-row-summary {
+      -webkit-line-clamp: 3;
     }
   }
 </style>

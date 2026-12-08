@@ -24,6 +24,19 @@ function dateZh(iso: string) {
   return `${y} 年 ${m} 月 ${d} 日`;
 }
 
+function readMinutes(texts: string[]) {
+  const chars = texts.join('').replace(/\s+/g, '').length;
+  return Math.max(2, Math.round(chars / 400));
+}
+
+const minutes = readMinutes(post.bodyZh);
+
+const tags = [
+  { zh: post.tagZh, en: post.tagEn },
+  { zh: 'ZERUI', en: 'ZERUI' },
+  { zh: '户外厨房', en: 'Outdoor Kitchen' },
+];
+
 const others = newsPosts
   .filter((item) => item.slug !== post.slug)
   .sort((a, b) => b.date.localeCompare(a.date))
@@ -71,123 +84,163 @@ const jsonLd = [
   ogImage={post.image ?? undefined}
   jsonLd={jsonLd}
 >
-  <section class="section">
+  <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
+
+  <section class="article-section">
     <div class="wrap">
-      <div class="article">
-        <a class="article-back" href="/news/" data-en="← All news">← 全部动态</a>
-        <p class="news-meta">
-          <span class="news-tag" data-en={post.tagEn}>{post.tagZh}</span>
-          <time datetime={post.date} data-en={dateEn(post.date)}>{dateZh(post.date)}</time>
-        </p>
-        <h1 class="article-title" data-en={post.titleEn}>{post.titleZh}</h1>
-        {
-          post.image && (
-            <figure class="article-figure article-figure--hero">
-              <img
-                src={post.image}
-                alt={post.imageAltZh}
-                data-alt-en={post.imageAltEn}
-                loading="eager"
-                decoding="async"
-              />
-            </figure>
-          )
-        }
-        {
-          post.bodyZh.map((paragraph, index) => (
-            <p class="article-p" data-en={post.bodyEn[index]}>
-              {paragraph}
+      <div class="article-layout">
+        <aside class="article-rail">
+          <a class="article-back" href="/news/" data-en="← All news">← 全部动态</a>
+
+          <div class="rail-meta">
+            <div class="rail-item">
+              <span class="rail-label" data-en="Published">发布日期</span>
+              <time datetime={post.date} data-en={dateEn(post.date)}>{dateZh(post.date)}</time>
+            </div>
+            <div class="rail-item">
+              <span class="rail-label" data-en="Reading time">阅读时长</span>
+              <span data-en={`${minutes} min`}>约 {minutes} 分钟</span>
+            </div>
+          </div>
+
+          <button class="rail-copy" id="copyLink" type="button" data-en="Copy link">复制链接</button>
+
+          {
+            post.related && post.related.length > 0 && (
+              <div class="rail-related">
+                <p class="rail-label" data-en="Related pages">相关页面</p>
+                <ul>
+                  {post.related.map((link) => (
+                    <li>
+                      <a href={link.href} data-en={link.en}>{link.zh}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </aside>
+
+        <article class="article-main">
+          <header class="article-head">
+            <p class="article-meta">
+              <span class="news-tag" data-en={post.tagEn}>{post.tagZh}</span>
+              <time datetime={post.date} data-en={dateEn(post.date)}>{dateZh(post.date)}</time>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span data-en={`${minutes} min read`}>约 {minutes} 分钟</span>
             </p>
-          ))
-        }
-        {
-          post.gallery && post.gallery.length > 0 && (
-            <div class="article-gallery">
-              {post.gallery.map((item) => (
-                <figure class="article-figure">
-                  <img
-                    src={item.src}
-                    alt={item.altZh}
-                    data-alt-en={item.altEn}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
+            <h1 class="article-title" data-en={post.titleEn}>{post.titleZh}</h1>
+            <p class="article-lede" data-en={post.summaryEn}>{post.summaryZh}</p>
+          </header>
+
+          {
+            post.image && (
+              <figure class="article-figure article-figure--hero">
+                <img
+                  src={post.image}
+                  alt={post.imageAltZh}
+                  data-alt-en={post.imageAltEn}
+                  loading="eager"
+                  decoding="async"
+                />
+                {post.imageAltZh && (
+                  <figcaption data-en={post.imageAltEn}>{post.imageAltZh}</figcaption>
+                )}
+              </figure>
+            )
+          }
+
+          {
+            post.video && (
+              <figure class="article-figure article-video">
+                <video
+                  src={post.video}
+                  poster={post.videoPoster}
+                  controls
+                  preload="metadata"
+                  playsinline
+                ></video>
+                {post.videoAltZh && (
+                  <figcaption data-en={post.videoAltEn}>{post.videoAltZh}</figcaption>
+                )}
+              </figure>
+            )
+          }
+
+          <div class="article-body">
+            {
+              post.bodyZh.map((paragraph, index) => (
+                <p data-en={post.bodyEn[index]}>{paragraph}</p>
+              ))
+            }
+          </div>
+
+          {
+            post.gallery && post.gallery.length > 0 && (
+              <div class="article-gallery">
+                {post.gallery.map((item) => (
+                  <figure class="article-figure">
+                    <img
+                      src={item.src}
+                      alt={item.altZh}
+                      data-alt-en={item.altEn}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                ))}
+              </div>
+            )
+          }
+
+          <footer class="article-foot">
+            <div class="article-tags">
+              {tags.map((tag) => (
+                <span class="news-tag" data-en={tag.en}>{tag.zh}</span>
               ))}
             </div>
-          )
-        }
-        {
-          post.related && post.related.length > 0 && (
-            <aside class="article-related">
-              <h2 class="article-related-title" data-en="Related pages">
-                相关页面
-              </h2>
-              <ul>
-                {post.related.map((link) => (
-                  <li>
-                    <a href={link.href} data-en={link.en}>
-                      {link.zh}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          )
-        }
+            <button class="rail-copy" id="copyLinkBottom" type="button" data-en="Copy link">
+              复制链接
+            </button>
+          </footer>
+        </article>
       </div>
     </div>
   </section>
 
   {
     others.length > 0 && (
-      <section class="section section--pale">
+      <section class="section related-section">
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="eyebrow" data-en="MORE NEWS">
-                继续阅读
-              </p>
-              <h2 class="section-title" data-en="More from the factory.">
-                更多动态。
-              </h2>
+              <p class="eyebrow" data-en="RELATED READING">相关推荐</p>
+              <h2 class="section-title" data-en="More from the factory.">更多动态。</h2>
             </div>
-            <a class="section-link" href="/news/" data-en="All news">
-              全部动态
-            </a>
+            <a class="section-link" href="/news/" data-en="All news">全部动态</a>
           </div>
-          <div class="news-list">
+          <div class="related-grid">
             {others.map((item) => (
-              <a class="news-card" href={`/news/${item.slug}/`}>
-                {
-                  item.image && (
+              <a class="related-card" href={`/news/${item.slug}/`}>
+                <div class="related-media">
+                  {item.image && (
                     <img
-                      class="news-thumb"
                       src={item.image}
                       alt={item.imageAltZh}
                       data-alt-en={item.imageAltEn}
                       loading="lazy"
                       decoding="async"
                     />
-                  )
-                }
-                <p class="news-meta">
-                  <span class="news-tag" data-en={item.tagEn}>
-                    {item.tagZh}
-                  </span>
-                  <time datetime={item.date} data-en={dateEn(item.date)}>
-                    {dateZh(item.date)}
-                  </time>
-                </p>
-                <h3 class="news-title" data-en={item.titleEn}>
-                  {item.titleZh}
-                </h3>
-                <p class="news-summary" data-en={item.summaryEn}>
-                  {item.summaryZh}
-                </p>
-                <span class="news-more" data-en="Read more →">
-                  阅读全文 →
-                </span>
+                  )}
+                </div>
+                <div class="related-body">
+                  <p class="related-meta">
+                    <span class="news-tag" data-en={item.tagEn}>{item.tagZh}</span>
+                    <time datetime={item.date} data-en={dateEn(item.date)}>{dateZh(item.date)}</time>
+                  </p>
+                  <h3 data-en={item.titleEn}>{item.titleZh}</h3>
+                  <span class="related-more" data-en="Read →">阅读 →</span>
+                </div>
               </a>
             ))}
           </div>
@@ -215,144 +268,431 @@ const jsonLd = [
   </section>
 </Layout>
 
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('readProgress');
+
+    if (bar) {
+      var queued = false;
+      function update() {
+        queued = false;
+        var total = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
+        bar.style.width = (progress * 100).toFixed(2) + '%';
+      }
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(update);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    var copies = [document.getElementById('copyLink'), document.getElementById('copyLinkBottom')];
+    copies.forEach(function (button) {
+      if (!button) return;
+      button.addEventListener('click', function () {
+        if (!navigator.clipboard) return;
+        var original = button.textContent;
+        var isZh = document.documentElement.dataset.lang === 'zh';
+        navigator.clipboard.writeText(location.href).then(function () {
+          button.textContent = isZh ? '已复制链接' : 'Link copied';
+          setTimeout(function () {
+            button.textContent = original;
+          }, 1800);
+        });
+      });
+    });
+  })();
+</script>
+
 <style>
-  .article {
-    max-width: 760px;
-    margin: 0 auto;
+  .read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 300;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
   }
+
+  #readProgress {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #a0783f, #e2b87d);
+    transition: width 0.12s linear;
+  }
+
+  .article-section {
+    padding: 46px 0 84px;
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 760px);
+    align-items: start;
+    justify-content: center;
+    gap: 64px;
+  }
+
+  .article-rail {
+    position: sticky;
+    top: 112px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
   .article-back {
-    display: inline-block;
-    margin-bottom: 22px;
-    font-size: 14px;
-    font-weight: 600;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.5);
     text-decoration: none;
   }
-  .news-meta {
+
+  .article-back:hover {
+    color: var(--brass-light, #e2b87d);
+  }
+
+  .rail-meta {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 14px;
-    font-size: 13px;
-    color: var(--muted, #6b6f76);
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .news-tag {
-    padding: 3px 10px;
+
+  .rail-label {
+    display: block;
+    margin: 0 0 4px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.36);
+  }
+
+  .rail-item time,
+  .rail-item > span:not(.rail-label):not(.news-tag) {
+    font-size: 12.5px;
+    color: rgba(244, 241, 234, 0.72);
+  }
+
+  .rail-copy {
+    align-self: flex-start;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
-    background: var(--pale, #f2f3f5);
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    background: transparent;
+    color: rgba(244, 241, 234, 0.68);
+    font-family: inherit;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .article-title {
-    margin: 0 0 26px;
-    font-size: 36px;
-    line-height: 1.25;
+
+  .rail-copy:hover {
+    border-color: var(--brass-light, #e2b87d);
+    color: var(--brass-light, #e2b87d);
   }
-  .article-related {
-    margin-top: 34px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line, #e3e1dc);
+
+  .rail-related {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .article-related-title {
-    margin: 0 0 12px;
-    font-size: 17px;
-  }
-  .article-related ul {
+
+  .rail-related ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .article-related li {
-    margin: 8px 0;
+
+  .rail-related a {
+    font-size: 12.5px;
+    color: rgba(244, 241, 234, 0.6);
+    text-decoration: none;
   }
-  .article-related a {
-    color: var(--brass);
-    transition: color 0.2s;
+
+  .rail-related a:hover {
+    color: var(--brass-light, #e2b87d);
   }
-  .article-related a:hover {
-    color: var(--ink);
+
+  .article-main {
+    min-width: 0;
   }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.42);
+  }
+
+  .meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .news-tag {
+    display: inline-block;
+    padding: 4px 9px;
+    border: 1px solid rgba(226, 184, 125, 0.3);
+    border-radius: 999px;
+    color: var(--brass-light, #e2b87d);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .article-title {
+    margin: 0 0 20px;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: #f4f1ea;
+    text-wrap: balance;
+  }
+
+  .article-lede {
+    margin: 0 0 34px;
+    max-width: 60ch;
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: rgba(244, 241, 234, 0.62);
+  }
+
   .article-figure {
-    margin: 0 0 26px;
+    margin: 0 0 30px;
   }
-  .article-gallery {
-    margin-top: 26px;
-  }
-  .article-gallery .article-figure:last-child {
-    margin-bottom: 6px;
-  }
+
   .article-figure img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
   }
+
   .article-figure--hero img {
     aspect-ratio: 16 / 10;
     object-fit: cover;
   }
-  .article-p {
-    margin: 0 0 18px;
+
+  .article-video {
+    max-width: 400px;
+    margin: 0 auto 32px;
+  }
+
+  .article-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: #000;
+  }
+
+  .article-figure figcaption {
+    margin-top: 9px;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: rgba(244, 241, 234, 0.38);
+  }
+
+  .article-body p {
+    margin: 0 0 20px;
     font-size: 17px;
-    line-height: 1.85;
+    line-height: 1.92;
+    color: rgba(244, 241, 234, 0.8);
   }
-  .news-list {
+
+  .article-body p:first-child {
+    font-size: 18.5px;
+    color: #f4f1ea;
+  }
+
+  .article-gallery {
     display: grid;
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 34px 0 10px;
   }
-  @media (min-width: 900px) {
-    .news-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+
+  .article-gallery .article-figure {
+    margin: 0;
   }
-  @media (min-width: 1200px) {
-    .news-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+
+  .article-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 42px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
-  .news-thumb {
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .related-section {
+    padding-top: 64px;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.025);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .related-card:hover {
+    border-color: rgba(226, 184, 125, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .related-media {
+    overflow: hidden;
+  }
+
+  .related-media img {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 18px;
   }
-  .news-card {
-    display: block;
-    padding: 28px 30px;
-    border: 1px solid var(--line, #e3e5e8);
-    border-radius: 14px;
-    background: var(--card, #fff);
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+
+  .related-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px 20px;
   }
-  .news-card:hover {
-    border-color: var(--ink, #14161a);
-    transform: translateY(-2px);
+
+  .related-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.4);
   }
-  .news-title {
-    margin: 0 0 10px;
-    font-size: 22px;
-    line-height: 1.3;
+
+  .related-body h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #f4f1ea;
   }
-  .news-summary {
-    margin: 0 0 14px;
-    line-height: 1.7;
-    color: var(--muted, #4a4f57);
+
+  .related-more {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--brass-light, #e2b87d);
   }
-  .news-more {
-    font-size: 14px;
-    font-weight: 600;
+
+  @media (max-width: 1040px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+      max-width: 760px;
+      margin: 0 auto;
+      gap: 26px;
+    }
+
+    .article-rail {
+      position: static;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .article-back {
+      width: auto;
+    }
+
+    .rail-meta {
+      display: none;
+    }
+
+    .rail-related {
+      display: none;
+    }
   }
-  @media (max-width: 640px) {
+
+  @media (max-width: 760px) {
+    .article-section {
+      padding: 28px 0 60px;
+    }
+
     .article-title {
-      font-size: 27px;
+      font-size: 30px;
     }
-    .article-p {
+
+    .article-body p {
       font-size: 16px;
+      line-height: 1.85;
     }
-    .news-card {
-      padding: 22px 20px;
+
+    .article-body p:first-child {
+      font-size: 17px;
+    }
+
+    .article-gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .article-foot {
+      align-items: flex-start;
     }
   }
 </style>

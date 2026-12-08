@@ -6,7 +6,7 @@ import InquiryCard from '../components/InquiryCard.astro';
 import { getHeroSources } from '../lib/hero-images';
 import { images } from '../lib/images';
 import { faqGroups } from '../data/faq';
-import { categories } from '../data/site';
+import { rangeFamilies } from '../data/range';
 import { newsPosts } from '../data/news';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -25,14 +25,18 @@ const latestNews = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date)).s
 
 const { desktopAvif, mobileAvif } = await getHeroSources();
 
-const showcase = categories.map((item) => ({
-  no: item.no,
-  zh: item.titleZh,
-  en: item.titleEn,
-  href: `/products/${item.slug}/`,
-  image: images[item.image],
-  alt: item.altZh,
-  altEn: item.altEn,
+// 首页商品列表与 /products/ 共用 range.ts，改型号只改一处
+const showcase = rangeFamilies.map((family) => ({
+  no: family.no,
+  zh: family.nameZh,
+  en: family.nameEn,
+  tagZh: family.tagZh,
+  tagEn: family.tagEn,
+  models: family.models.length,
+  href: `/products/configuration/#${family.id}`,
+  image: family.image,
+  alt: `${family.nameZh}户外厨房舱`,
+  altEn: `ZERUI ${family.nameEn} outdoor kitchen pod`,
 }));
 
 const customPoints = [
@@ -105,47 +109,30 @@ const coreFaq = faqGroups[0].items;
 >
   <Hero />
 
-  <div class="trust-bar">
-    <div class="wrap">
-      <ul class="trust-bar-list">
-        <li data-en="Established 2019">2019 年成立</li>
-        <li data-en="2,000 m² factory">2,000 ㎡ 工厂</li>
-        <li data-en="60+ team">60+ 人团队</li>
-        <li data-en="200+ units / month">月产能 200+ 件</li>
-        <li data-en="Export packing &amp; destination planning">出口包装与目的地规划</li>
-        <li data-en="MOQ 1 unit · 20-day standard cycle">1 件起订 · 20 天标准周期</li>
-      </ul>
-    </div>
-  </div>
-
   <section class="band-section">
     <div class="wrap">
       <div class="stat-band">
         <div class="stat">
-          <p class="stat-value">
-            <span data-en="1">1</span>
-            <span class="stat-unit" data-en="unit">件</span>
-          </p>
-          <p class="stat-label" data-en="Minimum order">最低订购量</p>
+          <p class="stat-value"><span data-en="2019">2019</span></p>
+          <p class="stat-label" data-en="Founded">成立年份</p>
         </div>
         <div class="stat">
           <p class="stat-value">
-            <span data-en="20">20</span>
-            <span class="stat-unit" data-en="days">天</span>
+            <span data-en="5,000">5,000</span>
+            <span class="stat-unit" data-en="m²">㎡</span>
           </p>
-          <p class="stat-label" data-en="Standard production">标准生产周期</p>
+          <p class="stat-label" data-en="Factory area">工厂面积</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value"><span data-en="60+">60+</span></p>
+          <p class="stat-label" data-en="Team size">团队规模</p>
         </div>
         <div class="stat">
           <p class="stat-value">
-            <span class="stat-word">OEM</span>
+            <span data-en="200+">200+</span>
+            <span class="stat-unit" data-en="units">件</span>
           </p>
-          <p class="stat-label" data-en="Custom design options">及定制设计选项</p>
-        </div>
-        <div class="stat">
-          <p class="stat-value">
-            <span class="stat-word" data-en="Export">出口</span>
-          </p>
-          <p class="stat-label" data-en="Packing & destination planning">包装与目的地规划</p>
+          <p class="stat-label" data-en="Monthly output">月产能</p>
         </div>
       </div>
     </div>
@@ -167,19 +154,22 @@ const coreFaq = faqGroups[0].items;
           showcase.map((item) => (
             <a class="showcase-card" href={item.href}>
               <div class="showcase-media">
-                <Image
+                <img
                   src={item.image}
                   alt={item.alt}
                   data-alt-en={item.altEn}
-                  widths={[520, 820, 1200]}
-                  sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 600px"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <div class="showcase-cap">
                 <span class="showcase-no">{item.no}</span>
-                <h3 data-en={item.en}>{item.zh}</h3>
+                <div class="showcase-cap-body">
+                  <h3 data-en={item.en}>{item.zh}</h3>
+                  <p class="showcase-sub" data-en={`${item.models} models · ${item.tagEn}`}>
+                    {item.models} 款 · {item.tagZh}
+                  </p>
+                </div>
               </div>
             </a>
           ))
@@ -301,9 +291,9 @@ const coreFaq = faqGroups[0].items;
           <h2 class="section-title" data-en="Crafted with purpose.">精心打造。</h2>
           <p
             class="lede"
-            data-en="Our own factory in Linyi, Shandong, China: a 2,000 m² facility, a team of 60+, and capacity of more than 200 units per month. Established in 2019, with fabrication, assembly and export packing all completed in-house."
+            data-en="Our own factory in Linyi, Shandong, China: a 5,000 m² facility, a team of 60+, and capacity of more than 200 units per month. Established in 2019, with fabrication, assembly and export packing all completed in-house."
           >
-            我们位于中国山东临沂的自有工厂：2000 ㎡ 厂房，60+ 人团队，月产能 200+ 件。成立于 2019
+            我们位于中国山东临沂的自有工厂：5,000 ㎡ 厂房，60+ 人团队，月产能 200+ 件。成立于 2019
             年，制造、装配与出口包装全部内部完成。
           </p>
           <p class="split-actions">
