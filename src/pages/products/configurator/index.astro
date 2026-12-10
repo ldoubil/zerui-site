@@ -1,0 +1,225 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { CFG } from '../../../data/configurator';
+import { CFG_I18N } from '../../../data/configurator-i18n';
+import '../../../styles/product-tools.css';
+import '../../../styles/configurator.css';
+
+const { MODELS, FAMILIES } = CFG;
+const initial = MODELS[0];
+const familyOf = (id: string) => FAMILIES.find((f) => f.id === id) ?? FAMILIES[0];
+const styleEn = (style: string) => CFG_I18N.styles[style as keyof typeof CFG_I18N.styles]?.en ?? style;
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const dims = (m: (typeof MODELS)[number]) =>
+  `${m.dims.w.toFixed(2)} × ${m.dims.d.toFixed(2)} × ${m.dims.h.toFixed(2)} m`;
+---
+
+<Layout
+  path="/products/configurator/"
+  current="/products/"
+  titleZh="在线配置｜ZERUI 户外厨房"
+  titleEn="Configurator | ZERUI Outdoor Kitchens"
+  descZh="选择 ZERUI 户外厨房的系列、宽度与配置，实时查看美元出厂价，并导出 A4 配置单图片。"
+  descEn="Choose a ZERUI outdoor kitchen series, width and options, see the factory price in USD live, and export an A4 configuration sheet."
+>
+  <div class="cfg-page">
+    <header class="tool-head">
+      <div class="wrap">
+        <div class="tool-crumb">
+          <a href="/products/" data-en="Products">商品</a>
+          <span class="sep">/</span>
+          <span data-en="Configurator">在线配置</span>
+          <span class="idx">06 / 06</span>
+        </div>
+        <div class="tool-head-row">
+          <h1 data-en="Build your unit">在线配置</h1>
+          <p data-en="Choose a series and width, add upgrades and extras, see the factory price in USD live, and export an A4 configuration sheet.">
+            选系列与宽度，勾选升级和加配，实时查看美元出厂价，并导出 A4 配置单图片。
+          </p>
+        </div>
+        <nav class="prod-subnav" aria-label="Product sections">
+          <a href="/products/" data-en="Overview">概览</a>
+          <a href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+          <a href="/products/configuration/" data-en="Configuration">配置差异</a>
+          <a href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
+          <a href="/products/loading/" data-en="Container loading">装柜方案</a>
+          <a class="on" href="/products/configurator/" aria-current="page" data-en="Configurator">在线配置</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="prod-section cfg-section">
+      <div class="wrap">
+        <div class="cfg-layout">
+          <div class="cfg-main">
+            <section class="cfg-step" aria-labelledby="cfgStep1">
+              <div class="cfg-step-head">
+                <span class="cfg-step-no">01</span>
+                <div>
+                  <h2 id="cfgStep1" data-en="Series & width">系列与宽度</h2>
+                  <p data-en="Pick a series, then a width. Width drives dimensions and price.">先选系列，再选具体宽度；宽度决定主体尺寸与总价。</p>
+                </div>
+              </div>
+
+              <div class="cfg-families" id="cfgFamilies" role="tablist" aria-label="Series">
+                {FAMILIES.map((f) => (
+                  <button
+                    type="button"
+                    class:list={['cfg-family', { 'is-on': f.id === initial.family }]}
+                    data-family={f.id}
+                    role="tab"
+                    aria-selected={f.id === initial.family ? 'true' : 'false'}
+                  >
+                    <span class="cfg-family-name" data-en={f.en}>{f.name}</span>
+                    <span
+                      class="cfg-family-tag"
+                      data-en={CFG_I18N.families[f.id as keyof typeof CFG_I18N.families]?.tag.en ?? f.tag}
+                    >{f.tag}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="cfg-models" id="cfgModels" role="group" aria-label="Width">
+                {MODELS.map((m) => (
+                  <button
+                    type="button"
+                    class:list={['cfg-model', { 'is-on': m.id === initial.id }]}
+                    data-model={m.id}
+                    data-family={m.family}
+                    aria-pressed={m.id === initial.id ? 'true' : 'false'}
+                    hidden={m.family !== initial.family}
+                  >
+                    <span class="cfg-model-fam" data-en={familyOf(m.family).en}>{familyOf(m.family).name}</span>
+                    <span class="cfg-model-width">{m.width}<em>mm</em></span>
+                    <span class="cfg-model-style" data-en={styleEn(m.style)}>{m.style}</span>
+                    <span class="cfg-model-dims">{dims(m)}</span>
+                    <span class="cfg-model-price">USD {money(m.price)}</span>
+                  </button>
+                ))}
+              </div>
+
+              <dl class="cfg-spec" id="cfgSpec" aria-live="polite">
+                <div><dt data-en="Dimensions">主体尺寸</dt><dd data-cfg="dims">{dims(initial)}</dd></div>
+                <div><dt data-en="Actuator">推杆工艺</dt><dd data-cfg="actuator" data-en={CFG_I18N.actuator[initial.actuator as keyof typeof CFG_I18N.actuator]?.en ?? initial.actuator}>{CFG_I18N.actuator[initial.actuator as keyof typeof CFG_I18N.actuator]?.zh ?? initial.actuator}</dd></div>
+                <div><dt data-en="Net weight">整机重量</dt><dd data-cfg="weight">{initial.weight} kg</dd></div>
+              </dl>
+            </section>
+
+            <section class="cfg-step" aria-labelledby="cfgStep2">
+              <div class="cfg-step-head">
+                <span class="cfg-step-no">02</span>
+                <div>
+                  <h2 id="cfgStep2" data-en="Configuration">配置项</h2>
+                  <p data-en="Standard items are included. Upgrades and extras are optional; option pricing is confirmed on order.">
+                    标配已含；升级与加配可选，选装价格以最终确认为准。
+                  </p>
+                </div>
+              </div>
+
+              <div class="cfg-block">
+                <div class="cfg-block-head">
+                  <h3 data-en="Grill">烧烤炉</h3>
+                </div>
+                <div class="cfg-choice" id="cfgGrill"></div>
+              </div>
+
+              <div class="cfg-block">
+                <div class="cfg-block-head">
+                  <h3 data-en="Upgrades">升级配置</h3>
+                </div>
+                <div class="cfg-list" id="cfgUpgrades"></div>
+              </div>
+
+              <div class="cfg-block">
+                <div class="cfg-block-head">
+                  <h3 data-en="Extras">加配项目</h3>
+                </div>
+                <div class="cfg-list" id="cfgExtras"></div>
+              </div>
+
+              <div class="cfg-block">
+                <div class="cfg-block-head">
+                  <h3 data-en="Countertop">操作台面</h3>
+                  <span class="cfg-block-note" data-en="Countertop pricing is confirmed on order.">台面价格以最终确认为准</span>
+                </div>
+                <div class="cfg-choice" id="cfgCountertops"></div>
+              </div>
+
+              <div class="cfg-block">
+                <div class="cfg-block-head">
+                  <h3 data-en="Included as standard">本型号标配</h3>
+                  <span class="cfg-block-note" id="cfgIncludedNote"></span>
+                </div>
+                <div class="cfg-included" id="cfgIncluded"></div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="cfg-side" aria-labelledby="cfgStep3">
+            <div class="cfg-summary">
+              <div class="cfg-step-head">
+                <span class="cfg-step-no">03</span>
+                <div>
+                  <h2 id="cfgStep3" data-en="Total & sheet">总价与配置单</h2>
+                </div>
+              </div>
+
+              <div class="cfg-summary-model">
+                <span class="cfg-summary-family" id="cfgSummaryFamily" data-en={familyOf(initial.family).en}>{familyOf(initial.family).name}</span>
+                <strong id="cfgSummaryModel" data-en={`${familyOf(initial.family).en} ${initial.width} · ${styleEn(initial.style)}`}>{initial.fullName}</strong>
+                <span id="cfgSummaryDims">{dims(initial)}</span>
+              </div>
+
+              <div class="cfg-total-wrap">
+                <span class="cfg-total-label" data-en="Total">产品总价</span>
+                <strong class="cfg-total" id="cfgTotal" aria-live="polite">{money(initial.price)}</strong>
+                <span class="cfg-total-note" data-en="Factory price in USD · tax, freight and installation excluded">美元出厂价 · 不含税费、运费与安装</span>
+              </div>
+
+              <dl class="cfg-breakdown" id="cfgBreakdown"></dl>
+
+              <button class="btn btn-solid cfg-export" id="cfgExport" type="button" data-en="Export sheet image">
+                导出配置单图片
+              </button>
+              <p class="cfg-fine" data-en="Exports an A4 portrait PNG, ready to print, save or share.">
+                导出为 A4 竖版 PNG，可直接打印、保存或转发。
+              </p>
+              <p class="cfg-fine" data-en="Base prices follow the 2026 product catalogue in USD; option and countertop pricing is confirmed on order.">
+                基础价以 2026 产品目录美元价为准；选装与台面价格以最终确认为准。
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <noscript>
+          <p class="cfg-noscript" data-en="This page needs JavaScript to calculate the total and export the sheet.">本页需要启用 JavaScript 才能计算总价与导出配置单。</p>
+        </noscript>
+      </div>
+    </section>
+
+    <div class="cfg-modal" id="cfgModal" hidden>
+      <div class="cfg-modal-panel" role="dialog" aria-modal="true" aria-labelledby="cfgModalTitle">
+        <header class="cfg-modal-head">
+          <div>
+            <span class="eyebrow" data-en="A4 sheet · PNG">A4 配置单 · PNG</span>
+            <h2 id="cfgModalTitle" data-en="Configuration sheet">配置单预览</h2>
+          </div>
+          <button class="cfg-modal-close" id="cfgModalClose" type="button" aria-label="关闭" data-en="Close">关闭</button>
+        </header>
+        <div class="cfg-sheet-scroll">
+          <img class="cfg-sheet-img" id="cfgSheetImg" alt="Configuration sheet" />
+        </div>
+        <footer class="cfg-modal-foot">
+          <span class="cfg-modal-note" data-en="A4 portrait · high-resolution PNG">A4 竖版 · 高清 PNG</span>
+          <div class="cfg-modal-actions">
+            <button class="btn btn-solid" id="cfgDownload" type="button" data-en="Download PNG">下载 PNG</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      import '../../../scripts/configurator.js';
+    </script>
+  </div>
+</Layout>

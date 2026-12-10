@@ -1,0 +1,836 @@
+/* ============================================================
+ * 在线配置页（/products/configurator/）
+ * 只服务本页：纸感底、石墨块、黄铜线，沿用全站字体与按钮。
+ * ============================================================ */
+
+.cfg-page {
+  display: block;
+}
+
+.cfg-page .prod-subnav a {
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+.cfg-page .prod-subnav a:hover {
+  border-color: var(--ink);
+}
+
+.cfg-page .prod-subnav a.on {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #0a0d12;
+  font-weight: 600;
+}
+
+.cfg-section {
+  padding: 34px 0 104px;
+}
+
+.cfg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 352px;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.cfg-main {
+  min-width: 0;
+}
+
+.cfg-step {
+  padding: 30px 0 34px;
+  border-top: 1px solid var(--line);
+}
+
+.cfg-step:first-child {
+  padding-top: 6px;
+  border-top: 0;
+}
+
+.cfg-step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cfg-step-no {
+  flex: 0 0 auto;
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--brass);
+}
+
+.cfg-step-head h2 {
+  margin: 0;
+  font-family: var(--font-disp);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.cfg-step-head p {
+  margin-top: 5px;
+  max-width: 62ch;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ---------- 系列 ---------- */
+
+.cfg-families {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.cfg-family {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.cfg-family:hover {
+  border-color: var(--ink);
+}
+
+.cfg-family.is-on {
+  background: rgba(226, 184, 125, 0.12);
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.cfg-family-name {
+  font-family: var(--font-disp);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.cfg-family-tag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cfg-family.is-on .cfg-family-tag {
+  color: var(--brass);
+}
+
+/* ---------- 宽度 ---------- */
+
+.cfg-models {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.cfg-model {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 16px 17px 15px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.cfg-model[hidden] {
+  display: none;
+}
+
+.cfg-model:hover {
+  border-color: var(--ink);
+}
+
+.cfg-model.is-on {
+  background: rgba(226, 184, 125, 0.1);
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.cfg-model-fam {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.cfg-model.is-on .cfg-model-fam {
+  color: var(--brass);
+}
+
+.cfg-model-width {
+  margin-top: 4px;
+  font-family: var(--font-disp);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.cfg-model-width em {
+  margin-left: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cfg-model.is-on .cfg-model-width em {
+  color: rgba(245, 242, 234, 0.6);
+}
+
+.cfg-model-style {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.cfg-model.is-on .cfg-model-style {
+  color: rgba(245, 242, 234, 0.78);
+}
+
+.cfg-model-dims {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.cfg-model.is-on .cfg-model-dims {
+  color: rgba(245, 242, 234, 0.55);
+}
+
+.cfg-model-price {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--brass);
+}
+
+.cfg-model.is-on .cfg-model-price {
+  color: var(--brass-light);
+}
+
+/* ---------- 参数条 ---------- */
+
+.cfg-spec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cfg-spec > div {
+  padding: 13px 14px 12px 0;
+  min-width: 0;
+}
+
+.cfg-spec > div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.cfg-spec dt {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.cfg-spec dd {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------- 配置块 ---------- */
+
+.cfg-block {
+  margin-top: 30px;
+}
+
+.cfg-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cfg-block-head h3 {
+  margin: 0;
+  font-family: var(--font-disp);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cfg-block-note {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-align: right;
+}
+
+.cfg-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cfg-choice-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.cfg-choice-btn:hover {
+  border-color: var(--ink);
+}
+
+.cfg-choice-btn.is-on {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #0a0d12;
+}
+
+.cfg-choice-btn b {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.cfg-choice-btn em {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.cfg-choice-btn.is-on em {
+  color: rgba(10, 13, 18, 0.62);
+}
+
+.cfg-choice-btn.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- 选项行 ---------- */
+
+.cfg-list {
+  margin-top: 2px;
+}
+
+.cfg-opt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cfg-opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cfg-opt-main b {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cfg-opt-main em {
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cfg-opt-price {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cfg-opt.is-standard,
+.cfg-opt.is-disabled {
+  opacity: 0.62;
+}
+
+.cfg-opt.is-disabled .cfg-opt-price {
+  color: var(--brass);
+}
+
+.cfg-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper-3);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.cfg-toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 22, 26, 0.28);
+  transition: transform 0.2s var(--ease);
+}
+
+.cfg-toggle:checked {
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+.cfg-toggle:checked::after {
+  transform: translateX(16px);
+}
+
+.cfg-tag {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- 标配 ---------- */
+
+.cfg-included {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: 4px;
+}
+
+.cfg-inc-group {
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.cfg-inc-group h4 {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+}
+
+.cfg-inc-item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cfg-inc-item i {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: normal;
+  color: var(--brass);
+}
+
+.cfg-inc-item span {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.cfg-inc-item em {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-style: normal;
+  color: var(--muted);
+  text-align: right;
+}
+
+.cfg-inc-item.is-off {
+  opacity: 0.42;
+}
+
+.cfg-inc-item.is-off i {
+  color: var(--muted);
+}
+
+/* ---------- 侧栏总价 ---------- */
+
+.cfg-side {
+  position: sticky;
+  top: 96px;
+  min-width: 0;
+}
+
+.cfg-summary {
+  min-width: 0;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+}
+
+.cfg-summary .cfg-step-head {
+  gap: 12px;
+}
+
+.cfg-summary .cfg-step-head h2 {
+  font-size: 20px;
+}
+
+.cfg-summary-model {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.cfg-summary-family {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+}
+
+.cfg-summary-model strong {
+  font-family: var(--font-disp);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cfg-summary-model span:last-child {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.cfg-total-wrap {
+  margin-top: 16px;
+  padding: 16px 0 14px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cfg-total-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.cfg-total {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-disp);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.cfg-total-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.cfg-breakdown {
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.cfg-breakdown > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-2);
+}
+
+.cfg-breakdown span:first-child {
+  min-width: 0;
+}
+
+.cfg-breakdown span:last-child {
+  color: var(--ink);
+  text-align: right;
+}
+
+.cfg-breakdown .is-muted {
+  color: var(--muted);
+}
+
+.cfg-export {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 18px;
+}
+
+.cfg-fine {
+  margin-top: 9px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cfg-noscript {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* ---------- 配置单弹层 ---------- */
+
+.cfg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(14, 17, 22, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cfg-modal[hidden] {
+  display: none;
+}
+
+.cfg-modal-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  max-height: min(90vh, 980px);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 40px 110px -40px rgba(14, 17, 22, 0.55);
+}
+
+.cfg-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cfg-modal-head h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-disp);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.cfg-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.cfg-modal-close:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.cfg-sheet-scroll {
+  overflow: auto;
+  padding: 18px 24px 22px;
+  min-height: 320px;
+  background: var(--paper-2);
+}
+
+.cfg-sheet-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  box-shadow: 0 18px 42px -26px rgba(14, 17, 22, 0.45);
+}
+
+.cfg-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 24px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.cfg-modal-note {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.cfg-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cfg-modal-actions .btn {
+  padding: 11px 18px;
+  font-size: 10.5px;
+}
+
+body.cfg-locked {
+  overflow: hidden;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1120px) {
+  .cfg-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+@media (max-width: 980px) {
+  .cfg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cfg-side {
+    position: static;
+  }
+
+  .cfg-summary {
+    padding: 20px;
+  }
+
+  .cfg-total {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cfg-section {
+    padding-bottom: 72px;
+  }
+
+  .cfg-step {
+    padding: 24px 0 26px;
+  }
+
+  .cfg-families {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cfg-models {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cfg-model-width {
+    font-size: 27px;
+  }
+
+  .cfg-spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cfg-spec > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .cfg-choice {
+    grid-template-columns: 1fr;
+  }
+
+  .cfg-included {
+    grid-template-columns: 1fr;
+  }
+
+  .cfg-modal {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .cfg-modal-panel {
+    width: 100%;
+    max-height: 100vh;
+    border: 0;
+  }
+
+  .cfg-modal-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cfg-modal-actions .btn {
+    flex: 1;
+  }
+}
