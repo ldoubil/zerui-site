@@ -1222,6 +1222,10 @@ table.cfg {
   color: var(--brass);
 }
 
+.cat-head .cat-config {
+  margin-top: 10px;
+}
+
 .cat-models {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

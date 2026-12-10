@@ -31,6 +31,7 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
           <a href="/products/configuration/" data-en="Configuration">配置差异</a>
           <a href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
           <a href="/products/loading/" data-en="Container loading">装柜方案</a>
+          <a href="/products/configurator/" data-en="Configure">在线配置</a>
         </nav>
       </div>
       <figure class="prod-hero-media">
@@ -77,8 +78,8 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
                     {money(f.from)}
                     <small data-en="from">起</small>
                   </span>
-                  <a class="fam-pick" href={`/products/configuration/#${f.id}`} data-en="Configure →">
-                    配置 →
+                  <a class="fam-pick" href={`/products/configurator/?family=${f.id}`} data-en="Configure →">
+                    在线配置 →
                   </a>
                 </div>
               </div>
@@ -135,7 +136,8 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
           </p>
         </div>
         <div class="actions">
-          <a class="btn btn-solid" href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+          <a class="btn btn-solid" href="/products/configurator/" data-en="Configure online">在线配置</a>
+          <a class="btn btn-line" href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
           <a class="btn btn-line" href="/about/#contact" data-en="Talk to us">联系我们</a>
         </div>
       </div>

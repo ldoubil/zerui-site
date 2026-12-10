@@ -51,6 +51,7 @@ const chipsFor = (familyId: string, model: string) => {
         <a href="/products/configuration/" data-en="Configuration">配置差异</a>
         <a href="/products/compare/" data-en="Compare sizes">尺寸对比</a>
         <a href="/products/loading/" data-en="Container loading">装柜方案</a>
+        <a href="/products/configurator/" data-en="Configure">在线配置</a>
       </nav>
     </div>
   </header>
@@ -77,6 +78,11 @@ const chipsFor = (familyId: string, model: string) => {
                 <span class="cat-from">
                   {money(f.from)} <span data-en="from">起</span>
                 </span>
+                <div>
+                  <a class="fam-pick cat-config" href={`/products/configurator/?family=${f.id}`} data-en="Configure this family →">
+                    在线配置这一系列 →
+                  </a>
+                </div>
               </div>
             </header>
 
@@ -107,6 +113,21 @@ const chipsFor = (familyId: string, model: string) => {
       <p class="specs-note" data-en="Prices are in USD and exclude tax and freight. Source: ZERUI Catalogue 2026.">
         价格为 USD，不含税费与运费。数据来源：泽锐 2026 产品目录。
       </p>
+    </div>
+  </section>
+  <section class="prod-section">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h3 data-en="Configure online, see the price live">在线配置，实时看价</h3>
+          <p data-en="Pick a series, width and options. The USD total updates live and exports as an A4 sheet.">
+            选系列、宽度与配置，美元总价实时更新，并导出 A4 配置单。
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-solid" href="/products/configurator/" data-en="Configure online">在线配置</a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

@@ -49,6 +49,24 @@ import { CFG_I18N as I18N } from '../data/configurator-i18n';
     state.extras[row.name] = false;
   });
 
+  const params = new URLSearchParams(window.location.search);
+  const modelParam = params.get('model');
+  const familyParam = params.get('family');
+  const requested = modelParam
+    ? models.find((m) => m.id === modelParam)
+    : familyParam
+      ? models.find((m) => m.family === familyParam)
+      : null;
+  if (requested) {
+    state.model = requested.id;
+    state.family = requested.family;
+    state.countertop = requested.countertops.includes('304') ? '304' : requested.countertops[0];
+    state.extras = {};
+    requested.extras.forEach((row) => {
+      state.extras[row.name] = false;
+    });
+  }
+
   const ui = I18N.ui;
   const L = (entry, fallback) => {
     if (!entry) return fallback || '';

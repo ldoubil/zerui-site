@@ -14,6 +14,7 @@ export const SITE = {
 
 export const navItems = [
   { href: '/products/', zh: '商品列表', en: 'Outdoor Kitchens' },
+  { href: '/products/configurator/', zh: '在线配置', en: 'Configure' },
   { href: '/custom/', zh: '定制与经销', en: 'Custom & Dealers' },
   { href: '/guides/', zh: '指南', en: 'Buying Guide' },
   { href: '/news/', zh: '动态', en: 'News' },
