@@ -1,18 +1,33 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { rangeModels, containers, packModel } from '../../../data/range';
+import { CFG } from '../../../data/configurator';
 import { breadcrumb, localized, webPage } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
+import '../../../styles/crate-viewer.css';
+
+const crateModels = CFG.MODELS.map((m) => {
+  const f = CFG.FAMILIES.find((x) => x.id === m.family) || CFG.FAMILIES[0];
+  return {
+    id: m.id,
+    zh: m.fullName,
+    en: `${f.en} · ${m.width}`,
+    carton: m.carton,
+    gross: m.gross
+  };
+});
 
 const loadingData = {
   containers,
   models: rangeModels.map((m) => ({
     id: `${m.family.id}-${m.model}`,
     label: `${m.family.nameZh} ${m.model}`,
+    labelEn: `${m.family.nameEn} ${m.model}`,
     familyId: m.family.id,
     w: m.w,
     d: m.d,
-    h: m.h
+    h: m.h,
+    carton: m.carton
   }))
 };
 
@@ -102,6 +117,8 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
 
         <div class="load-stage">
           <div id="loadCanvas"></div>
+          <button type="button" class="load-dims-toggle is-on" id="loadDims" data-en="Dimensions">尺寸标注</button>
+          <div class="load-dim-summary" id="loadDimSummary"></div>
           <div class="load-badge" id="loadBadge">40HQ · 18 units</div>
           <div class="load-outside" id="loadOutside" hidden></div>
           <div class="load-fallback" id="loadFallback" data-en="Loading 3D preview…">3D 预览加载中…</div>
@@ -134,6 +151,43 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       </div>
     </div>
   </section>
+
+  <section class="prod-section load-crate-section">
+    <div class="wrap">
+      <div class="load-crate">
+        <div class="load-crate-side">
+          <div class="load-crate-kicker">PACKING / 3D</div>
+          <h2 data-en="Single crate">单箱视图</h2>
+          <p data-en="Inspect one crate on its own: outer dimensions and gross weight.">
+            单独查看一个包装箱的外箱尺寸与毛重。
+          </p>
+          <label class="load-crate-pick">
+            <span data-en="Model">型号</span>
+            <select id="crateModel"></select>
+          </label>
+          <p class="load-crate-note" data-en="Outer crate dimensions and gross weight come from the packing schedule.">
+            外箱尺寸与毛重取自包装数据。
+          </p>
+        </div>
+        <div class="load-crate-main">
+          <div class="cfg-crate-viewer" data-crate-viewer hidden>
+            <div class="cfg-crate-stage" data-crate-stage>
+              <span class="cfg-crate-mass" data-crate-mass></span>
+              <span class="cfg-crate-hint" data-en="Drag to rotate · scroll to zoom">拖拽旋转 · 滚轮缩放</span>
+              <span class="cfg-crate-hint is-touch" data-en="Drag to rotate · pinch to zoom">单指旋转 · 双指缩放</span>
+            </div>
+            <div class="cfg-crate-views" data-crate-views role="group" aria-label="3D views">
+              <button type="button" data-crate-view="iso" data-en="45°">45°</button>
+              <button type="button" data-crate-view="front" data-en="Front">正视</button>
+              <button type="button" data-crate-view="side" data-en="Side">侧视</button>
+              <button type="button" data-crate-view="top" data-en="Top">顶视</button>
+            </div>
+          </div>
+          <div class="load-crate-fallback" data-crate-fallback></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="prod-section">
     <div class="wrap">
       <div class="cta-band">
@@ -152,6 +206,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
 </Layout>
 
 <script type="application/json" id="load-data" set:html={JSON.stringify(loadingData)}></script>
+<script type="application/json" id="crate-data" set:html={JSON.stringify(crateModels)}></script>
 
 <script type="importmap" is:inline>
   {
@@ -178,6 +233,9 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
     var kindsEl = document.getElementById('loadKinds');
     var playBtn = document.getElementById('loadPlay');
     var rotateBtn = document.getElementById('loadRotate');
+    var dimsBtn = document.getElementById('loadDims');
+    var dimSummary = document.getElementById('loadDimSummary');
+    var isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
 
     var GAP = 0.04;
     var EPS = 1e-6;
@@ -201,7 +259,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       row.dataset.id = m.id;
       row.innerHTML =
         '<i class="mix-dot" style="background:#' + COLORS[m.familyId].toString(16).padStart(6, '0') + '"></i>' +
-        '<span class="mix-name">' + m.label + '<em class="mix-stat"></em></span>' +
+        '<span class="mix-name">' + (isEn ? (m.labelEn || m.label) : m.label) + '<em class="mix-stat"></em></span>' +
         '<span class="mix-qty">' +
         '<button type="button" data-step="-1" aria-label="minus">−</button>' +
         '<input type="number" min="0" max="99" step="1" value="' + (DEFAULTS[m.id] || 0) + '">' +
@@ -588,6 +646,9 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       var THREE = await import('three');
       var orbit = await import('three/addons/controls/OrbitControls.js');
       var OrbitControls = orbit.OrbitControls;
+      var css2d = await import('three/addons/renderers/CSS2DRenderer.js');
+      var CSS2DRenderer = css2d.CSS2DRenderer;
+      var CSS2DObject = css2d.CSS2DObject;
 
       var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -595,6 +656,13 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       renderer.domElement.style.inset = '0';
       stage.appendChild(renderer.domElement);
       fallback.style.display = 'none';
+
+      var labelRenderer = new CSS2DRenderer();
+      labelRenderer.domElement.className = 'load-dim-layer';
+      labelRenderer.domElement.style.position = 'absolute';
+      labelRenderer.domElement.style.inset = '0';
+      labelRenderer.domElement.style.pointerEvents = 'none';
+      stage.appendChild(labelRenderer.domElement);
 
       var scene = new THREE.Scene();
       var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
@@ -630,6 +698,103 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
             if (Array.isArray(ch.material)) ch.material.forEach(function (m) { m.dispose(); });
             else ch.material.dispose();
           }
+        }
+      }
+
+      var DIM_COLOR = 0xe2b87d;
+      var dimsGroup = new THREE.Group();
+      scene.add(dimsGroup);
+      var dimsOn = true;
+      var modelById = {};
+      data.models.forEach(function (m) { modelById[m.id] = m; });
+
+      function clearDims() {
+        while (dimsGroup.children.length) {
+          var ch = dimsGroup.children.pop();
+          if (ch.element && ch.element.parentNode) ch.element.parentNode.removeChild(ch.element);
+          if (ch.geometry) ch.geometry.dispose();
+          if (ch.material) ch.material.dispose();
+        }
+        dimsGroup.clear();
+      }
+
+      function addDimTag(text, pos, cls) {
+        var div = document.createElement('div');
+        div.className = 'load-dim-tag' + (cls ? ' ' + cls : '');
+        div.textContent = text;
+        var obj = new CSS2DObject(div);
+        obj.position.copy(pos);
+        dimsGroup.add(obj);
+        return obj;
+      }
+
+      function addDimLine(a, b) {
+        var dir = new THREE.Vector3().subVectors(b, a);
+        var len = dir.length();
+        if (len < 1e-4) return;
+        var unit = dir.clone().normalize();
+        var line = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([a, b]),
+          new THREE.LineBasicMaterial({ color: DIM_COLOR, transparent: true, opacity: 0.9 })
+        );
+        dimsGroup.add(line);
+        [[a, unit.clone().negate()], [b, unit]].forEach(function (pair) {
+          var cone = new THREE.Mesh(
+            new THREE.ConeGeometry(0.05, 0.16, 8),
+            new THREE.MeshBasicMaterial({ color: DIM_COLOR })
+          );
+          cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pair[1]);
+          cone.position.copy(pair[0]).addScaledVector(pair[1], -0.08);
+          dimsGroup.add(cone);
+        });
+      }
+
+      function cartonOf(m) {
+        if (!m || !m.carton) return null;
+        var nums = (m.carton.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+        return nums.length >= 3 ? { l: nums[0], w: nums[1], h: nums[2] } : null;
+      }
+
+      function drawDims(container, p) {
+        clearDims();
+        var L = container.L;
+        var W = container.W;
+        var H = container.H;
+        var y0 = 0.04;
+
+        addDimLine(new THREE.Vector3(-L / 2, y0, W / 2 + 0.14), new THREE.Vector3(L / 2, y0, W / 2 + 0.14));
+        addDimTag((isEn ? 'Internal length ' : '柜内长 ') + L.toFixed(2) + ' m', new THREE.Vector3(0, y0, W / 2 + 1.0));
+
+        addDimLine(new THREE.Vector3(L / 2 + 0.14, y0, -W / 2), new THREE.Vector3(L / 2 + 0.14, y0, W / 2));
+        addDimTag((isEn ? 'Internal width ' : '柜内宽 ') + W.toFixed(2) + ' m', new THREE.Vector3(L / 2 + 0.75, 0.8, 0));
+
+        addDimLine(new THREE.Vector3(L / 2 + 0.14, 0.02, W / 2 + 0.14), new THREE.Vector3(L / 2 + 0.14, H, W / 2 + 0.14));
+        addDimTag((isEn ? 'Internal height ' : '柜内高 ') + H.toFixed(2) + ' m', new THREE.Vector3(L / 2 + 0.9, H * 0.85, W / 2 - 0.9));
+
+        var sizes = [];
+        var labeled = {};
+        p.placed.forEach(function (pos) {
+          if (labeled[pos.id]) return;
+          labeled[pos.id] = true;
+          var c = cartonOf(modelById[pos.id]);
+          if (!c) return;
+          sizes.push(c.l.toFixed(2) + ' × ' + c.w.toFixed(2) + ' × ' + c.h.toFixed(2));
+          addDimTag(
+            c.l.toFixed(2) + ' × ' + c.w.toFixed(2) + ' × ' + c.h.toFixed(2),
+            new THREE.Vector3(pos.x - L / 2, pos.y + pos.h / 2 + 0.07, pos.z),
+            'is-box'
+          );
+        });
+
+        if (dimSummary) {
+          var lines = [
+            isEn
+              ? p.total + ' units · gap ' + GAP.toFixed(2) + ' m'
+              : '本柜 ' + p.total + ' 台 · 间距 ' + GAP.toFixed(2) + ' m'
+          ];
+          if (sizes.length) lines.push((isEn ? 'Crate ' : '箱型 ') + sizes.join(' / '));
+          dimSummary.textContent = lines.join('\n');
+          dimSummary.hidden = !dimsOn;
         }
       }
 
@@ -749,6 +914,8 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         });
 
         frame(spanX, container.W + 2, container.H, centerX, 0);
+        drawDims(container, p);
+        dimsGroup.visible = dimsOn;
         playing = true;
       }
 
@@ -792,11 +959,24 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         rotateBtn.style.background = controls.autoRotate ? 'rgba(226,184,125,.2)' : '';
       });
 
+      if (dimsBtn) {
+        dimsBtn.setAttribute('aria-pressed', 'true');
+        dimsBtn.addEventListener('click', function () {
+          dimsOn = !dimsOn;
+          dimsGroup.visible = dimsOn;
+          labelRenderer.domElement.style.display = dimsOn ? '' : 'none';
+          if (dimSummary) dimSummary.hidden = !dimsOn;
+          dimsBtn.classList.toggle('is-on', dimsOn);
+          dimsBtn.setAttribute('aria-pressed', dimsOn ? 'true' : 'false');
+        });
+      }
+
       function resize() {
         var w = stage.clientWidth;
         var h = stage.clientHeight;
         if (!w || !h) return;
         renderer.setSize(w, h, false);
+        labelRenderer.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         if (dims) frame(dims.x, dims.z, dims.h, dims.cx, dims.cz);
@@ -821,6 +1001,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         }
         controls.update();
         renderer.render(scene, camera);
+        labelRenderer.render(scene, camera);
       }
       tick();
     } catch (err) {
@@ -828,4 +1009,40 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       fallback.textContent = '当前浏览器无法显示 3D，请查看下方装柜速查表。';
     }
   })();
+</script>
+
+<script>
+  import { cartonSize, mountCrateViewer } from '../../../scripts/crate-viewer.js';
+
+  const models = JSON.parse(document.getElementById('crate-data').textContent);
+  const sel = document.getElementById('crateModel');
+  const root = document.querySelector('.load-crate-main');
+
+  if (sel && root) {
+    const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+    const labels = isEn
+      ? { l: 'Crate length', w: 'Crate width', h: 'Crate height', gross: 'Gross weight', title: 'Packing' }
+      : { l: '外箱长', w: '外箱宽', h: '外箱高', gross: '毛重', title: '装箱' };
+
+    models.forEach((m) => {
+      const o = document.createElement('option');
+      o.value = m.id;
+      o.textContent = isEn ? m.en : m.zh;
+      sel.appendChild(o);
+    });
+
+    const current = () => {
+      const m = models.find((x) => x.id === sel.value) || models[0];
+      const c = cartonSize(m);
+      return c ? { l: c.l, w: c.w, h: c.h, gross: m.gross, labels } : null;
+    };
+
+    let section = null;
+    mountCrateViewer({ root, getData: current }).then((s) => {
+      section = s;
+    });
+    sel.addEventListener('change', () => {
+      if (section) section.update();
+    });
+  }
 </script>

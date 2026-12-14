@@ -1,0 +1,158 @@
+/* ============================================================
+ * 装箱视图 · 共享样式
+ * 配置器页与装柜页共用；布局容器样式留在各自页面。
+ * ============================================================ */
+
+.cfg-crate-face {
+  fill: rgba(255, 255, 255, 0.03);
+}
+
+.cfg-crate-line {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.1;
+}
+
+.cfg-crate-hidden {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 3;
+  opacity: 0.35;
+}
+
+.cfg-crate-pallet {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.9;
+}
+
+.cfg-crate-strap {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
+
+.cfg-crate-viewer {
+  margin: 2px 0 0;
+}
+
+.cfg-crate-stage {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.cfg-crate-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.cfg-crate-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cfg-crate-mass {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  border: 1px solid rgba(217, 181, 126, 0.35);
+  background: rgba(10, 13, 18, 0.72);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--brass-light);
+  pointer-events: none;
+}
+
+.cfg-crate-hint {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  max-width: 45%;
+  text-align: right;
+  line-height: 1.4;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: rgba(245, 242, 234, 0.45);
+  pointer-events: none;
+}
+
+.cfg-crate-hint.is-touch {
+  display: none;
+}
+
+.cfg-crate-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 6px;
+  border: 1px solid rgba(217, 181, 126, 0.28);
+  background: rgba(10, 13, 18, 0.82);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--brass-light);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cfg-crate-views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+
+.cfg-crate-views button {
+  padding: 5px 10px;
+  border: 1px solid rgba(220, 215, 201, 0.18);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(245, 242, 234, 0.6);
+  cursor: pointer;
+}
+
+.cfg-crate-views button:hover {
+  border-color: rgba(217, 181, 126, 0.45);
+  color: var(--brass-light);
+}
+
+.cfg-crate-views button.is-on {
+  border-color: rgba(217, 181, 126, 0.6);
+  background: rgba(217, 181, 126, 0.08);
+  color: var(--brass-light);
+}
+
+@media (max-width: 760px) {
+  .cfg-crate-stage {
+    height: 250px;
+  }
+
+  .cfg-crate-tag {
+    padding: 1px 4px;
+    font-size: 11px;
+  }
+
+  .cfg-crate-mass {
+    font-size: 11px;
+  }
+
+  .cfg-crate-hint {
+    font-size: 9px;
+  }
+
+  .cfg-crate-hint.is-touch {
+    display: block;
+  }
+
+  .cfg-crate-hint:not(.is-touch) {
+    display: none;
+  }
+}

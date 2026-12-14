@@ -5,9 +5,12 @@
  * ============================================================ */
 import { CFG } from '../data/configurator';
 import { CFG_I18N as I18N } from '../data/configurator-i18n';
+import { cartonSize, mountCrateViewer } from './crate-viewer.js';
 
 (function () {
   const $ = (id) => document.getElementById(id);
+  // 2D 正视/侧视线稿开关：true 时恢复显示，false 时只保留装箱 3D 与详细尺寸表。
+  const SHOW_2D_DIMENSIONS = false;
   const el = {
     families: $('cfgFamilies'),
     models: $('cfgModels'),
@@ -18,6 +21,10 @@ import { CFG_I18N as I18N } from '../data/configurator-i18n';
     countertops: $('cfgCountertops'),
     included: $('cfgIncluded'),
     includedNote: $('cfgIncludedNote'),
+    dim2D: $('cfgDim2D'),
+    dimFront: $('cfgDimFront'),
+    dimSide: $('cfgDimSide'),
+    dimTable: $('cfgDimTable'),
     summaryFamily: $('cfgSummaryFamily'),
     summaryModel: $('cfgSummaryModel'),
     summaryDims: $('cfgSummaryDims'),
@@ -140,6 +147,212 @@ import { CFG_I18N as I18N } from '../data/configurator-i18n';
       const node = el.spec.querySelector(`[data-cfg="${key}"]`);
       if (node) node.textContent = map[key];
     });
+  }
+
+  function dimGeom(m) {
+    const ref = CFG.DIM_REF;
+    const overhang = ref.canopyOverhang[m.family] || 0;
+    const rise = ref.openRise[m.family] || 0;
+    return {
+      w: m.dims.w,
+      d: m.dims.d,
+      h: m.dims.h,
+      openH: m.dims.h + rise,
+      overhang,
+      counter: ref.counterHeight,
+      inner: Math.max(0.4, m.dims.w - ref.shellThickness * 2),
+      shell: ref.shellThickness
+    };
+  }
+
+  const n2 = (v) => (Math.round(v * 100) / 100).toFixed(2);
+
+  function dimText(x, y, str, opt) {
+    const o = opt || {};
+    const rotate = o.rotate ? ` transform="rotate(-90 ${x} ${y})"` : '';
+    return `<text class="cfg-dim-text${o.small ? ' is-sm' : ''}" x="${x}" y="${y}"${rotate} text-anchor="${o.anchor || 'middle'}">${esc(str)}</text>`;
+  }
+
+  function dimLine(x1, y1, x2, y2, id) {
+    return `<line class="cfg-dim-line" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#${id})" marker-end="url(#${id})"/>`;
+  }
+
+  function extLine(x1, y1, x2, y2) {
+    return `<line class="cfg-dim-ext" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  }
+
+  function markerDef(id) {
+    return `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cfg-dim-arrow" d="M0,0 L10,5 L0,10 Z"/></marker></defs>`;
+  }
+
+  function frontSvg(m) {
+    const g = dimGeom(m);
+    const id = 'dimArrowF';
+    const X0 = 64;
+    const X1 = 286;
+    const Y0 = 42;
+    const Y1 = 272;
+    const s = Math.min((X1 - X0) / g.w, (Y1 - Y0) / g.openH);
+    const w = g.w * s;
+    const h = g.h * s;
+    const oh = g.openH * s;
+    const x = X0 + (X1 - X0 - w) / 2;
+    const base = Y1;
+    const topY = base - h;
+    const openY = base - oh;
+    const counterY = base - g.counter * s;
+    const innerL = x + g.shell * s;
+    const innerR = x + w - g.shell * s;
+    const hasOpen = g.openH - g.h > 0.01;
+    let out = `<svg viewBox="0 0 340 320" role="img" aria-label="${esc(L(ui.dimTitle))}">`;
+    out += markerDef(id);
+    out += `<rect class="cfg-dim-body" x="${x}" y="${topY}" width="${w}" height="${h}" rx="1"/>`;
+    out += `<line class="cfg-dim-counter" x1="${x}" y1="${counterY}" x2="${x + w}" y2="${counterY}"/>`;
+    if (hasOpen) {
+      out += `<line class="cfg-dim-roof" x1="${x}" y1="${openY}" x2="${x + w}" y2="${openY}"/>`;
+    }
+    out += extLine(innerL, topY, innerL, topY + 18);
+    out += extLine(innerR, topY, innerR, topY + 18);
+    out += dimLine(innerL, topY + 14, innerR, topY + 14, id);
+    out += dimText((innerL + innerR) / 2, topY + 9, `${L(ui.dimInnerShort)} ${n2(g.inner)} m`, {
+      small: true
+    });
+    out += extLine(x, base, x, base + 26);
+    out += extLine(x + w, base, x + w, base + 26);
+    out += dimLine(x, base + 20, x + w, base + 20, id);
+    out += dimText(x + w / 2, base + 15, `${L(ui.dimWidth)} ${n2(g.w)} m`);
+    out += extLine(x, topY, x - 24, topY);
+    out += dimLine(x - 18, base, x - 18, topY, id);
+    out += dimText(x - 24, (base + topY) / 2, `${L(ui.dimHeight)} ${n2(g.h)} m`, { rotate: true });
+    if (hasOpen) {
+      out += extLine(x, openY, x - 46, openY);
+      out += dimLine(x - 40, base, x - 40, openY, id);
+      out += dimText(x - 46, (base + openY) / 2, `${L(ui.dimOpen)} ${n2(g.openH)} m`, { rotate: true });
+    }
+    const cx = x + w + 16;
+    out += extLine(x + w, counterY, cx + 7, counterY);
+    out += dimLine(cx, base, cx, counterY, id);
+    out += dimText(cx + 7, (base + counterY) / 2, `${L(ui.dimCounterShort)} ${n2(g.counter)} m`, {
+      rotate: true,
+      small: true
+    });
+    out += '</svg>';
+    return out;
+  }
+
+  function sideSvg(m) {
+    const g = dimGeom(m);
+    const id = 'dimArrowS';
+    const X0 = 56;
+    const X1 = 286;
+    const Y0 = 42;
+    const Y1 = 272;
+    const extent = g.d + g.overhang;
+    const s = Math.min((X1 - X0) / extent, (Y1 - Y0) / g.openH);
+    const w = g.d * s;
+    const ow = g.overhang * s;
+    const h = g.h * s;
+    const oh = g.openH * s;
+    const x = X0 + (X1 - X0 - w - ow) / 2;
+    const base = Y1;
+    const topY = base - h;
+    const openY = base - oh;
+    const counterY = base - g.counter * s;
+    const hasOpen = g.openH - g.h > 0.01;
+    let out = `<svg viewBox="0 0 340 320" role="img" aria-label="${esc(L(ui.dimTitle))}">`;
+    out += markerDef(id);
+    out += `<rect class="cfg-dim-body" x="${x}" y="${topY}" width="${w}" height="${h}" rx="1"/>`;
+    out += `<line class="cfg-dim-counter" x1="${x}" y1="${counterY}" x2="${x + w}" y2="${counterY}"/>`;
+    if (ow > 0) {
+      out += `<rect class="cfg-dim-roof" x="${x}" y="${openY - 4}" width="${w + ow}" height="4"/>`;
+      out += `<line class="cfg-dim-roof" x1="${x + w}" y1="${topY}" x2="${x + w + ow}" y2="${openY}"/>`;
+    } else if (hasOpen) {
+      out += `<line class="cfg-dim-roof" x1="${x}" y1="${openY}" x2="${x + w}" y2="${openY}"/>`;
+    }
+    out += extLine(x, base, x, base + 26);
+    out += extLine(x + w, base, x + w, base + 26);
+    out += dimLine(x, base + 20, x + w, base + 20, id);
+    out += dimText(x + w / 2, base + 15, `${L(ui.dimDepth)} ${n2(g.d)} m`);
+    if (ow > 0) {
+      out += extLine(x + w + ow, base + 20, x + w + ow, base + 46);
+      out += dimLine(x, base + 40, x + w + ow, base + 40, id);
+      out += dimText((x + x + w + ow) / 2, base + 35, `${L(ui.dimCanopy)} ${n2(g.d + g.overhang)} m`, {
+        small: true
+      });
+    }
+    if (hasOpen) {
+      out += extLine(x, openY, x - 24, openY);
+      out += dimLine(x - 18, base, x - 18, openY, id);
+      out += dimText(x - 24, (base + openY) / 2, `${L(ui.dimOpen)} ${n2(g.openH)} m`, { rotate: true });
+    }
+    const cx = x + w + 16;
+    out += extLine(x + w, counterY, cx + 7, counterY);
+    out += dimLine(cx, base, cx, counterY, id);
+    out += dimText(cx + 7, (base + counterY) / 2, `${L(ui.dimCounterShort)} ${n2(g.counter)} m`, {
+      rotate: true,
+      small: true
+    });
+    out += '</svg>';
+    return out;
+  }
+
+  function crateViewData() {
+    const m = currentModel();
+    const c = cartonSize(m);
+    if (!c) return null;
+    return {
+      l: c.l,
+      w: c.w,
+      h: c.h,
+      gross: m.gross,
+      labels: {
+        l: L(ui.dimCrateL),
+        w: L(ui.dimCrateW),
+        h: L(ui.dimCrateH),
+        gross: L(ui.dimGross),
+        title: L(ui.dimPacking)
+      }
+    };
+  }
+
+  let crateSection = null;
+
+  async function initCrate3D() {
+    const root = document.querySelector('.cfg-crate-figure');
+    if (!root) return;
+    crateSection = await mountCrateViewer({ root, getData: crateViewData });
+  }
+
+  function syncCrateViewer() {
+    if (crateSection) crateSection.update();
+  }
+
+  function renderDims() {
+    const m = currentModel();
+    const g = dimGeom(m);
+    el.dim2D.hidden = !SHOW_2D_DIMENSIONS;
+    if (SHOW_2D_DIMENSIONS) {
+      el.dimFront.innerHTML = frontSvg(m);
+      el.dimSide.innerHTML = sideSvg(m);
+    } else {
+      el.dimFront.innerHTML = '';
+      el.dimSide.innerHTML = '';
+    }
+    const rows = [
+      [L(ui.dimOverall), `${n2(g.w)} × ${n2(g.d)} × ${n2(g.h)} m`],
+      [L(ui.dimClosed), `${n2(g.w)} × ${n2(g.d)} × ${n2(g.h)} m`],
+      [L(ui.dimOpenHeight), `${n2(g.openH)} m`],
+      [L(ui.dimCounter), `${n2(g.counter)} m`],
+      [L(ui.dimCanopy), `${n2(g.d + g.overhang)} m`],
+      [L(ui.dimInner), `${n2(g.inner)} m`],
+      [L(ui.dimNet), `${m.weight} kg`],
+      [L(ui.dimGross), `${m.gross} kg`],
+      [L(ui.dimCarton), m.carton]
+    ];
+    el.dimTable.innerHTML = rows
+      .map((row) => `<div><dt>${esc(row[0])}</dt><dd>${esc(row[1])}</dd></div>`)
+      .join('');
+    syncCrateViewer();
   }
 
   function renderGrill() {
@@ -286,6 +499,7 @@ import { CFG_I18N as I18N } from '../data/configurator-i18n';
     renderFamilies();
     renderModels();
     renderSpec();
+    renderDims();
     renderGrill();
     renderUpgrades();
     renderExtras();
@@ -804,4 +1018,5 @@ import { CFG_I18N as I18N } from '../data/configurator-i18n';
 
   syncLabels();
   renderAll();
+  initCrate3D();
 })();

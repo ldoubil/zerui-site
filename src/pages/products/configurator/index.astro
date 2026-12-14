@@ -5,6 +5,7 @@ import { CFG_I18N } from '../../../data/configurator-i18n';
 import { breadcrumb, localized } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 import '../../../styles/configurator.css';
+import '../../../styles/crate-viewer.css';
 
 const { MODELS, FAMILIES } = CFG;
 const initial = MODELS[0];
@@ -23,6 +24,8 @@ const dims = (m: (typeof MODELS)[number]) =>
   descZh="选择 ZERUI 户外厨房的系列、宽度与配置，实时查看美元出厂价，并导出 A4 配置单图片。"
   descEn="Choose a ZERUI outdoor kitchen series, width and options, see the factory price in USD live, and export an A4 configuration sheet."
   schema={localized((lang) => [
+    // 总价随配置实时变化，页面没有可静态标注的价格；按约定只标面包屑，
+    // 不编造价格区间，也不把动态总价写成 Offer。
     breadcrumb(lang, [
       { name: { zh: '首页', en: 'Home' }, path: '/' },
       { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
@@ -111,6 +114,44 @@ const dims = (m: (typeof MODELS)[number]) =>
                 <div><dt data-en="Actuator">推杆工艺</dt><dd data-cfg="actuator" data-en={CFG_I18N.actuator[initial.actuator as keyof typeof CFG_I18N.actuator]?.en ?? initial.actuator}>{CFG_I18N.actuator[initial.actuator as keyof typeof CFG_I18N.actuator]?.zh ?? initial.actuator}</dd></div>
                 <div><dt data-en="Net weight">整机重量</dt><dd data-cfg="weight">{initial.weight} kg</dd></div>
               </dl>
+
+              <div class="cfg-dims">
+                <div class="cfg-dims-head">
+                  <h3 data-en="Packing & dimensions">装箱与尺寸</h3>
+                  <span class="cfg-block-note" data-en="Indicative dimensions; final drawing confirmed on order.">
+                    示意尺寸，最终以确认图纸为准
+                  </span>
+                </div>
+                <div class="cfg-dim-view" id="cfgDim2D" hidden>
+                  <figure class="cfg-dim-figure">
+                    <figcaption><span data-en="Front">正视</span><em>ELEVATION</em></figcaption>
+                    <div id="cfgDimFront"></div>
+                  </figure>
+                  <figure class="cfg-dim-figure">
+                    <figcaption><span data-en="Side">侧视</span><em>PROFILE</em></figcaption>
+                    <div id="cfgDimSide"></div>
+                  </figure>
+                </div>
+                <figure class="cfg-dim-figure cfg-crate-figure">
+                  <figcaption><span data-en="Packing">装箱</span><em>3D VIEW</em></figcaption>
+                  <div class="cfg-crate-viewer" id="cfgCrateViewer" data-crate-viewer hidden>
+                    <div class="cfg-crate-stage" id="cfgCrateStage" data-crate-stage>
+                      <span class="cfg-crate-mass" id="cfgCrateMass" data-crate-mass></span>
+                      <span class="cfg-crate-hint" data-en="Drag to rotate · scroll to zoom">拖拽旋转 · 滚轮缩放</span>
+                      <span class="cfg-crate-hint is-touch" data-en="Drag to rotate · pinch to zoom">单指旋转 · 双指缩放</span>
+                    </div>
+                    <div class="cfg-crate-views" id="cfgCrateViews" data-crate-views role="group" aria-label="3D views">
+                      <button type="button" data-crate-view="iso" data-en="45°">45°</button>
+                      <button type="button" data-crate-view="front" data-en="Front">正视</button>
+                      <button type="button" data-crate-view="side" data-en="Side">侧视</button>
+                      <button type="button" data-crate-view="top" data-en="Top">顶视</button>
+                    </div>
+                  </div>
+                  <div id="cfgDimCrate" data-crate-fallback></div>
+                </figure>
+                <h4 class="cfg-dim-subtitle" data-en="Detailed dimensions">详细尺寸</h4>
+                <dl class="cfg-dim-table" id="cfgDimTable"></dl>
+              </div>
             </section>
 
             <section class="cfg-step" aria-labelledby="cfgStep2">

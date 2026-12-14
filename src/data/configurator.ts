@@ -2011,5 +2011,21 @@ export const CFG = {
     "taxNoteZh": "出厂价（美元）· 不含税费、运费与安装",
     "taxNoteEn": "Factory price in USD · tax, freight and installation excluded",
     "source": "2026 Product Catalogue (USD)"
+  },
+  "DIM_REF": {
+    "counterHeight": 0.9,
+    "shellThickness": 0.06,
+    "openRise": {
+      "gen2": 0.14,
+      "gen3": 0.14,
+      "fold": 1.1,
+      "simple": 0
+    },
+    "canopyOverhang": {
+      "gen2": 0.3,
+      "gen3": 0.24,
+      "fold": 0.18,
+      "simple": 0
+    }
   }
 } as const;

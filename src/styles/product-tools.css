@@ -1447,3 +1447,185 @@ table.cfg {
     max-height: 180px;
   }
 }
+
+/* ---------- 装柜页 · 装箱 3D ---------- */
+
+.load-crate-section {
+  padding-top: 8px;
+}
+
+.load-crate {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 22px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.load-crate-main .cfg-crate-stage {
+  height: 380px;
+}
+
+.load-dims-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 13, 18, 0.62);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+
+.load-dims-toggle.is-on {
+  color: #0a0d12;
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+.load-dim-layer {
+  overflow: visible;
+}
+
+.load-dim-tag {
+  padding: 2px 5px;
+  border: 1px solid rgba(226, 184, 125, 0.5);
+  border-radius: 3px;
+  background: rgba(10, 13, 18, 0.82);
+  color: #e2b87d;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.load-dim-tag.is-box {
+  padding: 1px 4px;
+  font-size: 10px;
+  opacity: 0.95;
+}
+
+.load-dim-summary {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  max-width: 62%;
+  padding: 7px 10px;
+  border: 1px solid rgba(226, 184, 125, 0.35);
+  border-radius: 8px;
+  background: rgba(10, 13, 18, 0.72);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  white-space: pre-line;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.load-panel-crate .load-crate-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.load-panel-crate .cfg-crate-stage {
+  height: 430px;
+}
+
+.load-crate-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.load-crate-kicker {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--brass);
+}
+
+.load-crate-side h2 {
+  margin: 0;
+  font-family: var(--font-disp);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.load-crate-side p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.load-crate-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.load-crate-pick select {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.load-crate-note {
+  font-size: 11px !important;
+  color: rgba(245, 242, 234, 0.42) !important;
+}
+
+.load-crate-main {
+  min-width: 0;
+}
+
+.load-crate-fallback {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.load-crate-fallback svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .load-crate {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .load-crate-main .cfg-crate-stage {
+    height: 280px;
+  }
+
+  .load-panel-crate .cfg-crate-stage {
+    height: 300px;
+  }
+}

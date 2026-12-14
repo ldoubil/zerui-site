@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "node-html-parser": "^9.0.7",

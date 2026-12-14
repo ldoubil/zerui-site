@@ -267,6 +267,155 @@
   color: var(--ink);
 }
 
+/* ---------- 尺寸示意 ---------- */
+
+.cfg-dims {
+  margin-top: 20px;
+  padding: 16px 16px 6px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cfg-dims-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.cfg-dims-head h3 {
+  margin: 0;
+  font-family: var(--font-disp);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cfg-dim-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cfg-dim-view[hidden] {
+  display: none;
+}
+
+.cfg-dim-figure {
+  margin: 0;
+  padding: 10px 8px 4px;
+  border: 1px solid var(--line);
+  background: rgba(10, 13, 18, 0.35);
+}
+
+.cfg-dim-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.cfg-dim-figure figcaption em {
+  font-style: normal;
+  opacity: 0.55;
+}
+
+.cfg-dim-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cfg-dim-figure.cfg-crate-figure {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.cfg-dim-body {
+  fill: rgba(255, 255, 255, 0.035);
+  stroke: var(--ink-2);
+  stroke-width: 1.1;
+}
+
+.cfg-dim-counter {
+  stroke: var(--muted);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 3;
+}
+
+.cfg-dim-roof {
+  stroke: var(--brass);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  fill: none;
+}
+
+.cfg-dim-ext {
+  stroke: var(--brass);
+  stroke-width: 0.6;
+  opacity: 0.5;
+}
+
+.cfg-dim-line {
+  stroke: var(--brass);
+  stroke-width: 0.8;
+}
+
+.cfg-dim-arrow {
+  fill: var(--brass);
+}
+
+.cfg-dim-text {
+  fill: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.cfg-dim-text.is-sm {
+  font-size: 11.5px;
+}
+
+.cfg-dim-subtitle {
+  margin: 16px 0 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.cfg-dim-table {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 18px;
+  margin: 0 0 10px;
+}
+
+.cfg-dim-table > div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.cfg-dim-table dt {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.cfg-dim-table dd {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+
 /* ---------- 配置块 ---------- */
 
 .cfg-block {
@@ -804,6 +953,22 @@ body.cfg-locked {
     padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--line);
+  }
+
+  .cfg-dims {
+    padding: 14px 12px 4px;
+  }
+
+  .cfg-dim-view {
+    grid-template-columns: 1fr;
+  }
+
+  .cfg-dim-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cfg-dim-text {
+    font-size: 13px;
   }
 
   .cfg-choice {
