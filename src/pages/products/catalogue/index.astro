@@ -2,6 +2,15 @@
 import Layout from '../../../layouts/Layout.astro';
 import { rangeFamilies, containers, packModel } from '../../../data/range';
 import { configModels, featureDefs } from '../../../data/config';
+import {
+  ORIGIN,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  abs,
+  breadcrumb,
+  localized,
+  type Lang,
+} from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 
 const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
@@ -21,6 +30,63 @@ const chipsFor = (familyId: string, model: string) => {
   }
   return picks.slice(0, 5);
 };
+
+// 目录页的每个型号都展示确切价格，因此按 Product + Offer 标注；
+// 价格直接取 range.ts，与页面渲染同源，不存在手写重复。
+const catalogueSchema = (lang: Lang) => {
+  const url = abs('/products/catalogue/', lang);
+  const isZh = lang === 'zh';
+  const items = rangeFamilies.flatMap((family) =>
+    family.models.map((model) => {
+      const anchor = `${family.id}-${model.model}`;
+      const itemUrl = `${url}#${anchor}`;
+      return {
+        '@type': 'ListItem',
+        position: 0,
+        item: {
+          '@type': 'Product',
+          '@id': `${url}#${anchor}-product`,
+          url: itemUrl,
+          name: isZh
+            ? `${family.nameZh} ${model.model} 户外厨房舱`
+            : `${family.nameEn} ${model.model} outdoor kitchen pod`,
+          image: [`${ORIGIN}${family.image}`],
+          sku: `ZERUI-${family.id.toUpperCase()}-${model.model}`,
+          brand: { '@type': 'Brand', name: 'ZERUI' },
+          offers: {
+            '@type': 'Offer',
+            url: abs('/products/configurator/', lang),
+            price: model.price,
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+          },
+        },
+      };
+    })
+  );
+  items.forEach((entry, index) => {
+    entry.position = index + 1;
+  });
+
+  return {
+    '@type': 'CollectionPage',
+    '@id': url,
+    url,
+    name: isZh ? '完整目录 2026' : 'Full catalogue 2026',
+    description: isZh
+      ? '四大系列、九款型号的尺寸、重量、装柜数与标准配置，价格以美元计。'
+      : 'Nine models with dimensions, weights, container counts and standard configuration, priced in USD.',
+    inLanguage: isZh ? 'zh-CN' : 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items,
+    },
+  };
+};
 ---
 
 <Layout
@@ -30,6 +96,14 @@ const chipsFor = (familyId: string, model: string) => {
   titleEn="Full Catalogue 2026 | ZERUI Outdoor Kitchens"
   descZh="ZERUI 2026 完整产品目录：四大系列、九款型号的尺寸、重量、装柜数与配置。"
   descEn="The complete ZERUI 2026 catalogue: dimensions, weights, container counts and configurations for four families and nine models."
+  schema={localized((lang) => [
+    catalogueSchema(lang),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
+      { name: { zh: '完整目录', en: 'Full catalogue' } },
+    ]),
+  ])}
 >
   <header class="tool-head">
     <div class="wrap">

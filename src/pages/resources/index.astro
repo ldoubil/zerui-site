@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
+import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 
 const resources = [
   {
@@ -38,6 +39,24 @@ const resources = [
   titleEn="Buyer Resources: Compliance, Shipping & Installation | ZERUI"
   descZh="面向户外厨房买家与进口商的资源页：合规与认证按项目确认、出口包装与目的地规划、安装前准备清单。"
   descEn="Resources for outdoor kitchen buyers and importers: compliance confirmed per project, export packing and destination planning, and a pre-installation checklist."
+  schema={localized((lang) => [
+    collectionPage(lang, {
+      path: '/resources/',
+      name: { zh: '买家资源', en: 'Buyer Resources' },
+      description: {
+        zh: '合规与认证、出口包装与运输、安装前准备三份资料，都在站内可直接查看。',
+        en: 'Compliance and certification, export packing and shipping, and pre-installation preparation — all available on site.',
+      },
+      items: resources.map((item) => ({
+        name: { zh: item.titleZh, en: item.titleEn },
+        path: item.href,
+      })),
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '买家资源', en: 'Buyer Resources' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="RESOURCES"

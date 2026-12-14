@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build && node scripts/build-i18n.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "validate:schema": "node scripts/validate-schema.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

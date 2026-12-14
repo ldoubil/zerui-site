@@ -8,6 +8,7 @@ import { images } from '../lib/images';
 import { faqGroups } from '../data/faq';
 import { rangeFamilies } from '../data/range';
 import { newsPosts } from '../data/news';
+import { faqPage, localized } from '../lib/schema';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -106,6 +107,7 @@ const coreFaq = faqGroups[0].items;
       media: '(max-width: 900px)',
     },
   ]}
+  schema={localized((lang) => [faqPage(lang, '/', coreFaq)])}
 >
   <Hero />
 

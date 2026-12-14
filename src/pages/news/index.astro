@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { newsPosts } from '../../data/news';
+import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -27,18 +28,24 @@ posts.forEach((post) => {
   if (!tags.some((tag) => tag.en === post.tagEn)) tags.push({ zh: post.tagZh, en: post.tagEn });
 });
 
-const siteOrigin = Astro.site ?? new URL('https://zeruioutdoor.com');
-const jsonLd = [
-  {
-    '@type': 'ItemList',
-    itemListElement: posts.map((post, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: post.titleEn,
-      url: new URL(`/news/${post.slug}/`, siteOrigin).href,
+const schema = localized((lang) => [
+  collectionPage(lang, {
+    path: '/news/',
+    name: { zh: '公司动态', en: 'News & Updates' },
+    description: {
+      zh: 'ZERUI 的生产进展、新款发布与出货记录：临沂工厂的实时动态。',
+      en: 'Production updates, new models and shipments from ZERUI — news from our Linyi outdoor kitchen factory.',
+    },
+    items: posts.map((post) => ({
+      name: { zh: post.titleZh, en: post.titleEn },
+      path: `/news/${post.slug}/`,
     })),
-  },
-];
+  }),
+  breadcrumb(lang, [
+    { name: { zh: '首页', en: 'Home' }, path: '/' },
+    { name: { zh: '公司动态', en: 'News' } },
+  ]),
+]);
 ---
 
 <Layout
@@ -46,9 +53,9 @@ const jsonLd = [
   current="/news/"
   titleZh="公司动态｜ZERUI"
   titleEn="Company News & Updates | ZERUI"
-  descZh="ZERUI 的生产进展、新款发布与出货记录：临沂工厂的实时动态。"
-  descEn="Production updates, new models and shipments from ZERUI — news from our Linyi outdoor kitchen factory."
-  jsonLd={jsonLd}
+  descZh="ZERUI 的生产进展、新款发布与出货记录：临沂工厂的实时动态，含舱体生产、装柜与安装现场。"
+  descEn="Production updates, new models, shipment records and factory news from ZERUI — stainless steel outdoor kitchen pods made in Linyi, China."
+  schema={schema}
 >
   <PageHero
     eyebrowZh="NEWS"

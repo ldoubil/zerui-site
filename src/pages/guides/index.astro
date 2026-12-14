@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { faqGroups } from '../../data/faq';
+import { breadcrumb, faqPage, localized, webPage } from '../../lib/schema';
 
 const faqIds = [
   'what-is-a-pod',
@@ -117,6 +118,21 @@ const sections = [
   titleEn="Outdoor Kitchen Buying & Installation Guide | ZERUI"
   descZh="给采购或进口户外厨房的买家：场地与配置、设备与水电、运输、模块选择、布局与安装的实用说明。"
   descEn="A practical guide for buyers importing an outdoor kitchen: site and configuration, equipment and utilities, freight, modules, layout and installation."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/guides/',
+      name: { zh: '户外厨房采购与安装指南', en: 'Outdoor Kitchen Buying & Installation Guide' },
+      description: {
+        zh: '从场地、设备与水电，到运输、模块选择、布局与安装的采购说明，附常见问题。',
+        en: 'Site, equipment and utilities through freight, modules, layout and installation, with the questions buyers ask most.',
+      },
+    }),
+    faqPage(lang, '/guides/', faq),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '指南', en: 'Buying Guide' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="BUYER RESOURCES"

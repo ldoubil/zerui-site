@@ -5,6 +5,7 @@ import MediaBand from '../../components/MediaBand.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { images } from '../../lib/images';
 import { categories } from '../../data/site';
+import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 
 export function getStaticPaths() {
   return categories.map((item) => ({
@@ -75,6 +76,18 @@ const head = HEAD[item.slug] ?? {
   titleEn={head.titleEn}
   descZh={META_DESC_ZH[item.slug] ?? `${item.introZh} 尺寸、布局、台面与设备均可按项目定制。`}
   descEn={META_DESC_EN[item.slug] ?? `${item.introEn} Dimensions, layout, countertop and equipment are made to project.`}
+  schema={localized((lang) => [
+    collectionPage(lang, {
+      path: `/products/${item.slug}/`,
+      name: { zh: head.h1Zh, en: head.h1En },
+      description: { zh: item.introZh, en: item.introEn },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
+      { name: { zh: head.h1Zh, en: head.h1En } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh={`PRODUCT / ${item.no}`}

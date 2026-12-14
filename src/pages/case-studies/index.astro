@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
+import { breadcrumb, localized, webPage } from '../../lib/schema';
 
 const caseFields = [
   {
@@ -119,6 +120,20 @@ const checklist = [
   titleEn="Outdoor Kitchen Project Case Studies | ZERUI"
   descZh="泽锐 zerui 的户外厨房项目案例页：按客户背景、场地条件、配置方案、交付与安装四段结构整理。当前为可替换的结构模板，实拍与项目信息到位后填充。"
   descEn="Outdoor kitchen case studies structured by buyer background, site conditions, configuration, delivery and installation — a template awaiting project photos."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/case-studies/',
+      name: { zh: '户外厨房项目案例', en: 'Outdoor Kitchen Project Case Studies' },
+      description: {
+        zh: '按客户背景、场地条件、配置方案、交付与安装四段结构整理的项目案例模板。',
+        en: 'Project case studies structured by buyer background, site conditions, configuration, delivery and installation.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '项目案例', en: 'Case Studies' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="CASE STUDIES"

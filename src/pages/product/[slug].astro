@@ -5,6 +5,7 @@ import InquiryCard from '../../components/InquiryCard.astro';
 import { images } from '../../lib/images';
 import { pods } from '../../data/pods';
 import { newsPosts } from '../../data/news';
+import { breadcrumb, localized, productNode } from '../../lib/schema';
 
 export function getStaticPaths() {
   return pods.map((pod) => ({
@@ -32,7 +33,6 @@ const metaTitlesEn: Record<string, string> = {
 const titleEn = metaTitlesEn[pod.slug] ?? `${pod.nameEn} Outdoor Kitchen Pod | ZERUI`;
 
 const siteOrigin = Astro.site ?? new URL('https://zeruioutdoor.com');
-const pageUrl = new URL(`/product/${pod.slug}/`, siteOrigin).href;
 const imageUrl = new URL(images[pod.image].src, siteOrigin).href;
 
 const deliverySpecs = [
@@ -56,45 +56,12 @@ const deliverySpecs = [
   },
 ];
 
-const jsonLd = [
-  {
-    '@type': 'Product',
-    name: pod.fullEn,
-    alternateName: `${pod.nameZh} ${pod.fullEn}`,
-    description: pod.leadEn,
-    image: [imageUrl],
-    sku: `ZERUI-${pod.slug.toUpperCase()}`,
-    brand: { '@type': 'Brand', name: 'ZERUI' },
-    manufacturer: { '@type': 'Organization', name: 'ZERUI' },
-    material: '304 stainless steel',
-    url: pageUrl,
-    additionalProperty: [
-      {
-        '@type': 'PropertyValue',
-        name: 'Minimum order quantity',
-        value: '1 unit',
-      },
-      ...pod.specs.map((spec) => ({
-        '@type': 'PropertyValue',
-        name: spec.labelEn,
-        value: spec.valueEn,
-      })),
-    ],
-  },
-  {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', siteOrigin).href },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Outdoor Kitchens',
-        item: new URL('/products/', siteOrigin).href,
-      },
-      { '@type': 'ListItem', position: 3, name: pod.nameEn, item: pageUrl },
-    ],
-  },
-];
+// 结构化数据：产品页只标 Product + BreadcrumbList。
+// 页面没有展示价格，因此不输出 offers / price；也没有真实评价，不输出 aggregateRating。
+const specs = [...pod.specs, ...deliverySpecs].map((spec) => ({
+  label: { zh: spec.labelZh, en: spec.labelEn },
+  value: { zh: spec.valueZh, en: spec.valueEn },
+}));
 
 // 只用于 head 的 meta description，避免为压长度而改动正文 lead
 const META_DESC_EN = {
@@ -118,7 +85,21 @@ const metaDescEn = META_DESC_EN[pod.slug] ?? pod.leadEn;
   descZh={pod.leadZh}
   descEn={metaDescEn}
   ogImage={imageUrl}
-  jsonLd={jsonLd}
+  schema={localized((lang) => [
+    productNode(lang, {
+      path: `/product/${pod.slug}/`,
+      name: { zh: `${pod.nameZh} 户外厨房舱`, en: `${pod.nameEn} Outdoor Kitchen Pod` },
+      description: { zh: pod.leadZh, en: pod.leadEn },
+      images: [imageUrl],
+      sku: `ZERUI-${pod.slug.toUpperCase()}`,
+      specs,
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
+      { name: { zh: pod.nameZh, en: pod.nameEn } },
+    ]),
+  ])}
 >
   <section class="section">
     <div class="wrap">

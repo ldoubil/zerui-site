@@ -3,24 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { faqGroups, faqLinks } from '../../data/faq';
-import { SITE } from '../../data/site';
+import { breadcrumb, faqPage, localized } from '../../lib/schema';
 
 const total = faqGroups.reduce((sum, group) => sum + group.items.length, 0);
-
-const faqPage = {
-  '@type': 'FAQPage',
-  '@id': `${SITE.origin}/faq/#faq`,
-  mainEntity: faqGroups.flatMap((group) =>
-    group.items.map((item) => ({
-      '@type': 'Question',
-      name: item.q.zh,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a.zh,
-      },
-    }))
-  ),
-};
+const allFaq = faqGroups.flatMap((group) => group.items);
 ---
 
 <Layout
@@ -30,7 +16,14 @@ const faqPage = {
   titleEn="FAQ | ZERUI Outdoor Kitchens"
   descZh="关于户外厨房定制、报价、起订量、排期、物流、安装与售后的常见问题。答案给出条件与处理方式，不做绝对承诺。"
   descEn="Answers on custom outdoor kitchens: quotes, minimum quantities, scheduling, shipping, installation and after-sales — with the conditions behind each answer."
-  jsonLd={[faqPage]}
+  schema={localized((lang) => [
+    // 问答文本与页面渲染同源（src/data/faq.ts），保证一字不差
+    faqPage(lang, '/faq/', allFaq),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '常见问题', en: 'FAQ' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="FAQ"

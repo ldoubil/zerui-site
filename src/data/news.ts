@@ -16,6 +16,8 @@ export interface NewsPost {
   titleEn: string;
   summaryZh: string;
   summaryEn: string;
+  /** 可选：仅用于 head 的 meta description（正文与列表仍用 summary） */
+  metaDescEn?: string;
   bodyZh: string[];
   bodyEn: string[];
   /** 可选配图：放在 public/ 下的图片路径，如 '/canopy-pod.jpg'；无图则不填 */
@@ -45,6 +47,8 @@ export const newsPosts: NewsPost[] = [
       '傍晚的院子最能看出一个位置好不好：光从哪来、风从哪边过、地面排不排水。选舱之前，先在院子里站十分钟。',
     summaryEn:
       'A yard at dusk tells you whether a spot actually works: where the light falls, where the wind comes from, whether the ground drains. Before choosing a pod, stand in your yard for ten minutes.',
+    metaDescEn:
+      'Before choosing an outdoor kitchen pod, stand in your yard at dusk: check the light, the wind and whether the ground drains properly.',
     bodyZh: [
       '视频拍的是傍晚的院子：深色的顶棚把光挡在外檐，木格栅隔开风，地面铺着碎石。这个时间点最能看出一块户外空间好不好用——光线斜下来，哪里晒、哪里暗、风从哪边来，都藏不住。',
       '很多人选舱，先看型号、尺寸和配置。其实第一件事是看院子：舱放在哪一面墙，顶棚朝哪个方向抬，人站在操作位时背对什么、面对什么。位置选错，再好的舱也用得少。',
@@ -85,6 +89,8 @@ export const newsPosts: NewsPost[] = [
       '装好柜门和台面之后，舱里的电线基本看不见。看不见，不代表可以随便走——我们的每一根线都穿管，进盒处加护圈。',
     summaryEn:
       'Once the doors and worktop go on, you barely see the wiring inside a pod. Out of sight does not mean it can be done carelessly — every cable runs in conduit, with a protective collar where it enters a box.',
+    metaDescEn:
+      'Inside a ZERUI pod every cable runs in conduit, with a protective collar where it enters a box — wiring you cannot see is still done properly.',
     bodyZh: [
       '视频拍的是舱体背面，柜门和台面还没装。红色的是阻燃穿线管，所有电线都从管子里走，沿背板横向固定，再分到各个接线盒。',
       '为什么要穿管：户外温差大、湿度高，舱体在运输和推杆启停时还会有震动。线皮长期贴着钢板磨，或者在穿孔处被毛刺划开，一开始不会出问题，两三年后才突然短路。穿管等于给每一根线加了一层保护。',
@@ -125,6 +131,8 @@ export const newsPosts: NewsPost[] = [
       '铝更轻、更便宜，也常见——入门级舱体里常见的是夹芯铝板。但一台常年放在户外的厨房舱，要承重、要靠近炉火、还要能修，这几件事上，不锈钢更合适。',
     summaryEn:
       'Aluminium is lighter, cheaper and common — often as a sandwich panel in entry-level pods. But an outdoor kitchen pod that stays outside all year has to carry weight, sit next to a hot grill and be repairable, and on those points stainless steel is the better fit.',
+    metaDescEn:
+      'Why ZERUI builds outdoor kitchen pods from 304 stainless steel rather than aluminium sandwich panels: weight, heat and repairability.',
     bodyZh: [
       '铝更轻、更便宜，这没什么好回避的。只是便宜通常有便宜的代价：市面上不少入门级舱体用的是夹芯铝板，看上去很厚，其实一磕就凹。我们不会为了省成本改用铝。不是铝不能用，而是这台舱常年放在户外，要承重、要靠近炉火、还要能修。这几件事上，不锈钢更合适。',
       '刚性：舱体要挂柜门、台面、油烟机和顶棚推杆。夹芯铝板的面板通常只有零点几毫米，铰链和推杆的固定点一受力就下陷；要做到和不锈钢一样的刚性，得加厚、加筋、加背板，重量和成本优势也就没了。我们的舱体是 304 不锈钢板，日常磕碰不容易留下坑。',
@@ -193,6 +201,8 @@ export const newsPosts: NewsPost[] = [
       '镜面款的外壳是抛光不锈钢，白天照人影，晚上照院子。这组照片是前几天晚上在厂里院子里拍的。',
     summaryEn:
       'The mirror model has a polished stainless steel shell — it reflects people by day and the yard by night. These photos were taken in our factory yard a few nights ago.',
+    metaDescEn:
+      'The mirror-finish outdoor kitchen pod reflects people by day and the yard by night; these photographs were taken in our factory yard.',
     bodyZh: [
       '这台是镜面款，外壳是抛光不锈钢。白天能照出人影，晚上开灯之后，照出来的是院子和篝火。',
       '照片是前几天晚上在厂里院子里拍的。顶棚打开、灯带开着，这一台上装的是烤炉加披萨炉的组合，设备可以按需要搭配。',
@@ -228,6 +238,8 @@ export const newsPosts: NewsPost[] = [
       '想卖户外厨房，先拿一台放展厅。价格按量谈，素材免费给，区域独家可以谈条件——这是我们工厂这边的经销做法。',
     summaryEn:
       'Start with one showroom unit. Pricing steps down with volume, marketing assets are free, and territory exclusivity can be discussed — here is how dealing works with our factory.',
+    metaDescEn:
+      'Start with one showroom unit: pricing steps down with volume, marketing assets are free, and territory exclusivity can be discussed with our factory.',
     bodyZh: [
       '如果你经营展厅、网店或建筑公司，想卖户外厨房，下面是我们这边的做法。我们是山东临沂的一家户外厨房工厂，每台厨房舱都在我们自己的车间里做成一台整机，水电接好、测好，再整机发走。',
       '先拿一台。不用一下订很多，大部分经销商先拿一台放展厅，摆在店里，让客户打开顶棚，试试烤炉和水槽，看看做工。卖得动再批量订。展厅里摆的那台，就是客户收到的那台。',
@@ -268,6 +280,8 @@ export const newsPosts: NewsPost[] = [
       '不用打地基、砌筑，也不用多工种排队施工：整间厨房在工厂里做成一台整机，水电接通测试后再出厂，到场只需就位接通。',
     summaryEn:
       'No foundations, no masonry, no weeks of trades: the whole kitchen is built as one unit at our factory, plumbed and wired before it ships — on site it is just positioning and connection.',
+    metaDescEn:
+      'No foundations, no masonry, no weeks of trades: the whole outdoor kitchen is built as one unit at our factory, plumbed and wired before shipping.',
     bodyZh: [
       '大多数户外厨房走的是慢路子：打地基、砌筑，然后水工、电工一个工种接一个工种，拖上好几周。这台舱走的是另一条路——整间厨房在我们工厂里做成一台整机，运到你场地时就已经是成品。',
       '在这一个整体结构里：烧烤台、水槽、灶台、冰箱和储物，全在顶棚之下——顶棚打开做饭，合上罩住设备。水和电在工厂车间里就接通并测试过，所以到现场要做的只是把整机就位、接通接口。',
@@ -340,6 +354,8 @@ export const newsPosts: NewsPost[] = [
       '上周为客户安装了一台铜色厨房舱：整机运抵、叉车卸货、推送到位、打开顶棚，当天即可使用，全程无需现场施工。',
     summaryEn:
       'A copper pod installed for a customer last week: delivered whole, unloaded by forklift, pushed into place and opened up — ready the same day, with no construction on site.',
+    metaDescEn:
+      'A copper outdoor kitchen pod installed for a customer: delivered whole, unloaded by forklift and ready the same day, with no site construction.',
     bodyZh: [
       '上周，我们为一位客户完成了一台铜色厨房舱的安装。舱体位于客户办公楼外的院子里，周围是秋天的树木，照片为安装当天所拍。',
       '这台舱以整机形式从工厂运出，出厂前已完成组装，水电均已接好。运抵现场后，舱体保持合拢状态，由叉车卸下，再由工人推送到预定位置。',

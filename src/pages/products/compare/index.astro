@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { rangeModels } from '../../../data/range';
+import { breadcrumb, localized, webPage } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 
 const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
@@ -21,7 +22,22 @@ const compareData = rangeModels.map((m) => ({
   titleZh="尺寸对比｜ZERUI 户外厨房"
   titleEn="Size Comparison | ZERUI Outdoor Kitchens"
   descZh="按同一比例对比 ZERUI 九款户外厨房舱的宽度、深度与高度，并查看完整尺寸与重量。"
-  descEn="Compare ZERUI outdoor kitchen pod widths, depths and heights to scale, with full dimensions and weights."
+  descEn="Compare ZERUI outdoor kitchen pod widths, depths and heights to scale, with full dimension and weight tables for all nine factory models."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/products/compare/',
+      name: { zh: '尺寸对比', en: 'Size comparison' },
+      description: {
+        zh: '按同一比例对比九款户外厨房舱的宽度、深度与高度，并列出整机重量与包装尺寸。',
+        en: 'Nine outdoor kitchen pods compared to scale on width, depth and height, with unit weight and packed size.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
+      { name: { zh: '尺寸对比', en: 'Size comparison' } },
+    ]),
+  ])}
 >
   <header class="tool-head">
     <div class="wrap">

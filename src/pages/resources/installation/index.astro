@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import InquiryCard from '../../../components/InquiryCard.astro';
+import { breadcrumb, localized, webPage } from '../../../lib/schema';
 
 const checklist = [
   {
@@ -92,6 +93,21 @@ const checklist = [
   titleEn="Outdoor Kitchen Installation Preparation Checklist | ZERUI"
   descZh="户外厨房安装前的准备：基础与承重、搬运通道与吊装、水电燃气与排水、环境与遮蔽、安装顺序与交付后维护。"
   descEn="Preparing an outdoor kitchen installation: foundation and load, access and lifting, utilities and drainage, exposure, sequence and aftercare."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/resources/installation/',
+      name: { zh: '户外厨房安装前准备清单', en: 'Outdoor Kitchen Installation Checklist' },
+      description: {
+        zh: '基础与承重、搬运通道与吊装、水电燃气与排水、环境与遮蔽、安装顺序与交付后维护。',
+        en: 'Foundation and load, access and lifting, utilities and drainage, exposure, installation sequence and aftercare.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '买家资源', en: 'Buyer Resources' }, path: '/resources/' },
+      { name: { zh: '安装前准备', en: 'Installation preparation' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="RESOURCES · INSTALLATION"

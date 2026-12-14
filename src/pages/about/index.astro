@@ -6,6 +6,7 @@ import MediaBand from '../../components/MediaBand.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { images } from '../../lib/images';
 import { principles, audiences, SITE } from '../../data/site';
+import { breadcrumb, localized, webPage } from '../../lib/schema';
 
 const waHref = `https://wa.me/${SITE.waNumber}`;
 
@@ -90,6 +91,21 @@ const contactNotes = [
   titleEn="About ZERUI | Factory, Approach and Contact"
   descZh="泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂。了解我们的做法、临沂工厂、制造与出口能力，以及联系方式。"
   descEn="ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China. Our approach, factory, manufacturing capability and contact details."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/about/',
+      type: 'AboutPage',
+      name: { zh: '关于泽锐：工厂、做法与联系', en: 'About ZERUI: factory, approach and contact' },
+      description: {
+        zh: '泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂：临沂工厂、制造流程、质检与联系方式。',
+        en: 'ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China: factory, production process, quality control and contact details.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '关于泽锐', en: 'About' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="关于泽锐"

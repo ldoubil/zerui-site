@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { SITE } from '../../data/site';
+import { breadcrumb, localized, webPage } from '../../lib/schema';
 ---
 
 <Layout
@@ -11,6 +12,20 @@ import { SITE } from '../../data/site';
   titleEn="Privacy Notice | ZERUI"
   descZh="泽锐 zerui 隐私说明：询盘仅收集姓名、邮箱、国家、可选 WhatsApp 与需求，经 Cloudflare Workers 发送；语言偏好仅存本地。"
   descEn="ZERUI privacy notice: the form collects name, email, country, optional WhatsApp and requirement, sent via Cloudflare Workers and Resend; language stays local."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/privacy/',
+      name: { zh: '隐私说明', en: 'Privacy notice' },
+      description: {
+        zh: '询盘表单收集哪些信息、通过什么渠道发送、保存多久，以及语言偏好只存本地。',
+        en: 'What the inquiry form collects, how it is sent, how long it is kept, and how language preference stays local.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '隐私说明', en: 'Privacy notice' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="PRIVACY"

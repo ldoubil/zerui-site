@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { rangeFamilies } from '../../data/range';
+import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 import '../../styles/product-tools.css';
 
 const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
@@ -12,7 +13,26 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
   titleZh="户外厨房舱与预制厨房｜ZERUI"
   titleEn="Outdoor Kitchen Pods & Prefab Kitchens | ZERUI"
   descZh="户外厨房舱与预制户外厨房：四大系列、九款工厂型号，不锈钢结构、集成烹饪台与可升降顶篷。"
-  descEn="Outdoor kitchen pods and prefab outdoor kitchens: four families and nine factory models with stainless steel structures, integrated cooking stations and lift-up canopies."
+  descEn="Outdoor kitchen pods and prefab outdoor kitchens: four families and nine factory models in stainless steel, with lift-up canopies and integrated cooking."
+  schema={localized((lang) => [
+    // 概览页只给出系列入口；「起价」是系列起步价，不对应单一型号，因此不标 offers / price
+    collectionPage(lang, {
+      path: '/products/',
+      name: { zh: '户外厨房舱系列', en: 'Outdoor Kitchen Pod Range' },
+      description: {
+        zh: '四大系列、九款工厂型号：二代、三代、折叠款与简版，覆盖 2.24–3.50 m 宽度。',
+        en: 'Four families and nine factory models — 2nd generation, 3rd generation, foldable and simple — from 2.24 to 3.50 m wide.',
+      },
+      items: rangeFamilies.map((family) => ({
+        name: { zh: `${family.nameZh}户外厨房舱`, en: `${family.nameEn} Outdoor Kitchen Pod` },
+        path: `/products/catalogue/#${family.id}`,
+      })),
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' } },
+    ]),
+  ])}
 >
   <section class="prod-hero">
     <div class="wrap prod-hero-grid">

@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
+import { breadcrumb, localized, webPage } from '../../lib/schema';
 ---
 
 <Layout
@@ -10,7 +11,21 @@ import InquiryCard from '../../components/InquiryCard.astro';
   titleZh="定制、OEM 与经销｜ZERUI"
   titleEn="Custom, OEM & Dealers | ZERUI"
   descZh="户外厨房定制、OEM 与经销合作：尺寸、设备与品牌按市场配置，一台起订。告诉我们市场与数量，直接详聊。"
-  descEn="Custom and OEM outdoor kitchens plus dealer partnerships: dimensions, equipment and branding configured for your market, from one unit. Tell us your market and quantity, and we will talk it through."
+  descEn="Custom outdoor kitchens, OEM and dealer partnerships: dimensions, equipment and branding set for your market, from one unit, with private label available."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/custom/',
+      name: { zh: '定制与经销', en: 'Custom & Dealers' },
+      description: {
+        zh: '尺寸、设备与品牌按你的市场配置，一台起订；经销合作一台样机起步，可贴牌并规划区域。',
+        en: 'Dimensions, equipment and branding configured for your market from one unit; dealer partnerships start with a single showroom unit.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '定制与经销', en: 'Custom & Dealers' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="CUSTOM & DEALERS"

@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { CFG } from '../../../data/configurator';
 import { CFG_I18N } from '../../../data/configurator-i18n';
+import { breadcrumb, localized } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 import '../../../styles/configurator.css';
 
@@ -21,6 +22,13 @@ const dims = (m: (typeof MODELS)[number]) =>
   titleEn="Configurator | ZERUI Outdoor Kitchens"
   descZh="选择 ZERUI 户外厨房的系列、宽度与配置，实时查看美元出厂价，并导出 A4 配置单图片。"
   descEn="Choose a ZERUI outdoor kitchen series, width and options, see the factory price in USD live, and export an A4 configuration sheet."
+  schema={localized((lang) => [
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
+      { name: { zh: '在线配置', en: 'Configurator' } },
+    ]),
+  ])}
 >
   <div class="cfg-page">
     <header class="tool-head">

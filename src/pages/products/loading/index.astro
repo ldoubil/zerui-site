@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { rangeModels, containers, packModel } from '../../../data/range';
+import { breadcrumb, localized, webPage } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 
 const loadingData = {
@@ -26,6 +27,21 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
   titleEn="Container Loading | ZERUI Outdoor Kitchens"
   descZh="ZERUI 户外厨房舱装柜方案：支持多型号混装，3D 自动排柜并计算可装台数与容积利用率。"
   descEn="Container loading for ZERUI outdoor kitchen pods: mix multiple models, auto-arrange in 3D, and calculate units and volume utilisation."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/products/loading/',
+      name: { zh: '装柜方案', en: 'Container loading' },
+      description: {
+        zh: '九款户外厨房舱的整柜装载方案：混装排柜、柜内尺寸与单箱包装尺寸。',
+        en: 'Container plans for nine outdoor kitchen pods: mixed loading, internal container dimensions and crate sizes.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
+      { name: { zh: '装柜方案', en: 'Container loading' } },
+    ]),
+  ])}
 >
   <header class="tool-head">
     <div class="wrap">

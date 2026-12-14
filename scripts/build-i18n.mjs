@@ -9,7 +9,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse } from 'node-html-parser';
 import PDFDocument from 'pdfkit';
+import sharp from 'sharp';
 import { enPath, zhPath } from '../src/lib/routes.mjs';
+import { OG_FOCUS } from '../src/data/og-focus.mjs';
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
@@ -171,78 +173,28 @@ function decodeEntities(text) {
     .replace(/&amp;/g, '&');
 }
 
-function faqItemsFromHtml(html) {
-  const items = [];
-  const re = /<div class="faq-item"[^>]*>/g;
-  let match;
-  while ((match = re.exec(html))) {
-    const tag = match[0];
-    const q = tag.match(/data-q-en="([^"]*)"/);
-    const a = tag.match(/data-a-en="([^"]*)"/);
-    if (q && a) items.push({ q: decodeEntities(q[1]), a: decodeEntities(a[1]) });
-  }
-  return items;
-}
-
-const ROUTE_SET = new Set(Object.keys(SOURCE_FILES));
-
-function rewriteOriginUrls(value, lang) {
-  return value.replace(/https:\/\/zeruioutdoor\.com(\/[^"\\\s]*)?/g, (m, p) => {
-    const full = p || '/';
-    const [pathname, hash] = full.split('#');
-    const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
-    // 首页保持根地址，避免 Organization / WebSite 的 @id 随语言变化
-    if (normalized === '/' || !ROUTE_SET.has(normalized)) return m;
-    const target = lang === 'zh' ? zhPath(normalized) : enPath(normalized);
-    return abs(target) + (hash ? `#${hash}` : '');
-  });
-}
-
-function walkJsonLd(value, lang) {
-  if (typeof value === 'string') return rewriteOriginUrls(value, lang);
-  if (Array.isArray(value)) return value.map((item) => walkJsonLd(item, lang));
-  if (value && typeof value === 'object') {
-    const out = {};
-    for (const [key, val] of Object.entries(value)) out[key] = walkJsonLd(val, lang);
-    return out;
-  }
-  return value;
-}
-
-function localizeJsonLd(html, route, lang, faqItems) {
+/**
+ * 结构化数据：Layout 会同时输出 data-lang="zh" 与 data-lang="en" 两套 graph，
+ * 这里只保留当前语言的那一份，并去掉临时属性。URL 与文案已由
+ * src/lib/schema.ts 按语言生成，无需再做二次改写。
+ */
+function selectJsonLd(html, lang) {
   return html.replace(
-    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
-    (match, body) => {
+    /<script type="application\/ld\+json" data-lang="(zh|en)">([\s\S]*?)<\/script>/g,
+    (match, blockLang, body) => {
+      if (blockLang !== lang) return '';
       let data;
       try {
         data = JSON.parse(decodeEntities(body));
       } catch {
         return match;
       }
-      data = walkJsonLd(data, lang);
-      for (const node of data['@graph'] || [data]) {
-        if (lang === 'en' && node && node['@type'] === 'Organization') {
-          node.name = 'ZERUI';
-          node.alternateName = ['ZERUI Outdoor Kitchens', '泽锐 zerui', '泽锐户外厨房'];
-          node.description =
-            'ZERUI is an outdoor kitchen manufacturer and factory in Linyi, China, producing stainless steel outdoor kitchen pods, modular systems, grills and cabinets for custom, OEM and ODM projects worldwide.';
-        }
-        if (lang === 'en' && node && node['@type'] === 'WebSite') node.name = 'ZERUI';
-        if (lang === 'en' && route === '/faq/' && faqItems.length && node['@type'] === 'FAQPage') {
-          node['@id'] = `${abs(enPath('/faq/'))}#faq`;
-          node.mainEntity = faqItems.map((item) => ({
-            '@type': 'Question',
-            name: item.q,
-            acceptedAnswer: { '@type': 'Answer', text: item.a },
-          }));
-        }
-      }
       return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
     }
   );
 }
 
-function render(html, route, lang) {
+function render(html, route, lang, ogMap = new Map()) {
   const isEn = lang === 'en';
   const root = parse(html, {
     comment: true,
@@ -374,8 +326,8 @@ function render(html, route, lang) {
     }
   }
 
-  const faqItems = isEn && route === '/faq/' ? faqItemsFromHtml(html) : [];
-  const output = localizeJsonLd(root.toString(), route, lang, faqItems);
+  let output = selectJsonLd(root.toString(), lang);
+  output = applyOgImage(output, ogMap.get(route) ?? DEFAULT_OG_META);
   return { html: decodeNumericNonAscii(output), enRoute, zhRoute };
 }
 
@@ -438,6 +390,107 @@ function lastmodFor(route) {
 }
 
 const DEFAULT_OG = `${ORIGIN}/og-image.png`;
+
+/**
+ * 社交分享图（给爬虫用，不追求构图审美）：把页面自己的图片裁成 1200×630 输出到
+ * dist/og/，不覆盖原图。规则：
+ *   - 横图（≥1.5:1）居中裁；4:5～9:16 的竖图默认底部对齐；其余居中
+ *   - 单页可用 src/data/og-focus.mjs 覆盖对齐（top / center / bottom / 0-100 百分比）
+ *   - 源图宽度不足 1200/1.2=1000px 时不硬放大，回退默认 og 图
+ *   - 裁切结果近纯色（stdev 过低）时同样回退，避免出现空白卡片
+ * 回退的页面统一改用 1200×630 的 /og-image.png。
+ */
+const OG_SIZE = { width: 1200, height: 630 };
+const OG_DIR = path.join(DIST, 'og');
+const OG_MAX_UPSCALE = 1.2;
+const OG_MIN_STDEV = 12;
+const DEFAULT_OG_META = { url: '/og-image.png', type: 'image/png', width: 1200, height: 630 };
+
+function ogFileName(route) {
+  return `${route.replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home'}.jpg`;
+}
+
+/** 返回 { ratio, label }：ratio 为裁切窗口在源图上的纵向位置（0=顶，1=底） */
+function resolveOgFocus(width, height, focus) {
+  const clamp = (value) => Math.min(Math.max(value, 0), 1);
+  if (focus === 'top') return { ratio: 0, label: 'top' };
+  if (focus === 'center' || focus === 'centre') return { ratio: 0.5, label: 'center' };
+  if (focus === 'bottom') return { ratio: 1, label: 'bottom' };
+  if (typeof focus === 'number') {
+    const ratio = clamp(focus > 1 ? focus / 100 : focus);
+    return { ratio, label: `focus ${Math.round(ratio * 100)}%` };
+  }
+  const aspect = width / height;
+  if (aspect >= 1.5) return { ratio: 0.5, label: 'center (landscape)' };
+  if (aspect <= 0.8 && aspect >= 9 / 16) return { ratio: 1, label: 'bottom (portrait 4:5-9:16)' };
+  return { ratio: 0.5, label: 'center (fallback)' };
+}
+
+async function prepareOgImages(pages) {
+  const out = new Map();
+  fs.mkdirSync(OG_DIR, { recursive: true });
+  for (const page of pages) {
+    const html = fs.readFileSync(page.file, 'utf8');
+    if (html.includes('http-equiv="refresh"')) continue;
+    const raw = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+    if (!raw || raw === DEFAULT_OG) continue;
+
+    const source = path.join(DIST, decodeURIComponent(new URL(raw, ORIGIN).pathname));
+    if (!fs.existsSync(source)) {
+      console.warn(`og: ${page.route} 源图不存在，回退默认图（${raw}）`);
+      out.set(page.route, DEFAULT_OG_META);
+      continue;
+    }
+
+    const meta = await sharp(source).metadata();
+    const scale = OG_SIZE.width / meta.width;
+    if (scale > OG_MAX_UPSCALE) {
+      console.warn(
+        `og: ${page.route} 源图仅 ${meta.width}×${meta.height}，需放大 ${scale.toFixed(2)}×（上限 ${OG_MAX_UPSCALE}×），回退默认图`
+      );
+      out.set(page.route, DEFAULT_OG_META);
+      continue;
+    }
+
+    const { ratio, label } = resolveOgFocus(meta.width, meta.height, OG_FOCUS[page.route]);
+    const cropHeight = Math.min(meta.height, Math.round((meta.width * OG_SIZE.height) / OG_SIZE.width));
+    const top = Math.round((meta.height - cropHeight) * ratio);
+    const buffer = await sharp(source)
+      .extract({ left: 0, top, width: meta.width, height: cropHeight })
+      .resize(OG_SIZE.width, OG_SIZE.height)
+      .jpeg({ quality: 82, mozjpeg: true })
+      .toBuffer();
+
+    const stats = await sharp(buffer).stats();
+    const stdev = Math.max(...stats.channels.map((channel) => channel.stdev));
+    if (stdev < OG_MIN_STDEV) {
+      console.warn(`og: ${page.route} 裁切后接近纯色（stdev ${stdev.toFixed(1)}），回退默认图`);
+      out.set(page.route, DEFAULT_OG_META);
+      continue;
+    }
+
+    const file = path.join(OG_DIR, ogFileName(page.route));
+    fs.writeFileSync(file, buffer);
+    out.set(page.route, { url: `/og/${path.basename(file)}`, type: 'image/jpeg', width: OG_SIZE.width, height: OG_SIZE.height });
+    console.log(
+      `og: ${page.route} ${meta.width}×${meta.height} → ${label}, 放大 ${scale.toFixed(2)}×, stdev ${stdev.toFixed(0)}`
+    );
+  }
+  return out;
+}
+
+function applyOgImage(html, og) {
+  const url = abs(og.url);
+  return html
+    .replace(
+      /<meta property="og:image" content="[^"]*">/,
+      `<meta property="og:image" content="${url}">` +
+        `<meta property="og:image:type" content="${og.type}">` +
+        `<meta property="og:image:width" content="${og.width}">` +
+        `<meta property="og:image:height" content="${og.height}">`
+    )
+    .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${url}">`);
+}
 
 function buildSitemap(routes, images) {
   const entries = [];
@@ -575,13 +628,20 @@ const pages = readPages(DIST)
   .sort((a, b) => a.route.localeCompare(b.route));
 
 const routes = pages.map((p) => p.route);
+// Astro 的 redirect 生成的跳转页（noindex + meta refresh）不进 sitemap
+const redirectRoutes = new Set(
+  pages
+    .filter((p) => fs.readFileSync(p.file, 'utf8').includes('http-equiv="refresh"'))
+    .map((p) => p.route)
+);
 const images = new Map();
+const ogImages = await prepareOgImages(pages);
 let enWithCjk = 0;
 
 for (const page of pages) {
   const html = fs.readFileSync(page.file, 'utf8');
-  const en = render(html, page.route, 'en');
-  const zh = render(html, page.route, 'zh');
+  const en = render(html, page.route, 'en', ogImages);
+  const zh = render(html, page.route, 'zh', ogImages);
 
   writePage(en.enRoute, en.html);
   writePage(zh.zhRoute, zh.html);
@@ -613,22 +673,24 @@ for (const page of pages) {
   }
 }
 
-fs.writeFileSync(path.join(DIST, 'sitemap-0.xml'), buildSitemap(routes, images));
+const sitemapRoutes = routes.filter((route) => !redirectRoutes.has(route));
+fs.writeFileSync(path.join(DIST, 'sitemap-0.xml'), buildSitemap(sitemapRoutes, images));
 fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'), buildIndex());
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildIndex());
 
-console.log(`routes: ${routes.length}`);
+console.log(`routes: ${routes.length} (redirects skipped in sitemap: ${redirectRoutes.size})`);
+console.log(`og images: ${[...ogImages.values()].filter((og) => og.url.startsWith('/og/')).length} cropped, ${[...ogImages.values()].filter((og) => !og.url.startsWith('/og/')).length} fell back to default`);
 console.log(`en pages: ${routes.length} (with CJK leftovers: ${enWithCjk})`);
 console.log(`zh pages: ${routes.length}`);
 console.log(
-  `sitemap urls: ${routes.length * 2}  images: ${[...images.values()].filter((v) => v && v !== DEFAULT_OG).length}`
+  `sitemap urls: ${sitemapRoutes.length * 2}  images: ${[...images.values()].filter((v) => v && v !== DEFAULT_OG).length}`
 );
 for (const route of routes) console.log(`  ${enPath(route)}  |  ${zhPath(route)}`);
 
 // 部署时把双语 URL 推送给 IndexNow（Bing 等），本地构建不推送
 if (process.env.GITHUB_ACTIONS === 'true') {
   const key = '90722fe68dce49b5b2b350b66941b31b';
-  const urlList = routes.flatMap((route) => [abs(enPath(route)), abs(zhPath(route))]);
+  const urlList = sitemapRoutes.flatMap((route) => [abs(enPath(route)), abs(zhPath(route))]);
   try {
     const res = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',

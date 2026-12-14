@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import InquiryCard from '../../../components/InquiryCard.astro';
+import { breadcrumb, localized, webPage } from '../../../lib/schema';
 
 const sections = [
   {
@@ -74,6 +75,21 @@ const sections = [
   titleEn="Outdoor Kitchen Export Packing, Container Loading & Shipping | ZERUI"
   descZh="户外厨房的出口包装与运输：整机与模块两种交付方式、40HQ 装柜量（12–24 台）、包装尺寸与重量、目的地规划与出运时间。"
   descEn="Export packing and shipping for outdoor kitchens: complete-unit and modular delivery, 40HQ loads of 12–24 units, packed sizes and destination planning."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/resources/shipping/',
+      name: { zh: '户外厨房出口包装与运输', en: 'Outdoor Kitchen Export Packing & Shipping' },
+      description: {
+        zh: '整机与模块两种交付方式的包装、40HQ 装柜量、包装尺寸与重量、唛头与目的地规划。',
+        en: 'Packing for complete-unit and modular delivery, 40HQ loads, packed sizes and weights, shipping marks and destination planning.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '买家资源', en: 'Buyer Resources' }, path: '/resources/' },
+      { name: { zh: '出口包装与运输', en: 'Export packing & shipping' } },
+    ]),
+  ])}
 >
   <PageHero
     eyebrowZh="RESOURCES · SHIPPING"

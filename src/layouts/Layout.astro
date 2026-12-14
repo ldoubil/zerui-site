@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import QuoteDialog from '../components/QuoteDialog.astro';
 import { SITE } from '../data/site';
 import { enPath, zhPath } from '../lib/i18n';
+import { organization, webSite } from '../lib/schema';
 
 const {
   titleZh,
@@ -17,7 +18,7 @@ const {
   headerOverlay = false,
   ogImage,
   ogType = 'website',
-  jsonLd = [],
+  schema = { zh: [], en: [] },
   noindex = false,
 } = Astro.props;
 
@@ -32,63 +33,13 @@ const canonicalZh = new URL(zhEquivalent, site).href;
 const ogImageUrl = ogImage
   ? new URL(ogImage, site).href
   : new URL('/og-image.png', site).href;
-const logoSrc = new URL('/icon-512.png', site).href;
 
-const graph = [
-  {
-    '@type': 'Organization',
-    '@id': `${site.origin}/#organization`,
-    name: 'ZERUI',
-    alternateName: ['ZERUI Outdoor Kitchens', '泽锐 zerui', '泽锐户外厨房'],
-    url: `${site.origin}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: logoSrc,
-      width: 512,
-      height: 512,
-    },
-    description:
-      '专业户外厨房制造商与工厂，提供不锈钢户外厨房、模块化户外厨房系统、专业烧烤炉的定制、OEM 与 ODM 服务。',
-    foundingDate: '2019',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Linyi',
-      addressRegion: 'Shandong',
-      addressCountry: 'CN',
-    },
-    sameAs: [
-      'https://www.linkedin.com/in/zeruioutdoor/',
-      'https://www.youtube.com/@zeruioutdoor',
-      'https://www.reddit.com/user/zeruioutdoor/',
-      'https://www.facebook.com/profile.php?id=61597095447164',
-      'https://www.instagram.com/zeruioutdoor/',
-      'https://www.threads.net/@zeruioutdoor',
-    ],
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        telephone: '+8617853993611',
-        contactType: 'sales',
-        email: SITE.email,
-        availableLanguage: ['zh-CN', 'en'],
-      },
-    ],
-  },
-  {
-    '@type': 'WebSite',
-    '@id': `${site.origin}/#website`,
-    url: `${site.origin}/`,
-    name: 'ZERUI',
-    inLanguage: ['zh-CN', 'en'],
-    publisher: { '@id': `${site.origin}/#organization` },
-  },
-  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean),
-];
-
-const structuredData = {
+// 每个页面都有中英两套页面节点；构建脚本按 data-lang 只保留当前语言的那一份。
+// Organization / WebSite 为站点级节点，两套 graph 各自内联，保证 @id 引用可解析。
+const graphFor = (lang: 'zh' | 'en') => ({
   '@context': 'https://schema.org',
-  '@graph': graph,
-};
+  '@graph': [organization(lang), webSite(), ...((schema && schema[lang]) || [])],
+});
 ---
 
 <!doctype html>
@@ -183,7 +134,8 @@ const structuredData = {
       })();
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" data-lang="zh" set:html={JSON.stringify(graphFor('zh'))} />
+    <script type="application/ld+json" data-lang="en" set:html={JSON.stringify(graphFor('en'))} />
   </head>
   <body
     data-title-zh={titleZh}

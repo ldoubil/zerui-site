@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { configModels, configFamilies, featureDefs } from '../../../data/config';
+import { breadcrumb, localized, webPage } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 ---
 
@@ -11,6 +12,21 @@ import '../../../styles/product-tools.css';
   titleEn="Configuration Differences | ZERUI Outdoor Kitchens"
   descZh="ZERUI 九款户外厨房舱的配置差异：推杆、水槽、吊柜、电磁炉、油烟机、音响与冰箱。"
   descEn="Configuration differences across nine ZERUI outdoor kitchen pods: actuators, sink, wall units, induction, hood, audio and fridge."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/products/configuration/',
+      name: { zh: '配置差异', en: 'Configuration differences' },
+      description: {
+        zh: '九款型号逐项对照：推杆、水槽、吊柜、电磁炉、油烟机、音响与冰箱，勾选为标配。',
+        en: 'Nine models compared item by item: actuators, sink, wall units, induction, hood, audio and fridge.',
+      },
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '商品列表', en: 'Outdoor Kitchens' }, path: '/products/' },
+      { name: { zh: '配置差异', en: 'Configuration' } },
+    ]),
+  ])}
 >
   <header class="tool-head">
     <div class="wrap">
