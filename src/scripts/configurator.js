@@ -6,6 +6,7 @@
 import { CFG } from '../data/configurator';
 import { CFG_I18N as I18N } from '../data/configurator-i18n';
 import { cartonSize, mountCrateViewer } from './crate-viewer.js';
+import { formatCNY, formatUSD } from '../lib/price';
 
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -81,7 +82,8 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
     return entry[lang] || entry.zh || fallback || '';
   };
   const tr = (map, key, fallback) => L(map && map[key], fallback || key);
-  const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+  // 数据层价格一律是人民币，英文页按 USD_CNY 折算，与 src/lib/price.ts 同一套逻辑
+  const money = (n) => (lang === 'zh' ? formatCNY(n) : formatUSD(n));
   const dimsText = (m) => `${m.dims.w.toFixed(2)} × ${m.dims.d.toFixed(2)} × ${m.dims.h.toFixed(2)} m`;
   const dimsMm = (m) =>
     `${Math.round(m.dims.w * 1000)}×${Math.round(m.dims.d * 1000)}×${Math.round(m.dims.h * 1000)} mm`;
@@ -91,6 +93,8 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
       ? `${familyLabel(familyOf(m.family))} ${m.width} · ${tr(I18N.styles, m.style, m.style)}`
       : m.fullName;
   const priceLabel = (value) => (value == null ? L(ui.noPrice) : `+${money(value)}`);
+  // 部分选装按系列改价（如折叠款电动拉篮 3,000）
+  const upgradePrice = (u, m) => (u.priceCNYByFamily && u.priceCNYByFamily[m.family] != null ? u.priceCNYByFamily[m.family] : u.priceCNY);
 
   function currentModel() {
     return modelOf(state.model);
@@ -98,14 +102,15 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
 
   function computeTotal() {
     const m = currentModel();
-    let total = m.price;
+    let total = m.priceCNY;
     const grill = CFG.GRILL_OPTIONS.find((g) => g.id === state.grill);
-    if (grill && typeof grill.price === 'number') total += grill.price;
+    if (grill && typeof grill.priceCNY === 'number') total += grill.priceCNY;
     CFG.UPGRADES.forEach((u) => {
-      if (state.upgrades[u.id] && typeof u.price === 'number') total += u.price;
+      const price = upgradePrice(u, m);
+      if (state.upgrades[u.id] && typeof price === 'number') total += price;
     });
     m.extras.forEach((row) => {
-      if (row.state === 'available' && state.extras[row.name] && typeof row.price === 'number') total += row.price;
+      if (row.state === 'available' && state.extras[row.name] && typeof row.priceCNY === 'number') total += row.priceCNY;
     });
     return total;
   }
@@ -359,7 +364,7 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
   function renderGrill() {
     el.grill.innerHTML = CFG.GRILL_OPTIONS.map((g) => {
       const on = g.id === state.grill;
-      const price = g.price > 0 ? `+${money(g.price)}` : g.state === 'included' ? L(ui.standard) : L(ui.noPrice);
+      const price = g.priceCNY > 0 ? `+${money(g.priceCNY)}` : g.state === 'included' ? L(ui.standard) : L(ui.noPrice);
       return (
         `<button type="button" class="cfg-choice-btn${on ? ' is-on' : ''}" data-grill="${g.id}" aria-pressed="${on}">` +
         `<b>${esc(tr(I18N.grillNames, g.id, g.name))}</b>` +
@@ -370,12 +375,13 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
   }
 
   function renderUpgrades() {
+    const m = currentModel();
     el.upgrades.innerHTML = CFG.UPGRADES.map((u) => {
       const on = !!state.upgrades[u.id];
       return (
         `<label class="cfg-opt">` +
         `<span class="cfg-opt-main"><b>${esc(tr(I18N.upgrades, u.id, u.name))}</b><em>${esc(tr(I18N.upgradeNotes, u.note, u.note))}</em></span>` +
-        `<span class="cfg-opt-price">${esc(priceLabel(u.price))}</span>` +
+        `<span class="cfg-opt-price">${esc(priceLabel(upgradePrice(u, m)))}</span>` +
         `<input class="cfg-toggle" type="checkbox" data-upgrade="${u.id}" ${on ? 'checked' : ''} aria-label="${esc(tr(I18N.upgrades, u.id, u.name))}">` +
         `</label>`
       );
@@ -404,7 +410,7 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
         return (
           `<label class="cfg-opt">` +
           `<span class="cfg-opt-main"><b>${name}</b><em>${esc(note || status)}</em></span>` +
-          `<span class="cfg-opt-price">${esc(priceLabel(row.price))}</span>` +
+          `<span class="cfg-opt-price">${esc(priceLabel(row.priceCNY))}</span>` +
           `<input class="cfg-toggle" type="checkbox" data-extra="${esc(row.name)}" ${on ? 'checked' : ''} aria-label="${name}">` +
           `</label>`
         );
@@ -472,19 +478,19 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
     if (el.stickyTotal) el.stickyTotal.textContent = money(total);
 
     const rows = [];
-    rows.push(`<div><span>${esc(L(ui.base))}</span><span>${money(m.price)}</span></div>`);
+    rows.push(`<div><span>${esc(L(ui.base))}</span><span>${money(m.priceCNY)}</span></div>`);
     const grill = CFG.GRILL_OPTIONS.find((g) => g.id === state.grill);
-    if (grill && grill.price > 0) {
-      rows.push(`<div><span>${esc(tr(I18N.grillNames, grill.id, grill.name))}</span><span>+${money(grill.price)}</span></div>`);
+    if (grill && grill.priceCNY > 0) {
+      rows.push(`<div><span>${esc(tr(I18N.grillNames, grill.id, grill.name))}</span><span>+${money(grill.priceCNY)}</span></div>`);
     }
     CFG.UPGRADES.forEach((u) => {
       if (state.upgrades[u.id]) {
-        rows.push(`<div><span>${esc(tr(I18N.upgrades, u.id, u.name))}</span><span>${esc(priceLabel(u.price))}</span></div>`);
+        rows.push(`<div><span>${esc(tr(I18N.upgrades, u.id, u.name))}</span><span>${esc(priceLabel(upgradePrice(u, m)))}</span></div>`);
       }
     });
     m.extras.forEach((row) => {
       if (row.state === 'available' && state.extras[row.name]) {
-        rows.push(`<div><span>${esc(tr(I18N.extras, (extraDef(row.name) || {}).id || row.name, row.name))}</span><span>${esc(priceLabel(row.price))}</span></div>`);
+        rows.push(`<div><span>${esc(tr(I18N.extras, (extraDef(row.name) || {}).id || row.name, row.name))}</span><span>${esc(priceLabel(row.priceCNY))}</span></div>`);
       }
     });
     rows.push(
@@ -737,7 +743,7 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
     CFG.UPGRADES.forEach((u) => {
       const on = !!state.upgrades[u.id];
       text(ctx, fit(ctx, tr(I18N.upgrades, u.id, u.name), 190, 9), rx, ry + 12, { size: 9, color: C.ink2 });
-      text(ctx, on ? (u.price == null ? L(ui.confirm) : `+${money(u.price)}`) : L(ui.notSelected), rx + colW, ry + 12, {
+      text(ctx, on ? (upgradePrice(u, m) == null ? L(ui.confirm) : `+${money(upgradePrice(u, m))}`) : L(ui.notSelected), rx + colW, ry + 12, {
         size: 8.2,
         color: on ? C.brass : C.muted,
         align: 'right'
@@ -759,7 +765,7 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
         value = L(ui.includedShort);
         color = C.ink2;
       } else if (selected) {
-        value = row.price == null ? L(ui.confirm) : `+${money(row.price)}`;
+        value = row.priceCNY == null ? L(ui.confirm) : `+${money(row.priceCNY)}`;
         color = C.brass;
       } else if (row.state === 'available') {
         value = L(ui.notSelected);
@@ -783,8 +789,8 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
     /* 右：报价说明 */
     ry += 16;
     ry = noteBox(ctx, rx, ry, colW, lang === 'en' ? 'PRICE NOTES' : '报价说明', lang === 'en'
-      ? ['Prices are in USD and exclude tax, freight and installation.', 'Base prices follow the 2026 product catalogue.', 'This sheet is not a contractual offer.']
-      : ['价格以美元计，不含税费、运费与安装。', '基础价取自 2026 产品目录。', '本配置单用于配置确认与初步报价，不构成合同要约。']);
+      ? ['Indicative prices, subject to exchange-rate fluctuation.', 'Tax, freight and installation excluded; USD at 1 = 6.692 CNY.', 'This sheet is not a contractual offer.']
+      : ['以上价格为参考价，受汇率波动影响。', '不含税费、运费与安装；美元按 1 USD = 6.692 CNY 折算。', '本配置单用于配置确认与初步报价，不构成合同要约。']);
 
     /* 总价带 */
     const total = computeTotal();

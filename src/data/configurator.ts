@@ -1,7 +1,7 @@
 /* ============================================================
  * 在线配置 · 数据层（2026-12-10）
- * 基础价、尺寸、净重/毛重、包装尺寸取自 2026 产品目录（USD）。
- * 选装、升级、台面在目录中未给美元价，价格字段为 null，
+ * 基础价取自 2026 人民币价格表（priceCNY，单位 CNY），美元由 src/lib/price.ts 折算。
+ * 选装、升级、台面价格按 2026 人民币价格表写入 priceCNY；未在表中的项目仍为 null，
  * 旧人民币值仅保存在 legacyPriceCNY（不渲染、不计价）。
  * 说明见 docs/internal-notes.md。
  * ============================================================ */
@@ -39,7 +39,7 @@ export const CFG = {
         "gen2-2850",
         "gen2-3500"
       ],
-      "from": 3800
+      "fromCNY": 27000
     },
     {
       "id": "gen3",
@@ -53,7 +53,7 @@ export const CFG = {
         "gen3-2850",
         "gen3-3500"
       ],
-      "from": 3950
+      "fromCNY": 28000
     },
     {
       "id": "fold",
@@ -66,7 +66,7 @@ export const CFG = {
         "fold-2250",
         "fold-2850"
       ],
-      "from": 2600
+      "fromCNY": 20000
     },
     {
       "id": "simple",
@@ -78,7 +78,7 @@ export const CFG = {
       "models": [
         "simple-2850"
       ],
-      "from": 3450
+      "fromCNY": 25000
     }
   ],
   "MODELS": [
@@ -89,7 +89,7 @@ export const CFG = {
       "style": "缩小款",
       "name": "2 代 2250",
       "fullName": "2 代 2250 · 缩小款",
-      "price": 3800,
+      "priceCNY": 27000,
       "actuator": "surface-twin",
       "dims": {
         "w": 2.25,
@@ -230,13 +230,7 @@ export const CFG = {
           "spec": "✓",
           "cat": "电器",
           "on": true
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
-        },
+        },,
         {
           "name": "油烟机",
           "spec": "✓",
@@ -247,39 +241,29 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "price": null,
-          "state": "available",
-          "status": "available",
-          "legacyPriceCNY": 300
-        },
+        },,
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1300,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 1300
         }
       ],
-      "legacyPriceCNY": 22000
     },
     {
       "id": "gen2-2850",
@@ -288,7 +272,7 @@ export const CFG = {
       "style": "标准款",
       "name": "2 代 2850",
       "fullName": "2 代 2850 · 标准款",
-      "price": 4300,
+      "priceCNY": 30000,
       "actuator": "surface-twin",
       "dims": {
         "w": 2.85,
@@ -445,38 +429,35 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "嵌入式电磁炉",
-          "price": null,
+          "priceCNY": 300,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1500,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 1500
         }
       ],
-      "legacyPriceCNY": 25000
     },
     {
       "id": "gen2-3500",
@@ -485,7 +466,7 @@ export const CFG = {
       "style": "旗舰款",
       "name": "2 代 3500",
       "fullName": "2 代 3500 · 旗舰款",
-      "price": 5350,
+      "priceCNY": 36000,
       "actuator": "surface-twin",
       "dims": {
         "w": 3.5,
@@ -643,38 +624,35 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "嵌入式电磁炉",
-          "price": null,
+          "priceCNY": 300,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1800,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 1800
         }
       ],
-      "legacyPriceCNY": 31000
     },
     {
       "id": "gen3-2250",
@@ -683,7 +661,7 @@ export const CFG = {
       "style": "缩小款",
       "name": "3 代 2250",
       "fullName": "3 代 2250 · 缩小款",
-      "price": 3950,
+      "priceCNY": 28000,
       "actuator": "concealed-twin",
       "dims": {
         "w": 2.25,
@@ -823,13 +801,7 @@ export const CFG = {
           "spec": "✓",
           "cat": "电器",
           "on": true
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
-        },
+        },,
         {
           "name": "油烟机",
           "spec": "✓",
@@ -840,39 +812,29 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "price": null,
-          "state": "available",
-          "status": "available",
-          "legacyPriceCNY": 300
-        },
+        },,
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1300,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 1300
         }
       ],
-      "legacyPriceCNY": 23000
     },
     {
       "id": "gen3-2850",
@@ -881,7 +843,7 @@ export const CFG = {
       "style": "标准款",
       "name": "3 代 2850",
       "fullName": "3 代 2850 · 标准款",
-      "price": 4500,
+      "priceCNY": 31000,
       "actuator": "concealed-twin",
       "dims": {
         "w": 2.85,
@@ -1038,38 +1000,35 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "嵌入式电磁炉",
-          "price": null,
+          "priceCNY": 300,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1500,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 1500
         }
       ],
-      "legacyPriceCNY": 26000
     },
     {
       "id": "gen3-3500",
@@ -1078,7 +1037,7 @@ export const CFG = {
       "style": "旗舰款",
       "name": "3 代 3500",
       "fullName": "3 代 3500 · 旗舰款",
-      "price": 5500,
+      "priceCNY": 37000,
       "actuator": "concealed-twin",
       "dims": {
         "w": 3.5,
@@ -1235,38 +1194,35 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "嵌入式电磁炉",
-          "price": null,
+          "priceCNY": 300,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1800,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 1800
         }
       ],
-      "legacyPriceCNY": 32000
     },
     {
       "id": "fold-2250",
@@ -1275,7 +1231,7 @@ export const CFG = {
       "style": "缩小款",
       "name": "折叠款 2250",
       "fullName": "折叠款 2250 · 缩小款",
-      "price": 2600,
+      "priceCNY": 20000,
       "actuator": "none-shell",
       "dims": {
         "w": 2.24,
@@ -1416,13 +1372,7 @@ export const CFG = {
           "spec": "— 本型号不含",
           "cat": "电器",
           "on": false
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
-        },
+        },,
         {
           "name": "油烟机",
           "spec": "— 本型号不含",
@@ -1433,40 +1383,29 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 800
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 800
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "price": null,
-          "state": "available",
-          "status": "available",
-          "legacyPriceCNY": 300
-        },
+        },,
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1300,
           "state": "confirm",
           "status": "confirm"
         }
       ],
-      "legacyPriceCNY": 15000
     },
     {
       "id": "fold-2850",
@@ -1475,7 +1414,7 @@ export const CFG = {
       "style": "标准款",
       "name": "折叠款 2850",
       "fullName": "折叠款 2850 · 标准款",
-      "price": 3450,
+      "priceCNY": 25000,
       "actuator": "twin",
       "dims": {
         "w": 2.85,
@@ -1632,38 +1571,35 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 800
         },
         {
           "name": "嵌入式电磁炉",
-          "price": null,
+          "priceCNY": 300,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1500,
           "state": "confirm",
           "status": "confirm"
         }
       ],
-      "legacyPriceCNY": 20000
     },
     {
       "id": "simple-2850",
@@ -1672,7 +1608,7 @@ export const CFG = {
       "style": "露台款",
       "name": "简版 2850",
       "fullName": "简版 2850 · 露台款",
-      "price": 3450,
+      "priceCNY": 25000,
       "actuator": "no-lift",
       "dims": {
         "w": 2.85,
@@ -1829,62 +1765,57 @@ export const CFG = {
       "extras": [
         {
           "name": "冷藏冰箱",
-          "price": null,
+          "priceCNY": null,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "油烟机",
-          "price": null,
+          "priceCNY": null,
           "state": "available",
           "status": "available",
-          "legacyPriceCNY": 800
         },
         {
           "name": "嵌入式电磁炉",
-          "price": null,
+          "priceCNY": 300,
           "state": "standard",
           "status": "included"
         },
         {
           "name": "地锅",
-          "price": null,
+          "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
-          "legacyPriceCNY": 2000
         },
         {
           "name": "星空顶",
-          "price": null,
+          "priceCNY": 1500,
           "state": "confirm",
           "status": "confirm"
         }
       ],
-      "legacyPriceCNY": 20000
     }
   ],
   "GRILL_OPTIONS": [
     {
       "id": "4",
       "name": "标配四头",
-      "price": 0,
+      "priceCNY": 0,
       "note": "可视烤炉 · 四头",
       "state": "included"
     },
     {
       "id": "5",
       "name": "五头烤炉",
-      "price": null,
+      "priceCNY": 1000,
       "note": "同款可视烤炉，仅头数不同",
-      "legacyPriceCNY": 1000,
       "state": "confirm"
     },
     {
       "id": "6",
       "name": "六头烤炉",
-      "price": null,
+      "priceCNY": 2000,
       "note": "同款可视烤炉，仅头数不同",
-      "legacyPriceCNY": 2000,
       "state": "confirm"
     }
   ],
@@ -1892,57 +1823,51 @@ export const CFG = {
     {
       "id": "tv",
       "name": "电视机",
-      "price": null,
+      "priceCNY": 1000,
       "note": "含安装支架",
-      "legacyPriceCNY": 1000,
       "state": "confirm"
     },
     {
       "id": "basket",
       "name": "电动拉篮",
-      "price": null,
+      "priceCNY": 1300,
+      "priceCNYByFamily": { "fold": 3000 },
       "note": "吊柜内电动升降",
-      "legacyPriceCNY": 1300,
       "state": "confirm"
     },
     {
       "id": "sideBurner",
       "name": "燃气边炉",
-      "price": null,
+      "priceCNY": 1000,
       "note": "台面独立燃气灶",
-      "legacyPriceCNY": 1000,
       "state": "confirm"
     },
     {
       "id": "ceramicOven",
       "name": "陶瓷烤炉",
-      "price": null,
+      "priceCNY": 1800,
       "note": "台面陶瓷炉体",
-      "legacyPriceCNY": 1800,
       "state": "confirm"
     },
     {
       "id": "pizzaOven",
       "name": "披萨炉",
-      "price": null,
+      "priceCNY": 1300,
       "note": "台面披萨炉",
-      "legacyPriceCNY": 1300,
       "state": "confirm"
     },
     {
       "id": "griddle",
       "name": "铁板",
-      "price": null,
+      "priceCNY": 150,
       "note": "台面铁板",
-      "legacyPriceCNY": 150,
       "state": "confirm"
     },
     {
       "id": "teppanyaki",
       "name": "铁板烧",
-      "price": null,
+      "priceCNY": 3700,
       "note": "台面铁板烧",
-      "legacyPriceCNY": 3700,
       "state": "confirm"
     }
   ],
@@ -2006,11 +1931,12 @@ export const CFG = {
     "internalNote": "配置总表仅提供「不锈钢板」，未提供外壳颜色 / 色卡"
   },
   "PRICE": {
-    "currency": "USD",
-    "symbol": "$",
-    "taxNoteZh": "出厂价（美元）· 不含税费、运费与安装",
-    "taxNoteEn": "Factory price in USD · tax, freight and installation excluded",
-    "source": "2026 Product Catalogue (USD)"
+    "currency": "CNY",
+    "symbol": "¥",
+    "usdCny": 6.692,
+    "taxNoteZh": "参考价（人民币）· 不含税费、运费与安装，受汇率波动影响",
+    "taxNoteEn": "Indicative price in USD · tax, freight and installation excluded, subject to exchange-rate fluctuation",
+    "source": "ZERUI 2026 price list (CNY), USD converted at 6.692"
   },
   "DIM_REF": {
     "counterHeight": 0.9,

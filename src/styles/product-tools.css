@@ -1714,3 +1714,11 @@ table.cfg {
     height: 300px;
   }
 }
+
+  /* 参考价说明（汇率波动提示） */
+  .price-note {
+    margin: 22px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+  }

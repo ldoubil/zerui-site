@@ -2,9 +2,10 @@
 import Layout from '../../../layouts/Layout.astro';
 import { rangeModels } from '../../../data/range';
 import { breadcrumb, localized, webPage } from '../../../lib/schema';
+import { pricePair, FX_NOTE_ZH, FX_NOTE_EN } from '../../../lib/price';
 import '../../../styles/product-tools.css';
 
-const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
+const cmpPrice = (cny: number) => pricePair(cny);
 
 const compareData = rangeModels.map((m) => ({
   id: `${m.family.id}-${m.model}`,
@@ -115,7 +116,7 @@ const compareData = rangeModels.map((m) => ({
               <th scope="col" data-en="Unit weight">单台重量</th>
               <th scope="col" data-en="Packed size">包装尺寸</th>
               <th scope="col" data-en="Packed weight">包装重量</th>
-              <th scope="col" data-en="Price (USD)">价格（USD）</th>
+              <th scope="col" data-en="Price (indicative)">参考价</th>
             </tr>
           </thead>
           <tbody>
@@ -128,15 +129,15 @@ const compareData = rangeModels.map((m) => ({
                   <td>{m.weight.toLocaleString('en-US')} kg</td>
                   <td>{m.carton}</td>
                   <td>{m.gross.toLocaleString('en-US')} kg</td>
-                  <td>{money(m.price)}</td>
+                  <td data-en={cmpPrice(m.priceCNY).en}>{cmpPrice(m.priceCNY).zh}</td>
                 </tr>
               ))
             }
           </tbody>
         </table>
       </div>
-      <p class="specs-note" data-en="Prices are in USD and exclude tax and freight. Source: ZERUI Catalogue 2026.">
-        价格为 USD，不含税费与运费。数据来源：泽锐 2026 产品目录。
+      <p class="specs-note" data-en={`${FX_NOTE_EN} Tax and freight excluded; USD converted at 1 USD = 6.692 CNY.`}>
+        {FX_NOTE_ZH}不含税费与运费，美元按 1 USD = 6.692 CNY 折算。
       </p>
     </div>
   </section>
@@ -145,8 +146,8 @@ const compareData = rangeModels.map((m) => ({
       <div class="cta-band">
         <div>
           <h3 data-en="Configure online, see the price live">在线配置，实时看价</h3>
-          <p data-en="Pick a series, width and options. The USD total updates live and exports as an A4 sheet.">
-            选系列、宽度与配置，美元总价实时更新，并导出 A4 配置单。
+          <p data-en="Pick a series, width and options. The indicative total updates live and exports as an A4 sheet.">
+            选系列、宽度与配置，参考总价实时更新，并导出 A4 配置单。
           </p>
         </div>
         <div class="actions">

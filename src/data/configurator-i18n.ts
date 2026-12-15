@@ -12,8 +12,8 @@ export const CFG_I18N = {
     crumb: b('在线配置', 'Configurator'),
     title: b('在线配置', 'Build your unit'),
     intro: b(
-      '选系列与宽度，勾选升级和加配，实时查看美元出厂价，并导出 A4 配置单图片。',
-      'Choose a series and width, add upgrades and extras, see the factory price in USD live, and export an A4 configuration sheet.'
+      '选系列与宽度，勾选升级和加配，实时查看参考价，并导出 A4 配置单图片。',
+      'Choose a series and width, add upgrades and extras, see an indicative price live, and export an A4 configuration sheet.'
     ),
     step1: b('系列与宽度', 'Series & width'),
     step1Note: b('先选系列，再选具体宽度；宽度决定主体尺寸与基础价。', 'Pick a series, then a width. Width drives dimensions and the base price.'),
@@ -37,7 +37,7 @@ export const CFG_I18N = {
     none: b('未选择', 'None selected'),
     base: b('整机', 'Base unit'),
     total: b('产品总价', 'Total'),
-    priceNote: b('美元出厂价 · 不含税费、运费与安装', 'Factory price in USD · tax, freight and installation excluded'),
+    priceNote: b('参考价 · 不含税费、运费与安装，受汇率波动影响', 'Indicative price · tax, freight and installation excluded, subject to exchange-rate fluctuation'),
     export: b('导出配置单图片', 'Export sheet image'),
     exportNote: b('导出为 A4 竖版 PNG，可直接打印、保存或转发。', 'Exports an A4 portrait PNG, ready to print, save or share.'),
     modelSpec: b('本型号参数', 'Model specification'),

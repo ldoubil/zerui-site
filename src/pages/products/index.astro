@@ -6,10 +6,11 @@ import { pods, podFamilies } from '../../data/pods';
 import { categories } from '../../data/site';
 import { images } from '../../lib/images';
 import { imgProps } from '../../lib/image-src';
+import { pricePair, FX_NOTE_ZH, FX_NOTE_EN } from '../../lib/price';
 import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 import '../../styles/product-tools.css';
 
-const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
+const famPrice = (family: { fromCNY: number }) => pricePair(family.fromCNY);
 const podsOf = (familyId: string) =>
   (podFamilies[familyId] ?? []).map((slug) => pods.find((pod) => pod.slug === slug)).filter(Boolean);
 ---
@@ -118,9 +119,9 @@ const podsOf = (familyId: string) =>
                   </ul>
                 )}
                 <div class="fam-foot">
-                  <span class="fam-price">
-                    {money(f.from)}
-                    <small data-en="from">起</small>
+                  <span class="fam-price" data-en={`${famPrice(f).en} from`}>
+                    {famPrice(f).zh}
+                    <small>起</small>
                   </span>
                   <a class="fam-pick" href={`/products/configurator/?family=${f.id}`} data-en="Configure →">
                     在线配置 →
@@ -131,6 +132,8 @@ const podsOf = (familyId: string) =>
           ))
         }
       </div>
+
+      <p class="price-note" data-en={FX_NOTE_EN}>{FX_NOTE_ZH}</p>
     </div>
   </section>
 
