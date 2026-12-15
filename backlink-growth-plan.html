@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERUI 外链（反向链接）增长方案 · 2026 Q1</title>
+<style>
+  :root{
+    --ink:#1b1b1b; --muted:#5d6470; --line:#e2e5e9; --bg:#fbfbfa;
+    --accent:#8a6a3b; --accent-soft:#f4efe6;
+    --red:#a3352c; --red-soft:#fbf0ee;
+    --green:#2f6b4f; --green-soft:#eef5f0;
+    --amber:#8a6414; --amber-soft:#fbf4e2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.72; font-size:15px;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:48px 28px 80px;}
+  header.doc{border-bottom:3px solid var(--ink); padding-bottom:22px; margin-bottom:36px;}
+  .kicker{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  h1{font-size:31px; line-height:1.28; margin:10px 0 12px; letter-spacing:-.01em;}
+  .sub{color:var(--muted); font-size:14px;}
+  .meta{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{font-size:12px; border:1px solid var(--line); background:#fff; padding:3px 10px; border-radius:999px; color:var(--muted);}
+  h2{font-size:21px; margin:52px 0 6px; padding-top:18px; border-top:1px solid var(--line); letter-spacing:-.01em;}
+  h2 .n{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:10px; font-size:16px;}
+  h3{font-size:16px; margin:26px 0 8px;}
+  h4{font-size:14px; margin:18px 0 6px; color:var(--muted); letter-spacing:.02em;}
+  p{margin:8px 0;}
+  ul,ol{margin:8px 0 8px 22px; padding:0;}
+  li{margin:4px 0;}
+  code{background:#f1f2f4; padding:1px 5px; border-radius:4px; font-size:13px;}
+  table{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:13.5px; background:#fff;}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:#f6f7f8; font-weight:600; font-size:12.5px; letter-spacing:.02em;}
+  td small{color:var(--muted);}
+  .tblwrap{overflow-x:auto;}
+  .callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; margin:16px 0; border-radius:0 6px 6px 0;}
+  .callout.warn{border-left-color:var(--red); background:var(--red-soft);}
+  .callout.ok{border-left-color:var(--green); background:var(--green-soft);}
+  .callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+  .pill{display:inline-block; font-size:11.5px; padding:1px 7px; border-radius:999px; border:1px solid transparent; white-space:nowrap;}
+  .p0{background:var(--red-soft); color:var(--red); border-color:#eccfca;}
+  .p1{background:var(--amber-soft); color:var(--amber); border-color:#eadfc0;}
+  .p2{background:#eef1f5; color:#4a5563; border-color:#dde3ea;}
+  .chk{background:var(--green-soft); color:var(--green); border-color:#cfe2d6;}
+  .unc{background:#fff; color:var(--muted); border-color:var(--line);}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px;}
+  .card h4{margin-top:0; color:var(--ink); font-size:14px;}
+  pre{background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent); padding:14px 16px; border-radius:0 6px 6px 0; white-space:pre-wrap; font-size:13px; line-height:1.65; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  .kv{display:grid; grid-template-columns:120px 1fr; gap:6px 14px; font-size:13.5px; margin:10px 0;}
+  .kv dt{color:var(--muted);} .kv dd{margin:0;}
+  footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} .wrap{padding:28px 16px 60px} h1{font-size:24px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <div class="kicker">ZERUI · zeruioutdoor.com · SEO / 外链策略</div>
+  <h1>外链（反向链接）增长方案</h1>
+  <p class="sub">面向 zerui-site（Astro 7 中英双语站）的可执行方案：现状判断、分级获链策略、可核实的候选站点、中英文外联话术、90 天节奏与指标。</p>
+  <div class="meta">
+    <span class="tag">版本 v1.0</span>
+    <span class="tag">日期 2026-12-15</span>
+    <span class="tag">范围：只做方案，不改站内代码</span>
+    <span class="tag">不含：代发外链 / 购买链接</span>
+  </div>
+</header>
+
+<div class="callout">
+  <p><strong>一句话结论：</strong>这个站点的问题不是「链接太少」，而是「可被引用的理由太少 + 已有真实关系没被利用」。在 0→1 权威度阶段，最先见效的是<strong>供应商、经销商、客户、展会/协会这类真实关系链</strong>（2–4 周可落地），其次是<strong>1–2 个可链接资产</strong>（成本指南 + 配置器/装箱数据），编辑型媒体关系放到第二个月再做。</p>
+  <p>本方案是执行指引：外联邮件由你和团队发出，我不代发外链、不购买链接，也不承诺任何平台的收录或链接结果。</p>
+</div>
+
+<h2><span class="n">01</span>现状与判断</h2>
+
+<h3>1.1 已确认的站点事实（用于外联时的事实弹药）</h3>
+<p>以下均来自仓库与线上站点，可直接写进 pitch 与媒体资料包，<strong>不需要用户再确认</strong>；写不出来的数字（认证、检测报告、客户名单）一律不写。</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:26%">维度</th><th>现状</th><th style="width:30%">对外链的意义</th></tr></thead>
+  <tbody>
+    <tr><td>主域 / 结构</td><td>英文根路径 + 中文 <code>/zh/</code>，静态构建，GitHub Pages 托管，双向 hreflang 与 sitemap 已由 <code>scripts/build-i18n.mjs</code> 生成</td><td>外链可以安全地分别指向两套页面；不需要为「双语」额外做补救</td></tr>
+    <tr><td>品牌与产能</td><td>2019 年建厂，山东临沂，2000 m² 工厂，60+ 人，200+ 台/月，MOQ 1，标准交期约 20 天</td><td>这是 B2B 外联最有说服力的部分：<strong>「能验证的真工厂」比「会说故事的品牌」更容易被媒体和经销商引用</strong></td></tr>
+    <tr><td>产品信息深度</td><td>9 款型号，目录页公开美元价格（Product + Offer 结构化数据），有尺寸对比、3D 配置器、集装箱装箱计算</td><td>价格与装箱数据是全站最稀缺的「可被引用数据」，属于天然的获链资产</td></tr>
+    <tr><td>内容供给</td><td>11 篇 news（含经销商入门、不锈钢 vs 铝、冬季包装防冻、走线穿管），FAQ、合规 / 物流 / 安装三张资源页，定制与 OEM 页</td><td>已有内容偏向「工艺细节」，缺少「成本 / 预算」类被高频引用的口径</td></tr>
+    <tr><td>站点年龄与权威度</td><td>线上站点较新（news 中有 website-live 记录），仓库历史为单次快照，外链基础接近空白</td><td>典型的新域名起步态：<strong>不能靠内容自然获链，必须先做关系型外链</strong></td></tr>
+    <tr><td>自查信号</td><td>Bing 站长工具提示「缺乏来自高质量域名的入站链接」，严重度中等</td><td>中等即「不阻塞收录、但压排名竞争力」。应对方式是<strong>持续小步增量</strong>，不是一次性冲刺</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>1.2 判断：这个阶段合理的外链目标</h3>
+<div class="grid">
+  <div class="card">
+    <h4>不成立的期待</h4>
+    <ul>
+      <li>用一批目录站把 DR/DA「做上去」——数值好看，排名几乎不动，且是 Bing 反垃圾的直接识别对象。</li>
+      <li>把「引用域数量」当成唯一 KPI——10 条同源目录链接不如 1 条真实供应商 partner 页。</li>
+      <li>靠内容自然获链——站内目前没有「别人愿意引用」的数据型资产，先补资产再谈被动获链。</li>
+      <li>用中文媒体的量去补英文的缺口——两套受众和两个搜索引擎，必须分开算。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>成立的优先级</h4>
+    <ol>
+      <li><strong>相关性 &gt; 权威度 &gt; 数量</strong>：户外生活 / 厨房改造 / 景观建筑 / 建材贸易这四类域，一条胜过十条泛目录。</li>
+      <li><strong>真实关系优先</strong>：供应商、设备品牌、经销商、客户、货代、展会——这些链接对方本来就要挂，成功率高且几乎不会被清理。</li>
+      <li><strong>落地页要选对</strong>：优先指向品类页（islands / modular / grills / cabinets）、成本指南、配置器，而不是一律指首页。</li>
+      <li><strong>dofollow 比例不追</strong>：媒体与目录多为 nofollow，仍带来引荐流量与品牌词，按「引用 + 流量」计分而不是按「权重传递」计分。</li>
+    </ol>
+  </div>
+</div>
+
+<h3>1.3 目标（参考区间，需按首月基线校准）</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>周期</th><th>引用域（累计）</th><th>其中行业相关</th><th>其中编辑型/关系型</th><th>引荐会话</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>90 天</td><td>15–25</td><td>≥ 8</td><td>≥ 5（供应商/客户/展会/协会）</td><td>50–150 / 月</td><td>以「可核实的关系」计数，不统计批量目录</td></tr>
+    <tr><td>6 个月</td><td>35–55</td><td>≥ 20</td><td>≥ 12</td><td>100–300 / 月</td><td>开始出现媒体引用与被转载</td></tr>
+    <tr><td>12 个月</td><td>70–110</td><td>≥ 45</td><td>≥ 25</td><td>200–600 / 月</td><td>成本指南与配置器成为主要被引页</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="sub">数值口径：引用域 = 独立注册域名；同一媒体多篇文章只算 1 个域。区间按「每周 5 小时外联」的人力估算，人力翻倍可上调约 50%。</p>
+
+<h3>1.4 关键缺口：先补资产，再外联</h3>
+<p>外联失败最常见的原因不是话术，而是「点进去没有值得引用的东西」。按下面的顺序补，前两项会直接决定后面所有 pitch 的回复率。</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:22%">缺口</th><th style="width:14%">优先级</th><th>为什么它是外链前置条件</th><th style="width:26%">最小可用版本</th></tr></thead>
+  <tbody>
+    <tr><td>户外厨房成本指南</td><td><span class="pill p0">必须改</span></td><td>「outdoor kitchen cost」类内容是媒体与博客最常引用的口径；站内目前只有 FAQ 碎片，没有可引用的价格区间表</td><td>一页：按「尺寸档 / 台面材质 / 设备等级」三档给真实区间 + 一张对比表 + PDF 下载</td></tr>
+    <tr><td>配置器可分享链接</td><td><span class="pill p0">必须改</span></td><td>没有可保存/分享的 URL，别人只能链首页；有参数化 URL 才能被论坛、设计师、经销商引用</td><td>配置结果生成带参数的分享链接 + 一个「引用本图」区块</td></tr>
+    <tr><td>案例数据（可公开）</td><td><span class="pill p1">建议</span></td><td>目前只有列表页与少量条目，缺少「面积 / 配置 / 交期 / 气候」这类可被引用的项目事实</td><td>3 个案例各补 6 个字段 + 授权说明；不足 3 个就先不外联案例</td></tr>
+    <tr><td>装箱与海运数据</td><td><span class="pill p1">建议</span></td><td>20GP/40HQ 装载台数与单台重量是外贸/进口商博客爱引用的硬数据，站内已有计算逻辑，但缺少可引用摘要</td><td>一页静态表格 + 可下载 CSV，标注「数据来源：ZERUI 出厂装箱记录」</td></tr>
+    <tr><td>经销商资料包</td><td><span class="pill p1">建议</span></td><td>经销商拿到现成素材才会主动挂链接与品牌页</td><td>logo 包 + 3 张产品图 + 100 字简介 + 标准链接（指向品类页）</td></tr>
+    <tr><td>尺寸对比图（可嵌入）</td><td><span class="pill p2">可选</span></td><td>已有 <code>/products/compare/</code>，但没有单张可引用的对照图</td><td>导出一张带署名的 SVG/PNG + 嵌入代码</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="n">02</span>分级获链策略（按投入 / 回报排序）</h2>
+<p>分层原则：<strong>T0 用已有关系换链接，T1 用资产换链接，T2 用专业度换链接，T3 用勤快换链接</strong>。建议前 45 天只做 T0 + T1，第 46 天再开 T2。</p>
+
+<h3>T0 · 关系型外链（投入最低 / 回报最快）</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:20%">类型</th><th>具体做法</th><th style="width:18%">合理预期</th><th style="width:14%">投入</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>设备与材料供应商</td>
+      <td>烧烤炉、冰箱、烟机、岩板/石英石、五金品牌官网普遍有 <em>where to buy / partner / certified fabricator / project gallery</em> 页。以采购方身份申请列入，提供：公司全称、地址、官网、一句话定位、可商用图片、指向品类页的链接。</td>
+      <td>6–10 家中 2–5 家成功</td><td>2–3 周</td>
+    </tr>
+    <tr>
+      <td>经销商 / 展厅</td>
+      <td>1) 己方 <code>/custom/</code> 经销商页互换：对方挂「品牌」页，己方挂「经销商名录」；2) 经销商自有站点的 brand/partner 页；3) 经销商的 Google 商家资料与 Facebook 主页补品牌链接。</td>
+      <td>每家 1–2 条，长期稳定</td><td>低</td>
+    </tr>
+    <tr>
+      <td>定制客户 / 项目方</td>
+      <td>景观公司、泳池公司、建筑事务所的项目页写「户外厨房由 ZERUI 提供」，需要一份<strong>可署名授权</strong>。先做「供图 + 供参数」的交换，再谈署名链接。</td>
+      <td>每个项目 1 条，附真实案例图</td><td>低（取决于客户）</td>
+    </tr>
+    <tr>
+      <td>货代 / 物流伙伴</td>
+      <td>出口装箱与海运的合作方案例页、客户故事页；把「200+ 台/月、20 天交期」写进他们的 case 里。</td>
+      <td>1–2 条</td><td>极低</td>
+    </tr>
+    <tr>
+      <td>展会 / 协会名录</td>
+      <td>HPBExpo（北美炉具·庭院·烧烤展）、Spoga+Gafa、KBIS 的展商名录页；协会会员目录。名录页通常稳定、长期存在，是被低估的优质引用。</td>
+      <td>每家 1 条 + 行业人脉</td><td>中（涉及参展或会费）</td>
+    </tr>
+    <tr>
+      <td>本地与产业园</td>
+      <td>临沂当地商会、跨境电商综试区、产业园官网的企业名录；中国制造网 / 阿里国际站的企业认证页（nofollow，用于 NAP 一致性而非权重）。</td>
+      <td>1–3 条</td><td>低</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="callout ok">
+  <p><strong>T0 的执行要点：</strong>把「请对方加链接」变成「给对方省事」——一次性发去 logo（SVG+PNG）、图片、100 字简介、<strong>已经写好的链接代码</strong>（含建议锚文本与目标 URL）。附现成代码的成功率明显高于只发一句「能否加个链接」。</p>
+</div>
+
+<h3>T1 · 可链接资产（乘数最高）</h3>
+<p>资产型外链的特征是「一次生产、多次被引」，也是这个站点唯一能对抗「新域名」劣势的手段。按性价比排序：</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:18%">资产</th><th style="width:26%">可被谁引用</th><th>生产要点</th><th style="width:12%">难度</th></tr></thead>
+  <tbody>
+    <tr><td>户外厨房成本指南</td><td>家居媒体、改造类博客、经销商报价页、论坛问答</td><td>用站内已公开的美元价推出「入门 / 主流 / 高端」三档区间；每个数字标注口径（是否含设备、是否含运费）；配一张可单独保存的区间图；给「引用本文」HTML 片段。</td><td>中</td></tr>
+    <tr><td>3D 配置器（可分享）</td><td>设计师、经销商展厅、Reddit/论坛「帮我看看布局」类帖子</td><td>关键是<strong>可 URL 化</strong>：配置结果编码进链接，别人贴链接就等于引用；再加「分享 / 保存清单」按钮。</td><td>中（需前端配合）</td></tr>
+    <tr><td>装箱 / 海运数据</td><td>外贸博客、进口商、货代、清关服务商</td><td>20GP/40HQ 装载台数、单台毛重/体积、常见卸货条件；做成静态表 + CSV，避免只存在于 JS 计算里。</td><td>低</td></tr>
+    <tr><td>不锈钢 vs 铝 / 防腐选材</td><td>材料类媒体、设计师参考页</td><td>已有 news 文章，扩写成对照表（耐蚀、重量、成本、维护、适用气候），带一张材料对比图。</td><td>低</td></tr>
+    <tr><td>目的地合规清单</td><td>进口商、安装商、工程承包方</td><td>按市场列出电气 / 燃气 / 通风需确认项，<strong>只写流程不写结论</strong>（避免变成认证承诺），标注「以当地法规与持证安装方为准」。</td><td>中</td></tr>
+    <tr><td>安装前场地检查表</td><td>景观承包商、DIY 社区</td><td>一页 PDF，5 分钟能填完；免费下载不设门槛（设门槛就没人引用）。</td><td>低</td></tr>
+    <tr><td>尺寸对照图</td><td>「outdoor kitchen dimensions」类内容</td><td>9 款同比例剪影 + 关键净尺寸，带署名与可嵌入代码。</td><td>低</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>T2 · 编辑与专家关系（权威度主要来源）</h3>
+<ul>
+  <li><strong>行业媒体 pitch</strong>：户外生活 / 庭院家具贸易刊、厨卫行业刊、改造商刊。素材角度用「制造端视角」而非「品牌宣传」：为什么交期是 20 天、不锈钢在沿海气候的维护成本、模块化为什么适合集装箱与窄通道。</li>
+  <li><strong>HARO 类专家引用</strong>：Featured、Qwoted、SourceBottle、Help a B2B Writer 等记者求助平台。每周固定 2–3 次回应，只答「户外厨房 / 烧烤 / 庭院改造 / 建材采购」相关问题。被引用的价值在于<strong>媒体正文里的专家身份与链接</strong>，不是数量。</li>
+  <li><strong>设计平台与目录</strong>：建筑 / 产品类平台（Archello、Archiproducts、Architizer）、BIM 产品库（BIMsmith / BIMobject）。BIM 入库属于长期投入：一旦进了设计师的规格库，链接会稳定存在多年，但需要先做模型。</li>
+  <li><strong>中文设计媒体投稿</strong>：谷德（gooood）等项目制平台对已建成项目免费开放投稿，采用后会被大量设计师站转载——<strong>注意站内目前缺少可对外发布的完整案例，这是投稿的前置条件</strong>。</li>
+  <li><strong>播客 / 采访 / 圆桌</strong>：户外生活类播客、跨境贸易类节目。嘉宾简介位通常带链接，成本低、转化好。</li>
+</ul>
+
+<h3>T3 · 维护型获链（低成本、可持续）</h3>
+<ul>
+  <li><strong>品牌提及未链接</strong>：监控「ZERUI」「zerui outdoor kitchen」「泽锐 户外厨房」，发现提及但无链接的页面，用 3 行短邮件礼貌请求补链。这类请求回复率通常高于冷启动 pitch。</li>
+  <li><strong>断链修复</strong>：找户外厨房 / 庭院改造类资源页里已失效的制造商链接，提议用对应品类页替换。前提是<strong>内容确实对得上</strong>，不做无差别群发。</li>
+  <li><strong>图片与数据被引用后的署名</strong>：发现未署名的图片/表格引用，联系补署名与链接；反过来，站内所有可下载素材都自带「来源：zeruioutdoor.com/…」。</li>
+  <li><strong>问答与社区</strong>：Reddit、Houzz 问答、知乎、专业群组里以真实经验回答配置与成本问题。<strong>不做签名链接、不留纯广告回复</strong>，目的是被发现而不是被计入外链。</li>
+  <li><strong>Wikidata 基础实体</strong>：可建立最小实体（品牌、成立年份、官网），用于结构化识别；<strong>不建议现在写维基百科条目</strong>——关注度不足会被删，反而留下负面记录。</li>
+</ul>
+
+<h3>不要碰的做法（红线）</h3>
+<div class="callout warn">
+  <p><strong>以下做法明确不做，也不接受外包方以「打包服务」的形式夹带：</strong></p>
+  <ul>
+    <li><strong>买链接</strong>：包括「付费客座文章带 dofollow」「链接插入」「保排名套餐」。Bing 与 Google 都会把它当垃圾信号，新域名一旦被标记，恢复周期以季度计。</li>
+    <li><strong>站群 / PBN</strong>：批量注册域名互链、私域博客网络。识别成本极低，收益不可持续。</li>
+    <li><strong>批量目录提交</strong>：几十上百个通用目录、SEO 目录、免费黄页。这类链接的价值接近于零，还会稀释锚文本分布。</li>
+    <li><strong>链接交换网络</strong>：「你挂我我挂你」的批量互换、三方互换。与真实合作伙伴的<strong>双向品牌展示</strong>是正常商业行为，区别在于是否有真实业务关系。</li>
+    <li><strong>锚文本堆砌</strong>：把「outdoor kitchen manufacturer」这类商业词做成大量精确匹配锚文本，是最典型的操纵特征。</li>
+    <li><strong>伪造背书</strong>：买奖项、编造「被 XX 报道」、虚构协会会员身份。站内合规口径已经很克制，外联话术必须保持一致——<strong>没有的认证不要出现在任何 pitch 里</strong>。</li>
+    <li><strong>评论区 / 论坛签名 / 问答平台自问自答</strong>：属于spam 范畴，且会伤害品牌在专业社区的口碑。</li>
+  </ul>
+</div>
+
+<h2><span class="n">03</span>目标站点类型清单与候选示例</h2>
+<p>标注说明：<span class="pill chk">已核实</span> 表示本次已核对到具体入口页或公开规则；<span class="pill unc">待核实</span> 表示站点存在但<strong>准入规则、是否收费、是否 dofollow 尚未确认</strong>，联系前需自行打开确认。<strong>名单是起点而不是清单任务</strong>，每家都需先判断「有没有真实相关性」再发信。</p>
+
+<h3>3.1 英文站（English / 出口市场）</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:15%">站点</th><th style="width:20%">网址 / 入口</th><th style="width:13%">类型</th><th>相关性理由</th><th style="width:15%">获取方式</th><th style="width:9%">优先级</th><th style="width:8%">核实</th></tr></thead>
+  <tbody>
+    <tr><td>HPBA / HPBExpo</td><td>hpbexpo.com<br><small>members.hpba.org</small></td><td>行业协会 + 展会</td><td>北美炉具、庭院、烧烤行业的全国性协会，展商名录与会员目录是行业标准引用位；展会页与新闻稿常被行业媒体转引</td><td>参展 / 媒体证 / 会员</td><td><span class="pill p0">P0</span></td><td><span class="pill chk">已核实</span><br><small>名录需注册查看</small></td></tr>
+    <tr><td>设备 / 材料品牌 partner 页</td><td>Summerset、TrueFlame、Napoleon、Blaze、Coyote、Lynx、Neolith、Dekton、Laminam、Lapitec 等官网</td><td>供应商</td><td><strong>相关性最高的一类</strong>：真实采购关系 + 明确的产品语境（where to buy / fabricator / project gallery）</td><td>以采购方身份申请列入</td><td><span class="pill p0">P0</span></td><td><span class="pill unc">待核实</span><br><small>各站是否有 partner 页</small></td></tr>
+    <tr><td>Archello</td><td>archello.com</td><td>建筑 / 产品平台</td><td>建筑与室内设计师的产品发现平台，品牌页可免费建立并挂官网链接；项目与产品可被设计师收藏引用</td><td>免费注册 → add brand → 完善资料</td><td><span class="pill p0">P0</span></td><td><span class="pill chk">已核实</span></td></tr>
+    <tr><td>Casual Living</td><td>casualliving.com</td><td>行业媒体</td><td>户外家具与户外生活零售的垂直贸易媒体，受众是经销商与零售商——与 B2B 目标客户重合</td><td>新闻稿 / 编辑 pitch</td><td><span class="pill p0">P0</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Furniture Today</td><td>furnituretoday.com</td><td>行业媒体</td><td>家居贸易媒体，有 outdoor / patio 版块，适合发产能、OEM、出口类消息</td><td>新闻稿</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Hearth &amp; Home</td><td><small>域名待确认</small></td><td>行业媒体</td><td>壁炉、烧烤、庭院零售的贸易刊，产品语境高度吻合</td><td>新闻稿 / 采访</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Kitchen &amp; Bath Business</td><td>kbbonline.com</td><td>行业媒体</td><td>厨卫行业媒体，户外厨房是其读者（厨柜、台面、电器商）的延伸品类</td><td>编辑 pitch</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Qualified Remodeler</td><td>qualifiedremodeler.com</td><td>行业媒体</td><td>改造承包商受众，正是户外厨房的实际施工方；材料与预算类选题常用制造商数据</td><td>专家引用 / 客座</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Remodelista / Gardenista</td><td>remodelista.com<br>gardenista.com</td><td>编辑媒体</td><td>户外与庭院审美向媒体，产品 Sourcebook 类内容会链到制造商；对图片质量要求高</td><td>编辑 pitch（供图优先）</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>This Old House</td><td>thisoldhouse.com</td><td>家居媒体</td><td>成本、材料、施工类内容长期引用制造商与工匠观点，是「成本指南」最理想的引用方</td><td>专家引用 / 数据引用</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Bob Vila</td><td>bobvila.com</td><td>家居媒体</td><td>同类成本与选购内容，编辑团队会向制造商求证参数</td><td>专家引用</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>BIMsmith</td><td>bimsmith.com</td><td>BIM 产品库</td><td>对建筑师与设计师免费的产品数据平台，入库后进入 Revit 规格流程，链接长期稳定</td><td>提交 BIM 模型 / 品牌 hub</td><td><span class="pill p1">P1</span></td><td><span class="pill chk">平台已核实</span><br><small>品牌入驻流程待核实</small></td></tr>
+    <tr><td>Archiproducts</td><td>archiproducts.com</td><td>产品目录</td><td>设计向产品曝光，品牌页可提交新品；流量真实但入驻多为付费或审核制</td><td>品牌入驻申请</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Architizer</td><td>architizer.com</td><td>建筑平台</td><td>项目 + 产品双入口，有真实项目后可投；也做 Source 产品库</td><td>项目提交 / 品牌页</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Spoga+Gafa</td><td>spogagafa.com</td><td>展会</td><td>全球最大的户外生活 / 庭院用品展（科隆），展商名录与展会报道是行业引用位</td><td>参展 / 媒体</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>KBIS</td><td>kbis.com</td><td>展会</td><td>北美厨卫展，读者为厨柜 / 台面 / 电器渠道，与户外厨房相邻品类</td><td>参展 / 媒体</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>NKBA</td><td>nkba.org</td><td>协会</td><td>北美厨卫行业协会，会员目录与行业报告引用位；会费与会员类型需先确认</td><td>会员</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>ASLA</td><td>asla.org</td><td>协会</td><td>景观建筑师协会，企业会员与展会（ASLA Conference）是景观设计渠道入口</td><td>企业会员 / 参展</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Houzz</td><td>houzz.com</td><td>平台目录</td><td>流量大、与户外厨房高度相关，但专业账号多为订阅付费、链接多为 nofollow，且需要本地服务能力</td><td>谨慎：仅在确有本地服务时考虑</td><td><span class="pill p2">可选</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>Material Bank</td><td>materialbank.com</td><td>选材平台</td><td>美国设计师的样品平台，品牌入驻需审核；适合已在美国有渠道后再说</td><td>品牌入驻审核</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>3.2 中文站（Chinese / 国内与华语市场）</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:15%">站点</th><th style="width:20%">网址 / 入口</th><th style="width:13%">类型</th><th>相关性理由</th><th style="width:15%">获取方式</th><th style="width:9%">优先级</th><th style="width:8%">核实</th></tr></thead>
+  <tbody>
+    <tr><td>谷德设计网 gooood</td><td>gooood.cn/submissions</td><td>设计媒体</td><td>华语建筑 / 室内设计头部平台，<strong>已建成项目可免费投稿</strong>，采用后常被设计师站与自媒体转载，是被引质量最高的中文入口</td><td>免费项目投稿（需完整项目资料）</td><td><span class="pill p0">P0</span></td><td><span class="pill chk">已核实</span><br><small>另有付费推广，属广告，不作外链手段</small></td></tr>
+    <tr><td>新浪家居</td><td>jiaju.sina.com.cn</td><td>门户家居</td><td>门户家居频道的行业稿与品牌稿转载量大，适合发布产能、出口、展会消息</td><td>新闻稿 / 频道编辑</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>网易家居</td><td>home.163.com</td><td>门户家居</td><td>同类门户渠道，家居原创报道与专题较多</td><td>新闻稿 / 编辑</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>太平洋家居 PChouse</td><td>pchouse.com.cn</td><td>家居垂直</td><td>产品导购与评测向，户外家具 / 庭院品类有独立栏目，适合产品向内容</td><td>产品评测 / 编辑</td><td><span class="pill p1">P1</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>搜狐焦点家居</td><td>home.focus.cn</td><td>门户家居</td><td>区域家居频道多，适合落地「临沂 / 山东制造」类地方产业稿</td><td>地方频道</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>设计本</td><td>shejiben.com</td><td>设计师平台</td><td>室内设计师作品与案例社区，有真实项目可发布并获得设计师侧引用</td><td>设计师 / 案例发布</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>建E网</td><td><small>域名待确认</small></td><td>室内设计</td><td>效果图与模型素材社区，设计师密度高；与配置器 / 模型素材有天然结合点</td><td>素材 / 案例发布</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>好好住</td><td>haohaozhu.com</td><td>家居社区</td><td>家装决策社区，B2C 认知入口；品牌认证与设计师入驻为<strong>付费机制</strong>，链接价值有限</td><td>品牌认证（付费）</td><td><span class="pill p2">谨慎</span></td><td><span class="pill unc">待核实</span><br><small>付费模式已见公开分析</small></td></tr>
+    <tr><td>一兜糖</td><td>yidoutang.com</td><td>家居社区</td><td>家居家装 UGC 社区，品牌侧以<strong>合作制</strong>为主，偏营销曝光而非外链</td><td>品牌合作（付费）</td><td><span class="pill p2">谨慎</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>中国建筑装饰协会 / 室内装饰协会</td><td><small>官网域名待确认</small></td><td>行业协会</td><td>国内装饰行业组织，会员名录与活动报道是行业背书入口</td><td>会员 / 活动</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>九正建材网</td><td>jc001.cn</td><td>建材 B2B</td><td>建材供应商库与招商信息，B2B 语境匹配；需确认是否为付费会员制</td><td>供应商入驻</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>中华橱柜网</td><td><small>域名待确认</small></td><td>橱柜行业</td><td>厨柜行业垂直媒体，与不锈钢柜体业务相邻</td><td>行业稿</td><td><span class="pill p2">P2</span></td><td><span class="pill unc">待核实</span></td></tr>
+    <tr><td>知乎 / 百家号 / 小红书</td><td>—</td><td>自媒体</td><td>不提供有效外链（多为 nofollow），但影响品牌词搜索与询盘；<strong>按品牌曝光运营，不按外链 KPI 计</strong></td><td>自有账号运营</td><td><span class="pill p1">辅助</span></td><td><span class="pill chk">机制清晰</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <p><strong>候选名单的使用方式：</strong>每周从名单里挑 5–8 家，先花 10 分钟确认三件事——① 最近 3 个月有没有更新相关选题；② 页面上有没有真实的编辑署名或投稿入口；③ 现有外链是编辑内容还是广告位。三条里有一条不成立就换下一家，不要群发。</p>
+</div>
+
+<h2><span class="n">04</span>中英文外联重点与话术模板</h2>
+
+<h3>4.1 英文外联重点</h3>
+<div class="grid">
+  <div class="card">
+    <h4>抓什么</h4>
+    <ul>
+      <li><strong>制造端差异</strong>：20 天交期、MOQ 1、200 台/月、自有 2000 m² 工厂——这些是可核对的硬信息，媒体与经销商都爱用。</li>
+      <li><strong>供应链视角</strong>：把「中国工厂怎么看欧美户外厨房的成本结构」讲成观点，而不是讲品牌。</li>
+      <li><strong>数据型资产</strong>：成本区间、装箱台数、尺寸对照——引用门槛低，最容易被链。</li>
+      <li><strong>渠道关系</strong>：经销商与进口商是最愿意挂链接的人，因为他们需要向客户证明「这是正规品牌」。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>怎么落</h4>
+    <ul>
+      <li><strong>落地页</strong>：品类页（<code>/products/islands/</code> 等）与成本指南优先；首页只用于品牌提及与名录类。</li>
+      <li><strong>锚文本</strong>：品牌名 + 自然短语（"ZERUI outdoor kitchens"、"this outdoor kitchen manufacturer"），精确商业词（"best outdoor kitchen manufacturer"）占比控制在 10% 以内。</li>
+      <li><strong>邮件长度</strong>：≤ 120 词，第一段就说清「为什么找你」，第二段给价值，第三段一个动作。</li>
+      <li><strong>跟进</strong>：最多 2 次（第 4 天、第 12 天），之后放进季度重访名单。</li>
+    </ul>
+  </div>
+</div>
+
+<h4>模板 EN-1 · 供应商 / 设备品牌 partner 页申请</h4>
+<pre>Subject: ZERUI — requesting a listing on your [partner / where-to-buy] page
+
+Hi [Name],
+
+I'm [Your name] at ZERUI, an outdoor kitchen manufacturer in Linyi, China. We build stainless steel outdoor kitchen units and integrate [brand] grills and components into them — we've been buying through [distributor / direct] since [year].
+
+We'd like to be listed on your partner / where-to-buy page so customers can see an approved fabricator for [region].
+
+Everything you need is below, already formatted:
+· Company name: ZERUI Outdoor Kitchen Co.
+· Website: https://zeruioutdoor.com/products/islands/
+· One-line description: Stainless steel outdoor kitchens built to site drawings — OEM/ODM, MOQ 1, ~20-day production.
+· Logo (SVG + PNG) and two product photos: [link]
+· Suggested listing code: &lt;a href="https://zeruioutdoor.com/products/islands/"&gt;ZERUI Outdoor Kitchens&lt;/a&gt;
+
+Happy to send anything else your team needs. Who is the right person to review this?
+
+Best,
+[Name] · [Title] · ZERUI · https://zeruioutdoor.com</pre>
+
+<h4>模板 EN-2 · 行业媒体 / 成本数据 pitch（含「补链接」简版）</h4>
+<pre>Subject: Data for your outdoor kitchen cost piece — 9 models, factory pricing
+
+Hi [Name],
+
+I read your piece on [topic / article title] and noticed the cost range is quoted without a factory-side number. I can add one.
+
+We manufacture outdoor kitchen units in China (9 models, 200+ units/month, MOQ 1), so we see the full spread of what these actually cost to build:
+· Entry modular unit: USD [x]–[y]
+· Mid-range island with grill and sink: USD [x]–[y]
+· Full island with sintered stone top and appliances: USD [x]–[y]
+
+All figures are ex-works and exclude shipping and local installation — happy to explain the method on a 15-minute call, or send a one-page table you can quote from.
+
+No fee involved; I'm offering data, not placement.
+
+Best,
+[Name] · ZERUI · https://zeruioutdoor.com/guides/</pre>
+<p class="sub">补链接简版（发现品牌被提及但无链接时用，3 行以内）：</p>
+<pre>Hi [Name] — thanks for mentioning ZERUI in [article]. Small ask: could the mention link to https://zeruioutdoor.com/products/modular/ ? That page has the specs your readers would look for. Happy to send updated photos either way.</pre>
+
+<h3>4.2 中文外联重点</h3>
+<div class="grid">
+  <div class="card">
+    <h4>抓什么</h4>
+    <ul>
+      <li><strong>制造背书而非品牌故事</strong>：山东临沂、2000 m²、60+ 人、200 台/月、出口经验——国内媒体与经销商吃这一套。</li>
+      <li><strong>品类教育</strong>：「户外厨房在国内为什么还没普及」「不锈钢 vs 铝」「庭院改造预算怎么算」——比产品稿更容易被采用。</li>
+      <li><strong>设计师渠道</strong>：设计师是中文侧最可能主动挂链接的群体（作品页 / 供应商页）。</li>
+      <li><strong>区域产业角度</strong>：地方产业带、跨境电商、外贸转型，是门户家居与地方频道常做的选题。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>怎么落</h4>
+    <ul>
+      <li><strong>落地页</strong>：中文外链一律指向 <code>/zh/…</code> 页面，<strong>不要指向英文根路径</strong>，否则中文页面积弱、也不符合读者预期。</li>
+      <li><strong>URL 规范</strong>：用 <code>/zh/products/islands/</code> 这类规范路径，<strong>不要用带 <code>?lang=</code> 参数的跳转链接</strong>做外链目标。</li>
+      <li><strong>锚文本</strong>：中文侧用「泽锐户外厨房」「不锈钢户外厨房厂家」这类自然表述，避免「户外厨房十大品牌」式堆词。</li>
+      <li><strong>节奏</strong>：国内媒体回复慢、决策链条长，先建关系（供稿 + 供图）再提链接。</li>
+    </ul>
+  </div>
+</div>
+
+<h4>模板 ZH-1 · 家居媒体投稿 / 采访邀约</h4>
+<pre>主题：一份可引用的户外厨房成本数据（附工厂侧口径）
+
+[编辑老师] 您好：
+
+我是泽锐（ZERUI）的 [姓名]，我们在山东临沂做不锈钢户外厨房，2019 年建厂，2000 m² 厂房、60 多人、月产 200 台以上，主要做出口与定制项目。
+
+看到贵号近期在做庭院 / 露台改造的选题，想提供一个制造端的素材，不是产品稿：
+
+· 户外厨房按「入门模块 / 中端岛台 / 高端整机」三档的实际出厂价区间；
+· 同样的配置，台面从石英石换到岩板、柜体从不锈钢换到铝，成本与维护差多少；
+· 为什么国内项目常见的坑在「水电预留」而不是设备本身。
+
+这些数据我们可以整理成一页表格 + 3 张工厂实拍，供贵号直接引用，标注来源即可。如果您更倾向采访形式，我也可以安排 30 分钟电话，随时配合。
+
+顺带说明：我们不购买版面，也不需要发稿承诺，纯粹提供可核实的数据。
+
+泽锐 ZERUI · [姓名] · [电话/微信] · https://zeruioutdoor.com/zh/guides/</pre>
+
+<h4>模板 ZH-2 · 经销商 / 设计机构互链请求</h4>
+<pre>主题：泽锐经销商页 — 互换品牌展示（现成素材，5 分钟即可上线）
+
+[姓名] 您好：
+
+感谢这次 [项目/首单] 的合作。我们官网的经销商名录想先把贵司列上去，页面在 https://zeruioutdoor.com/zh/custom/#dealer ，会写清城市、主营品类与联系方式。
+
+同时想问一下，贵司官网 / 公众号的「合作品牌」位置是否方便加一条泽锐？我们把素材都准备好了，直接复制即可：
+
+· 品牌名：泽锐 ZERUI（不锈钢户外厨房）
+· 链接：https://zeruioutdoor.com/zh/products/islands/
+· 一句话：工厂直供的不锈钢户外厨房，支持按图纸定制，MOQ 1 台
+· 图片：logo（透明底 PNG）+ 2 张产品图，见附件
+
+如果贵司有内容审核流程，我可以按你们的规范调整文案与尺寸。另附上我们的经销商资料包（展厅布置建议、常见问答、报价口径），后续培训也能用上。
+
+泽锐 ZERUI · [姓名] · [电话/微信]</pre>
+
+<h2><span class="n">05</span>90 天执行节奏、指标与工具</h2>
+
+<h3>5.1 执行节奏</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:16%">阶段</th><th style="width:26%">重点动作</th><th style="width:26%">产出</th><th style="width:14%">验收标准</th><th style="width:12%">工时/周</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>第 1–2 周</strong><br>基建与基线</td>
+      <td>① Bing 站长工具与 Search Console 确认站点已验证、sitemap 正常；② 导出当前反向链接基线（引用域、锚文本、落地页）；③ 建外链台账；④ 做媒体资料包（logo / 图 / 100 字简介 / 标准链接）；⑤ 定 3 个主推落地页。</td>
+      <td>基线报表 1 份、台账 1 份、媒体资料包 1 套</td>
+      <td>能说出「现在有几个引用域」</td>
+      <td>5–6 h</td>
+    </tr>
+    <tr>
+      <td><strong>第 3–6 周</strong><br>关系型外链</td>
+      <td>① 逐个联系现有供应商与设备/材料品牌（目标 10 家）；② 联系现有经销商 / 客户 / 货代（目标 8 家）；③ 申请 Archello 品牌页；④ 评估 HPBA / 展会名录路径；⑤ 本地协会与产业园名录。</td>
+      <td>8–12 封外联、3–8 条上线链接</td>
+      <td>引用域 +5</td>
+      <td>4–5 h</td>
+    </tr>
+    <tr>
+      <td><strong>第 5–8 周</strong><br>资产生产</td>
+      <td>① 发布成本指南（含表格与可引用片段）；② 配置器加分享链接（需前端配合，排期前置）；③ 装箱/海运数据页 + CSV；④ 经销商资料包 PDF。</td>
+      <td>3 个可链接资产</td>
+      <td>每个资产都有「引用本文」区块</td>
+      <td>6–8 h（含开发排期）</td>
+    </tr>
+    <tr>
+      <td><strong>第 7–10 周</strong><br>编辑型外联</td>
+      <td>① 英文媒体 pitch 15–20 封（Casual Living、Furniture Today、KBB、Qualified Remodeler、This Old House 等）；② HARO 类每周 2–3 次回应；③ 中文媒体 3 家 + 谷德投稿（若案例齐备）；④ 设计目录 1–2 个。</td>
+      <td>1–3 条编辑型链接、2–4 次品牌提及</td>
+      <td>至少 1 次被引用到正文</td>
+      <td>5–6 h</td>
+    </tr>
+    <tr>
+      <td><strong>第 11–13 周</strong><br>收口与复盘</td>
+      <td>① 清理未链接品牌提及；② 断链修复 5–10 个目标站；③ 把有效话术固化成模板库；④ 出季度报告与下季度名单。</td>
+      <td>复盘报告 1 份、Q2 目标名单</td>
+      <td>引用域累计 15–25</td>
+      <td>4 h</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <p><strong>节奏纪律（比策略更决定结果）：</strong>固定每周同一天做外联，单次不超过 2 小时；每封信 ≤ 120 词；同一目标最多跟进 2 次；每发一封立即在台账登记，<strong>没有台账就等于没做</strong>。</p>
+</div>
+
+<h3>5.2 衡量指标</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:14%">类别</th><th style="width:24%">指标</th><th>口径与注意</th><th style="width:18%">90 天目标</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="4">领先指标<br><small>（每周看）</small></td><td>外联触达数</td><td>已发出的首次联系数量，按语言分开统计</td><td>80–120 封</td></tr>
+    <tr><td>回复率</td><td>有实质回复 / 触达；关系型目标应在 30% 以上，媒体型 10–15% 属正常</td><td>关系型 ≥ 30%</td></tr>
+    <tr><td>资产被引用次数</td><td>成本指南、装箱数据、配置器链接被外部页面提及的次数</td><td>≥ 5</td></tr>
+    <tr><td>品牌提及（无链接）</td><td>品牌词 + 品类词的外部页面数，是补链请求的来源池</td><td>≥ 10</td></tr>
+    <tr><td rowspan="4">滞后指标<br><small>（每月看）</small></td><td>引用域数量</td><td>以 Bing 站长工具「反向链接」+ Ahrefs/Semrush 交叉核对；同一媒体多篇只算 1 域</td><td>15–25</td></tr>
+    <tr><td>引荐流量</td><td>GA4 或 Cloudflare Web Analytics 的 referral 会话；区分 en / zh 路径</td><td>50–150 / 月</td></tr>
+    <tr><td>目标页排名</td><td>GSC / Bing 关键词位置，只看 6–10 个核心词（品类词 + 成本词 + 定制词）</td><td>核心词进入前 30 的数量 +3</td></tr>
+    <tr><td>收录与展示</td><td>GSC 展示次数与点击；中文页在百度站长平台的收录</td><td>展示量环比 +20%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="sub">不建议把「DA / DR 数值」作为主 KPI：它由第三方模型估算，短期波动大，且容易诱导做低质量链接。用「引用域 + 引荐会话 + 核心词排名」三件套判断是否真的在起作用。</p>
+
+<h3>5.3 工具清单</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:22%">工具</th><th style="width:20%">用途</th><th>使用要点</th></tr></thead>
+  <tbody>
+    <tr><td>Bing Webmaster Tools</td><td>反向链接报告、索引、IndexNow</td><td>自查提示的来源就在这里；每月导出一次反向链接，作为台账的权威口径</td></tr>
+    <tr><td>Google Search Console</td><td>Links 报告、Performance、收录</td><td>Links 报告只能看到部分外链，但能确认「哪些新域真的被识别」</td></tr>
+    <tr><td>百度站长平台</td><td>中文页收录与索引量</td><td><code>/zh/</code> 页面单独看，别和英文混在一起</td></tr>
+    <tr><td>Ahrefs Webmaster Tools（免费）/ Semrush 免费额度</td><td>外链明细、锚文本分布、竞品外链</td><td>免费额度够做月度核对；竞品外链是最省力的目标名单来源</td></tr>
+    <tr><td>Google Alerts / Bing 提醒</td><td>品牌提及监控</td><td>监控词：ZERUI、zerui outdoor kitchen、泽锐 户外厨房、zeruioutdoor.com</td></tr>
+    <tr><td>Hunter.io / 站点编辑页</td><td>找编辑与市场邮箱</td><td>优先用「站点上公开的投稿邮箱」，命中率高于猜测</td></tr>
+    <tr><td>Screaming Frog（免费 500 URL）</td><td>断链扫描</td><td>既能扫自家出站断链（作为联系对方的理由），也能扫目标站断链</td></tr>
+    <tr><td>GA4 / Cloudflare Web Analytics</td><td>引荐流量、落地页</td><td>给外链加 UTM（仅用于自有渠道），媒体链接不要加参数以免被当成跟踪链接拒收</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>5.4 外链台账字段（建议直接用表格建）</h3>
+<p><code>目标站点</code> · <code>URL</code> · <code>类型</code>（供应商/经销商/媒体/协会/目录/客户） · <code>语言</code> · <code>联系人</code> · <code>邮箱</code> · <code>首次联系日</code> · <code>跟进次数</code> · <code>状态</code>（待联系/已发/已回/已上线/已拒绝） · <code>落地页</code> · <code>锚文本</code> · <code>rel 属性</code> · <code>上线日期</code> · <code>是否 dofollow</code> · <code>备注</code></p>
+
+<h2><span class="n">06</span>需要用户提供或授权的资源</h2>
+<div class="tblwrap">
+<table>
+  <thead><tr><th style="width:18%">类别</th><th style="width:38%">需要什么</th><th>为什么必需 / 拿不到时的替代</th><th style="width:12%">优先级</th></tr></thead>
+  <tbody>
+    <tr><td>站长平台账号</td><td>Bing 站长工具、Google Search Console 的<strong>管理权限</strong>（DNS 或 HTML 验证）；百度站长平台；GA4 或 Cloudflare 分析权限</td><td>没有管理权限就无法导出基线、无法看新增引用域，整个复盘链条断掉。若账号在代运营方手里，至少要「完全用户」权限。</td><td><span class="pill p0">必须</span></td></tr>
+    <tr><td>供应商与采购关系</td><td>设备品牌（烧烤炉、冰箱、烟机）与材料品牌（岩板、石英石、五金）的<strong>采购联系人</strong>、合作年限、是否有 authorized 身份</td><td>这是 T0 的主力。拿不到联系人时，只能走官网公开表单，回复率显著下降。</td><td><span class="pill p0">必须</span></td></tr>
+    <tr><td>经销商 / 客户名单</td><td>现有经销商与定制客户清单（国家、公司名、官网、是否愿意公开合作）、可对外署名的案例（至少 2–3 个）</td><td>决定能否做互链与案例页。客户不允许署名时，用「欧洲某别墅项目」这类脱敏写法，但链接价值降低。</td><td><span class="pill p0">必须</span></td></tr>
+    <tr><td>真实价格与成本口径</td><td>成本指南需要的三档出厂价区间、台面/柜体材质差价、是否含设备、是否含运费的说明</td><td>没有真实数字，成本指南就写不成，而它是这轮外链最重要的资产。<strong>不接受编造区间</strong>。</td><td><span class="pill p0">必须</span></td></tr>
+    <tr><td>展会与协会状态</td><td>是否已参加 HPBExpo / Spoga+Gafa / 广交会等；是否是任何协会会员；今年预算能否覆盖参展或会费</td><td>决定名录类链接能不能走通。未参展时改走「媒体证 / 观众登记 / 演讲投稿」。</td><td><span class="pill p1">需要确认</span></td></tr>
+    <tr><td>图片与素材授权</td><td>工厂实拍、项目现场照、产品细节图的<strong>可商用授权</strong>；是否可提供客户现场照片</td><td>媒体与平台对图片要求高，没有高清可商用图，pitch 基本无效。</td><td><span class="pill p1">需要确认</span></td></tr>
+    <tr><td>合规与认证口径</td><td>现有的检测报告、认证证书清单，以及「哪些可以说、哪些不能说」的对外口径</td><td>站内目前的口径很克制（不承诺通用认证）。外联话术必须一致，否则媒体稿会变成虚假宣传风险。</td><td><span class="pill p1">需要确认</span></td></tr>
+    <tr><td>品牌与商标使用</td><td>ZERUI 商标注册状态、品牌名在英文市场是否已被占用</td><td>影响媒体署名与平台品牌页的审核；若未注册，先避免在标题里宣称「品牌」。<span class="pill unc">待核实</span></td><td><span class="pill p2">可选</span></td></tr>
+    <tr><td>开发排期</td><td>配置器「可分享链接」需要前端配合的时间窗</td><td>这是最难替代的资产；若短期无法开发，先用成本指南 + 装箱数据顶上。</td><td><span class="pill p1">需要确认</span></td></tr>
+    <tr><td>明确授权边界</td><td>确认不购买链接、不做站群、不批量提交目录；对外包/代运营方的同类服务设限</td><td>红线一旦破，恢复成本远高于收益。建议写成一句话规则并同步给所有合作方。</td><td><span class="pill p0">必须</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="n">07</span>风险与边界说明</h2>
+<ul>
+  <li><strong>不做承诺：</strong>本方案不承诺任何站点会收录、会给出 dofollow 链接，也不承诺排名提升幅度。外链是概率行为，靠数量与质量的累积。</li>
+  <li><strong>不代发、不购买：</strong>方案不包含代发外链、代写客座文章、购买链接或「保排名」服务；遇到以「包收录、包 DA」为卖点的服务方，按红线处理。</li>
+  <li><strong>付费推广 ≠ 外链：</strong>谷德等平台提供付费文章推广，这属于广告投放，不计入外链策略，也不作为「必须做」项。</li>
+  <li><strong>双语一致性：</strong>中文外链一律指向 <code>/zh/</code> 页面；英文外链指向根路径页面。两套 URL 的 hreflang 已由构建脚本双向生成，无需额外处理。</li>
+  <li><strong>口径一致性：</strong>外联中出现的产能、交期、认证表述必须与站内一致（2000 m²、60+ 人、200 台/月、MOQ 1、20 天、无通用认证预设）。<strong>媒体稿里多加一个「已通过 XX 认证」，就是把 SEO 问题变成合规问题。</strong></li>
+  <li><strong>生效周期：</strong>外链的排名影响通常滞后 1–3 个月体现；前 6 周的引用域增长不一定伴随排名变化，属于正常现象，不要因此中途换策略。</li>
+</ul>
+
+<h2><span class="n">08</span>核实来源</h2>
+<p class="sub">下列链接为本次方案中「已核实」判断的依据；其余标注「待核实」的站点需在联系前自行打开确认准入规则。</p>
+<ul>
+  <li>HPBA / HPBExpo 展商名录入口：<a href="https://hpbexpo.com/eventportal/">hpbexpo.com/eventportal</a>；协会侧博客 <a href="https://members.hpba.org/Resources/HPBA-Blog/ID/2410/Looking-Ahead-to-HPBExpo26-Whats-Next">members.hpba.org</a></li>
+  <li>Archello 免费建立品牌页的流程说明：<a href="https://archello.com/awards/archello-awards-2026/about">archello.com/awards</a></li>
+  <li>BIMsmith 平台与产品库说明：<a href="https://bimsmith.com/help/FAQ/What-is-BIMsmith">bimsmith.com/help/FAQ</a></li>
+  <li>谷德设计网投稿页（免费项目投稿）：<a href="https://www.gooood.cn/submissions">gooood.cn/submissions</a>；其付费推广为广告服务：<a href="https://www.gooood.cn/ad-article">gooood.cn/ad-article</a></li>
+  <li>国内家居社区品牌入驻的付费/合作机制（第三方公开分析）：<a href="https://news.qq.com/rain/a/20220523A07TZJ00">好好住产品分析</a>、<a href="https://www.iyiou.com/news/20190529101442">一兜糖模式分析</a></li>
+</ul>
+
+<footer>
+  ZERUI · 外链增长方案 v1.0 · 2026-12-15 · 本文件为策略交付物，不修改站点代码与路由；文中目标数值为参考区间，需按首月基线校准。
+</footer>
+
+</div>
+</body>
+</html>
