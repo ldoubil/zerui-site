@@ -37,6 +37,47 @@ export interface NewsPost {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: 'winter-packing-and-frost',
+    date: '2026-12-14',
+    tagZh: '工厂日常',
+    tagEn: 'Factory life',
+    titleZh: '院子结冰那天，车间里在装箱',
+    titleEn: 'The Day the Yard Froze Over',
+    summaryZh:
+      '这两天降温，院子里的地面结了冰；车间里两台舱开着顶棚在打包，木箱已经立在旁边了。',
+    summaryEn:
+      'Ice on the yard, two pods open in the workshop, a fitter wrapping a grill — a short note from the factory floor.',
+    metaDescEn:
+      'Ice on the yard, two pods open in the workshop, one fitter wrapping a grill in bubble wrap: a short note from the ZERUI factory floor.',
+    bodyZh: [
+      '这两天降温，院子里的地面结了一层冰，车轮压过去的印子冻在里头，走两步就得放慢。车间里没停，两台舱开着顶棚，等着打包。',
+      '师傅蹲在舱前，把烤炉和控制面板用铝箔气泡膜裹上，一段一段缠蓝色胶带，边角也压住。舱里的灯带和冰箱灯亮着，另一台舱里还有人蹲着收尾；地上的工具、料框和梯子摊了一片，谁也没顾上收。',
+      '左边那个木箱已经立好了，一人多高，胶合板面，四边钉着木方。这两台装进去，这票货就算发出去了；外面地还硬着，柜子到了再装车。',
+    ],
+    bodyEn: [
+      'A cold snap this week. The concrete in the yard has a skin of ice on it, wheel tracks frozen in, and everyone walks a little slower. Work carries on inside, with two pods standing open, waiting to be packed.',
+      'A fitter crouches at the grill and wraps it, and the control panel beside it, in foil bubble wrap, a length of blue tape at a time, pressing the corners down. The light strip and the fridge light are on; in the second pod someone is still finishing up. Tools, crates and a step ladder are spread across the floor, and nobody has stopped to tidy them.',
+      'The crate on the left is already standing, taller than a person — plywood over a timber frame. Once these two go in, this order is on its way; the ground outside is still hard, so the container can wait.',
+    ],
+    image: '/news-winter-packing-workshop.jpg',
+    imageAltZh: '车间里两台厨房舱顶棚打开，师傅正把烤炉包上铝箔气泡膜并用蓝胶带固定，左侧是整机木箱',
+    imageAltEn:
+      'Two pods with canopies open in the workshop while a fitter wraps the grill in foil-faced bubble wrap and blue tape, the timber crate at left',
+    gallery: [
+      {
+        src: '/news-winter-frost-yard.jpg',
+        altZh: '厂区院子地面结霜结冰，留着车轮压过的痕迹，一侧沿墙停着一排设备，远处是厂房楼房',
+        altEn:
+          'The factory yard under frost: ice on the concrete, frozen wheel tracks, a row of units parked along the wall and the factory buildings behind',
+      },
+    ],
+    related: [
+      { href: '/resources/shipping/', zh: '包装与运输', en: 'Packing & shipping' },
+      { href: '/resources/installation/', zh: '安装前准备', en: 'Installation preparation' },
+      { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
+    ],
+  },
+  {
     slug: 'yard-at-dusk',
     date: '2026-12-08',
     tagZh: '场景',
