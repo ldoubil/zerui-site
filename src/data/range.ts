@@ -1,6 +1,7 @@
 /**
  * 产品线数据 · 来源：ZeRui Outdoor Kitchen Catalogue 2026
  * 以后换型号 / 改价格 / 加系列，只改这个文件即可。
+ * 价格单位为人民币（priceCNY / fromCNY），英文页美元由 src/lib/price.ts 折算。
  */
 export type RangeModel = {
   model: string;
@@ -12,7 +13,7 @@ export type RangeModel = {
   weight: number;
   carton: string;
   gross: number;
-  price: number;
+  priceCNY: number;
   image?: string;
 };
 
@@ -24,7 +25,7 @@ export type RangeFamily = {
   tagZh: string;
   tagEn: string;
   image: string;
-  from: number;
+  fromCNY: number;
   descZh: string;
   descEn: string;
   featuresZh: string[];
@@ -41,7 +42,7 @@ export const rangeFamilies: RangeFamily[] = [
     tagZh: '外置推杆 · 0.96 m 深',
     tagEn: 'Surface actuators · 0.96 m deep',
     image: '/images/catalogue/family-1.webp',
-    from: 3800,
+    fromCNY: 27000,
     descZh: '外置推杆、四个吊装点、更深的顶篷挑檐。三种宽度覆盖 2.25–3.50 m 的露台动线。',
     descEn:
       'Surface-mounted actuators, four lifting eyes and a deeper canopy overhang. Three widths cover a terrace run from 2.25 to 3.50 m.',
@@ -52,9 +53,9 @@ export const rangeFamilies: RangeFamily[] = [
       'Closed roof doubles as the transport position'
     ],
     models: [
-      { model: '2250', size: '2.25 × 0.96 × 2.30 m', w: 2.25, d: 0.96, h: 2.3, weight: 670, carton: '2.33 × 1.04 × 2.54 m', gross: 780, price: 3800 },
-      { model: '2850', size: '2.85 × 0.96 × 2.30 m', w: 2.85, d: 0.96, h: 2.3, weight: 820, carton: '2.93 × 1.04 × 2.50 m', gross: 980, price: 4300 },
-      { model: '3500', size: '3.50 × 0.96 × 2.30 m', w: 3.5, d: 0.96, h: 2.3, weight: 1000, carton: '3.58 × 1.04 × 2.50 m', gross: 1170, price: 5350 }
+      { model: '2250', size: '2.25 × 0.96 × 2.30 m', w: 2.25, d: 0.96, h: 2.3, weight: 670, carton: '2.33 × 1.04 × 2.54 m', gross: 780, priceCNY: 27000 },
+      { model: '2850', size: '2.85 × 0.96 × 2.30 m', w: 2.85, d: 0.96, h: 2.3, weight: 820, carton: '2.93 × 1.04 × 2.50 m', gross: 980, priceCNY: 30000 },
+      { model: '3500', size: '3.50 × 0.96 × 2.30 m', w: 3.5, d: 0.96, h: 2.3, weight: 1000, carton: '3.58 × 1.04 × 2.50 m', gross: 1170, priceCNY: 36000 }
     ]
   },
   {
@@ -65,7 +66,7 @@ export const rangeFamilies: RangeFamily[] = [
     tagZh: '隐藏推杆 · 0.73 m 深',
     tagEn: 'Concealed actuators · 0.73 m deep',
     image: '/images/catalogue/family-6.webp',
-    from: 3950,
+    fromCNY: 28000,
     descZh: '推杆隐藏，机身浅 23 cm，占用更少露台面积；宽度与开合方式不变。',
     descEn:
       'Concealed actuators and a 23 cm shallower body, so the unit takes less of the terrace floor. Same widths, same opening action.',
@@ -76,9 +77,9 @@ export const rangeFamilies: RangeFamily[] = [
       '2850 and 3500 add wall units and induction'
     ],
     models: [
-      { model: '2250', size: '2.25 × 0.73 × 2.28 m', w: 2.25, d: 0.73, h: 2.28, weight: 650, carton: '2.33 × 0.78 × 2.46 m', gross: 760, price: 3950 },
-      { model: '2850', size: '2.85 × 0.73 × 2.28 m', w: 2.85, d: 0.73, h: 2.28, weight: 800, carton: '2.93 × 0.78 × 2.46 m', gross: 900, price: 4500 },
-      { model: '3500', size: '3.50 × 0.73 × 2.28 m', w: 3.5, d: 0.73, h: 2.28, weight: 900, carton: '3.58 × 0.78 × 2.46 m', gross: 1030, price: 5500 }
+      { model: '2250', size: '2.25 × 0.73 × 2.28 m', w: 2.25, d: 0.73, h: 2.28, weight: 650, carton: '2.33 × 0.78 × 2.46 m', gross: 760, priceCNY: 28000 },
+      { model: '2850', size: '2.85 × 0.73 × 2.28 m', w: 2.85, d: 0.73, h: 2.28, weight: 800, carton: '2.93 × 0.78 × 2.46 m', gross: 900, priceCNY: 31000 },
+      { model: '3500', size: '3.50 × 0.73 × 2.28 m', w: 3.5, d: 0.73, h: 2.28, weight: 900, carton: '3.58 × 0.78 × 2.46 m', gross: 1030, priceCNY: 37000 }
     ]
   },
   {
@@ -89,7 +90,7 @@ export const rangeFamilies: RangeFamily[] = [
     tagZh: '收合高度 1.16 m',
     tagEn: '1.16 m closed height',
     image: '/images/catalogue/family-7.webp',
-    from: 2600,
+    fromCNY: 20000,
     descZh: '收合高度降到 1.16 m，运输更扁、装柜更密，展开后仍是同样的操作高度。',
     descEn:
       'The foldable family drops the closed height to 1.16 m. It travels flatter and loads denser, then opens to the same working height.',
@@ -100,8 +101,8 @@ export const rangeFamilies: RangeFamily[] = [
       '2850 adds sink, induction, fridge and audio'
     ],
     models: [
-      { model: '2250', size: '2.24 × 0.73 × 1.16 m', w: 2.24, d: 0.73, h: 1.16, weight: 530, carton: '2.28 × 0.77 × 1.25 m', gross: 600, price: 2600 },
-      { model: '2850', size: '2.85 × 0.73 × 1.16 m', w: 2.85, d: 0.73, h: 1.16, weight: 700, carton: '2.90 × 0.77 × 1.25 m', gross: 780, price: 3450 }
+      { model: '2250', size: '2.24 × 0.73 × 1.16 m', w: 2.24, d: 0.73, h: 1.16, weight: 530, carton: '2.28 × 0.77 × 1.25 m', gross: 600, priceCNY: 20000 },
+      { model: '2850', size: '2.85 × 0.73 × 1.16 m', w: 2.85, d: 0.73, h: 1.16, weight: 700, carton: '2.90 × 0.77 × 1.25 m', gross: 780, priceCNY: 25000 }
     ]
   },
   {
@@ -112,7 +113,7 @@ export const rangeFamilies: RangeFamily[] = [
     tagZh: '开放框架 · 2.85 m',
     tagEn: 'Open pergola · 2.85 m',
     image: '/images/catalogue/family-13.webp',
-    from: 3450,
+    fromCNY: 25000,
     descZh: '开放框架配平顶，没有封闭顶篷与升降结构，适合有顶庭院与避风露台。',
     descEn:
       'An open pergola over a counter run. No enclosed roof and no lift, so the kitchen stays open on both sides — for covered patios and sheltered terraces.',
@@ -123,7 +124,7 @@ export const rangeFamilies: RangeFamily[] = [
       'No hood, wall units or audio'
     ],
     models: [
-      { model: '2850', size: '2.85 × 0.91 × 2.37 m', w: 2.85, d: 0.91, h: 2.37, weight: 600, carton: '2.93 × 1.12 × 2.47 m', gross: 700, price: 3450 }
+      { model: '2850', size: '2.85 × 0.91 × 2.37 m', w: 2.85, d: 0.91, h: 2.37, weight: 600, carton: '2.93 × 1.12 × 2.47 m', gross: 700, priceCNY: 25000 }
     ]
   }
 ];

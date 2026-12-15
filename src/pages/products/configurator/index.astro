@@ -4,6 +4,7 @@ import { CFG } from '../../../data/configurator';
 import { CFG_I18N } from '../../../data/configurator-i18n';
 import { rangeFamilies } from '../../../data/range';
 import { breadcrumb, localized } from '../../../lib/schema';
+import { pricePair, FX_NOTE_ZH, FX_NOTE_EN } from '../../../lib/price';
 import '../../../styles/product-tools.css';
 import '../../../styles/configurator.css';
 import '../../../styles/crate-viewer.css';
@@ -14,7 +15,7 @@ const familyOf = (id: string) => FAMILIES.find((f) => f.id === id) ?? FAMILIES[0
 const rangeOf = (id: string) => rangeFamilies.find((f) => f.id === id);
 const familyTagEn = (id: string) => rangeOf(id)?.tagEn ?? '';
 const styleEn = (style: string) => CFG_I18N.styles[style as keyof typeof CFG_I18N.styles]?.en ?? style;
-const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const cfgPrice = (cny: number) => pricePair(cny);
 const dims = (m: (typeof MODELS)[number]) =>
   `${m.dims.w.toFixed(2)} × ${m.dims.d.toFixed(2)} × ${m.dims.h.toFixed(2)} m`;
 ---
@@ -24,8 +25,8 @@ const dims = (m: (typeof MODELS)[number]) =>
   current="/products/configurator/"
   titleZh="在线配置｜ZERUI 户外厨房"
   titleEn="Configurator | ZERUI Outdoor Kitchens"
-  descZh="选择 ZERUI 户外厨房的系列、宽度与配置，实时查看美元出厂价，并导出 A4 配置单图片。"
-  descEn="Choose a ZERUI outdoor kitchen series, width and options, see the factory price in USD live, and export an A4 configuration sheet."
+  descZh="选择 ZERUI 户外厨房的系列、宽度与配置，实时查看参考价，并导出 A4 配置单图片。"
+  descEn="Choose a ZERUI outdoor kitchen series, width and options, see an indicative price live, and export an A4 configuration sheet."
   schema={localized((lang) => [
     // 总价随配置实时变化，页面没有可静态标注的价格；按约定只标面包屑，
     // 不编造价格区间，也不把动态总价写成 Offer。
@@ -47,8 +48,8 @@ const dims = (m: (typeof MODELS)[number]) =>
         </div>
         <div class="tool-head-row">
           <h1 data-en="Build your unit">在线配置</h1>
-          <p data-en="Choose a series and width, add upgrades and extras, see the factory price in USD live, and export an A4 configuration sheet.">
-            选系列与宽度，勾选升级和加配，实时查看美元出厂价，并导出 A4 配置单图片。
+          <p data-en="Choose a series and width, add upgrades and extras, see an indicative price live, and export an A4 configuration sheet.">
+            选系列与宽度，勾选升级和加配，实时查看参考价，并导出 A4 配置单图片。
           </p>
         </div>
         <nav class="prod-subnav" aria-label="Product sections">
@@ -107,7 +108,7 @@ const dims = (m: (typeof MODELS)[number]) =>
                     <span class="cfg-model-width">{m.width}<em>mm</em></span>
                     <span class="cfg-model-style" data-en={styleEn(m.style)}>{m.style}</span>
                     <span class="cfg-model-dims">{dims(m)}</span>
-                    <span class="cfg-model-price">USD {money(m.price)}</span>
+                    <span class="cfg-model-price" data-en={cfgPrice(m.priceCNY).en}>{cfgPrice(m.priceCNY).zh}</span>
                   </button>
                 ))}
               </div>
@@ -224,8 +225,11 @@ const dims = (m: (typeof MODELS)[number]) =>
 
               <div class="cfg-total-wrap">
                 <span class="cfg-total-label" data-en="Total">产品总价</span>
-                <strong class="cfg-total" id="cfgTotal" aria-live="polite">{money(initial.price)}</strong>
-                <span class="cfg-total-note" data-en="Factory price in USD · tax, freight and installation excluded">美元出厂价 · 不含税费、运费与安装</span>
+                <strong class="cfg-total" id="cfgTotal" aria-live="polite">{cfgPrice(initial.priceCNY).zh}</strong>
+                <span class="cfg-total-note" data-en="Indicative total · tax, freight and installation excluded">
+                  参考总价 · 不含税费、运费与安装
+                </span>
+                <span class="cfg-total-note cfg-fx" data-en={FX_NOTE_EN}>{FX_NOTE_ZH}</span>
               </div>
 
               <dl class="cfg-breakdown" id="cfgBreakdown"></dl>
@@ -248,8 +252,8 @@ const dims = (m: (typeof MODELS)[number]) =>
               <p class="cfg-fine" data-en="Exports an A4 portrait PNG, ready to print, save or share.">
                 导出为 A4 竖版 PNG，可直接打印、保存或转发。
               </p>
-              <p class="cfg-fine" data-en="Base prices follow the 2026 product catalogue in USD; option and countertop pricing is confirmed on order.">
-                基础价以 2026 产品目录美元价为准；选装与台面价格以最终确认为准。
+              <p class="cfg-fine" data-en={`${FX_NOTE_EN} Countertop pricing is confirmed on order.`}>
+                {FX_NOTE_ZH}台面价格以最终确认为准。
               </p>
             </div>
           </aside>
@@ -258,7 +262,7 @@ const dims = (m: (typeof MODELS)[number]) =>
         <div class="cfg-sticky">
           <div class="cfg-sticky-price">
             <span data-en="Total">总价</span>
-            <strong id="cfgStickyTotal">{money(initial.price)}</strong>
+            <strong id="cfgStickyTotal" data-en={cfgPrice(initial.priceCNY).en}>{cfgPrice(initial.priceCNY).zh}</strong>
           </div>
           <button class="btn btn-solid" type="button" data-wa="quote" data-en="Request a quote">询价</button>
         </div>

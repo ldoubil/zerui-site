@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { rangeFamilies, containers, packModel } from '../../../data/range';
 import { configModels, featureDefs } from '../../../data/config';
 import { imgProps } from '../../../lib/image-src';
+import { pricePair, cnyToUsd, FX_NOTE_ZH, FX_NOTE_EN } from '../../../lib/price';
 import {
   ORIGIN,
   ORGANIZATION_ID,
@@ -14,7 +15,7 @@ import {
 } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 
-const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
+const catPrice = (cny: number) => pricePair(cny);
 const count40 = (m: { w: number; d: number; h: number }) => packModel(m, containers[0]).count;
 
 const CHIP_ORDER = ['actuator', 'wallCabinet', 'induction', 'hood', 'audio', 'fridge', 'liftingEyes'] as const;
@@ -57,8 +58,8 @@ const catalogueSchema = (lang: Lang) => {
           offers: {
             '@type': 'Offer',
             url: abs('/products/configurator/', lang),
-            price: model.price,
-            priceCurrency: 'USD',
+            price: isZh ? model.priceCNY : cnyToUsd(model.priceCNY),
+            priceCurrency: isZh ? 'CNY' : 'USD',
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
           },
@@ -76,8 +77,8 @@ const catalogueSchema = (lang: Lang) => {
     url,
     name: isZh ? '完整目录 2026' : 'Full catalogue 2026',
     description: isZh
-      ? '四大系列、九款型号的尺寸、重量、装柜数与标准配置，价格以美元计。'
-      : 'Nine models with dimensions, weights, container counts and standard configuration, priced in USD.',
+      ? '四大系列、九款型号的尺寸、重量、装柜数与标准配置，价格以人民币计（英文页按汇率折算美元）。'
+      : 'Nine models with dimensions, weights, container counts and standard configuration, priced in CNY with USD converted at the current rate.',
     inLanguage: isZh ? 'zh-CN' : 'en',
     isPartOf: { '@id': WEBSITE_ID },
     publisher: { '@id': ORGANIZATION_ID },
@@ -151,8 +152,8 @@ const catalogueSchema = (lang: Lang) => {
                 <span class="prod-no">FAMILY {f.no}</span>
                 <h2 data-en={f.nameEn}>{f.nameZh}</h2>
                 <p class="cat-tag" data-en={f.tagEn}>{f.tagZh}</p>
-                <span class="cat-from">
-                  {money(f.from)} <span data-en="from">起</span>
+                <span class="cat-from" data-en={`${catPrice(f.fromCNY).en} from`}>
+                  {catPrice(f.fromCNY).zh} <span>起</span>
                 </span>
                 <div>
                   <a class="fam-pick cat-config" href={`/products/configurator/?family=${f.id}`} data-en="Configure this family →">
@@ -167,7 +168,7 @@ const catalogueSchema = (lang: Lang) => {
                 <article class="cat-model">
                   <div class="cat-model-top">
                     <h3>{m.model}</h3>
-                    <span class="cat-price">{money(m.price)}</span>
+                    <span class="cat-price" data-en={catPrice(m.priceCNY).en}>{catPrice(m.priceCNY).zh}</span>
                   </div>
                   <div class="cat-specs">
                     <span>{m.size}</span>
@@ -186,8 +187,8 @@ const catalogueSchema = (lang: Lang) => {
         ))
       }
 
-      <p class="specs-note" data-en="Prices are in USD and exclude tax and freight. Source: ZERUI Catalogue 2026.">
-        价格为 USD，不含税费与运费。数据来源：泽锐 2026 产品目录。
+      <p class="specs-note" data-en={`${FX_NOTE_EN} Tax and freight excluded; USD converted at 1 USD = 6.692 CNY.`}>
+        {FX_NOTE_ZH}不含税费与运费，美元按 1 USD = 6.692 CNY 折算。
       </p>
     </div>
   </section>

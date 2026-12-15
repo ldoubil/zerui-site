@@ -75,7 +75,7 @@ export const configModels: ConfigModel[] = [
     familyZh: '三代',
     familyEn: '3rd Gen',
     model: '2250',
-    include: [...base, 'actuator']
+    include: [...base, 'actuator', 'liftingEyes']
   },
   {
     id: 'gen3-2850',
@@ -83,7 +83,7 @@ export const configModels: ConfigModel[] = [
     familyZh: '三代',
     familyEn: '3rd Gen',
     model: '2850',
-    include: [...base, 'actuator', 'wallCabinet', 'induction']
+    include: [...base, 'actuator', 'liftingEyes', 'wallCabinet', 'induction']
   },
   {
     id: 'gen3-3500',
@@ -91,7 +91,7 @@ export const configModels: ConfigModel[] = [
     familyZh: '三代',
     familyEn: '3rd Gen',
     model: '3500',
-    include: [...base, 'actuator', 'wallCabinet', 'induction']
+    include: [...base, 'actuator', 'liftingEyes', 'wallCabinet', 'induction']
   },
   {
     id: 'fold-2250',
