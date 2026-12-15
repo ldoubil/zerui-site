@@ -167,7 +167,7 @@ export const CFG = {
         },
         {
           "name": "操作台面",
-          "spec": "304不锈钢台面/岩板台面",
+          "spec": "304不锈钢台面",
           "cat": "基础",
           "on": true
         },
@@ -176,12 +176,6 @@ export const CFG = {
           "spec": "✓",
           "cat": "基础",
           "on": true
-        },
-        {
-          "name": "吊柜",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
         },
         {
           "name": "橱柜",
@@ -215,7 +209,7 @@ export const CFG = {
         },
         {
           "name": "插座",
-          "spec": "轨道插座/普通插座",
+          "spec": "滑动轨道插座/普通插座",
           "cat": "电器",
           "on": true
         },
@@ -230,7 +224,7 @@ export const CFG = {
           "spec": "✓",
           "cat": "电器",
           "on": true
-        },,
+        },
         {
           "name": "油烟机",
           "spec": "✓",
@@ -408,6 +402,12 @@ export const CFG = {
           "on": true
         },
         {
+          "name": "嵌入式电磁炉",
+          "spec": "嵌入式单头电磁炉",
+          "cat": "电器",
+          "on": true
+        },,
+        {
           "name": "油烟机",
           "spec": "✓",
           "cat": "电器",
@@ -426,13 +426,7 @@ export const CFG = {
           "priceCNY": null,
           "state": "standard",
           "status": "included"
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "priceCNY": 300,
-          "state": "available",
-          "status": "available"
-        },
+        },,
         {
           "name": "地锅",
           "priceCNY": 2000,
@@ -532,7 +526,7 @@ export const CFG = {
         },
         {
           "name": "操作台面",
-          "spec": "304不锈钢台面/石英石台面",
+          "spec": "304不锈钢台面",
           "cat": "基础",
           "on": true
         },
@@ -580,7 +574,7 @@ export const CFG = {
         },
         {
           "name": "插座",
-          "spec": "轨道插座/普通插座",
+          "spec": "滑动轨道插座/普通插座",
           "cat": "电器",
           "on": true
         },
@@ -596,6 +590,12 @@ export const CFG = {
           "cat": "电器",
           "on": true
         },
+        {
+          "name": "嵌入式电磁炉",
+          "spec": "嵌入式单头电磁炉",
+          "cat": "电器",
+          "on": true
+        },,
         {
           "name": "油烟机",
           "spec": "✓",
@@ -615,13 +615,7 @@ export const CFG = {
           "priceCNY": null,
           "state": "standard",
           "status": "included"
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "priceCNY": 300,
-          "state": "available",
-          "status": "available"
-        },
+        },,
         {
           "name": "地锅",
           "priceCNY": 2000,
@@ -731,12 +725,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "吊柜",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
           "name": "橱柜",
           "spec": "✓",
           "cat": "基础",
@@ -783,7 +771,7 @@ export const CFG = {
           "spec": "✓",
           "cat": "电器",
           "on": true
-        },,
+        },
         {
           "name": "油烟机",
           "spec": "✓",
@@ -961,6 +949,12 @@ export const CFG = {
           "on": true
         },
         {
+          "name": "嵌入式电磁炉",
+          "spec": "嵌入式单头电磁炉",
+          "cat": "电器",
+          "on": true
+        },,
+        {
           "name": "油烟机",
           "spec": "✓",
           "cat": "电器",
@@ -979,13 +973,7 @@ export const CFG = {
           "priceCNY": null,
           "state": "standard",
           "status": "included"
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "priceCNY": 300,
-          "state": "available",
-          "status": "available"
-        },
+        },,
         {
           "name": "地锅",
           "priceCNY": 2000,
@@ -1149,6 +1137,12 @@ export const CFG = {
           "on": true
         },
         {
+          "name": "嵌入式电磁炉",
+          "spec": "嵌入式单头电磁炉",
+          "cat": "电器",
+          "on": true
+        },,
+        {
           "name": "油烟机",
           "spec": "✓",
           "cat": "电器",
@@ -1167,13 +1161,7 @@ export const CFG = {
           "priceCNY": null,
           "state": "standard",
           "status": "included"
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "priceCNY": 300,
-          "state": "available",
-          "status": "available"
-        },
+        },,
         {
           "name": "地锅",
           "priceCNY": 2000,
@@ -1218,94 +1206,10 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "豪华氛围照明系统",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
-          "name": "户外防水设计",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
-          "name": "厨房专用配电箱",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
-          "name": "内部水路集成",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
-          "name": "灯光调理架",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "铝合金置物架",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "镜面开关",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
-          "name": "筒灯照明",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "地柜插座预留",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
           "name": "操作台面",
-          "spec": "304不锈钢台面/石英石台面",
+          "spec": "304不锈钢台面",
           "cat": "基础",
           "on": true
-        },
-        {
-          "name": "水槽",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
-          "name": "吊柜",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "橱柜",
-          "spec": "✓",
-          "cat": "基础",
-          "on": true
-        },
-        {
-          "name": "吊装环",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "支撑腿",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
         },
         {
           "name": "万向轮",
@@ -1318,30 +1222,6 @@ export const CFG = {
           "spec": "可视烤炉（默认四头）",
           "cat": "电器",
           "on": true
-        },
-        {
-          "name": "插座",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
-        },
-        {
-          "name": "音响",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
-        },
-        {
-          "name": "小冰箱",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
-        },,
-        {
-          "name": "油烟机",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
         }
       ],
       "extras": [
@@ -1395,7 +1275,7 @@ export const CFG = {
         },
         {
           "name": "豪华氛围照明系统",
-          "spec": "顶部边缘氛围灯",
+          "spec": "普通照明+顶部氛围灯",
           "cat": "基础",
           "on": true
         },
@@ -1418,28 +1298,10 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "灯光调理架",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "铝合金置物架",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
           "name": "镜面开关",
           "spec": "✓",
           "cat": "基础",
           "on": true
-        },
-        {
-          "name": "筒灯照明",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
         },
         {
           "name": "地柜插座预留",
@@ -1460,22 +1322,10 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "吊柜",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
           "name": "橱柜",
           "spec": "✓",
           "cat": "基础",
           "on": true
-        },
-        {
-          "name": "吊装环",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
         },
         {
           "name": "支撑腿",
@@ -1514,11 +1364,11 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "油烟机",
-          "spec": "— 本型号不含",
+          "name": "嵌入式电磁炉",
+          "spec": "嵌入式单头电磁炉",
           "cat": "电器",
-          "on": false
-        }
+          "on": true
+        },
       ],
       "extras": [
         {
@@ -1532,13 +1382,7 @@ export const CFG = {
           "priceCNY": null,
           "state": "available",
           "status": "available",
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "priceCNY": 300,
-          "state": "available",
-          "status": "available"
-        },
+        },,
         {
           "name": "地锅",
           "priceCNY": 2000,
@@ -1606,18 +1450,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "灯光调理架",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "铝合金置物架",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
           "name": "镜面开关",
           "spec": "✓",
           "cat": "基础",
@@ -1648,34 +1480,10 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "吊柜",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
           "name": "橱柜",
           "spec": "✓",
           "cat": "基础",
           "on": true
-        },
-        {
-          "name": "吊装环",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "支撑腿",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
-        },
-        {
-          "name": "万向轮",
-          "spec": "— 本型号不含",
-          "cat": "基础",
-          "on": false
         },
         {
           "name": "烧烤炉",
@@ -1690,23 +1498,17 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "音响",
-          "spec": "— 本型号不含",
-          "cat": "电器",
-          "on": false
-        },
-        {
           "name": "小冰箱",
           "spec": "✓",
           "cat": "电器",
           "on": true
         },
         {
-          "name": "油烟机",
-          "spec": "— 本型号不含",
+          "name": "嵌入式电磁炉",
+          "spec": "嵌入式单头电磁炉",
           "cat": "电器",
-          "on": false
-        }
+          "on": true
+        },
       ],
       "extras": [
         {
@@ -1720,13 +1522,7 @@ export const CFG = {
           "priceCNY": null,
           "state": "available",
           "status": "available",
-        },
-        {
-          "name": "嵌入式电磁炉",
-          "priceCNY": 300,
-          "state": "available",
-          "status": "available"
-        },
+        },,
         {
           "name": "地锅",
           "priceCNY": 2000,
