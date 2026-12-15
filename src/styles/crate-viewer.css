@@ -66,7 +66,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: var(--brass-light);
+  color: var(--brass);
   pointer-events: none;
 }
 
@@ -95,7 +95,7 @@
   background: rgba(10, 13, 18, 0.82);
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--brass-light);
+  color: var(--brass);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -121,13 +121,13 @@
 
 .cfg-crate-views button:hover {
   border-color: rgba(217, 181, 126, 0.45);
-  color: var(--brass-light);
+  color: var(--brass);
 }
 
 .cfg-crate-views button.is-on {
   border-color: rgba(217, 181, 126, 0.6);
   background: rgba(217, 181, 126, 0.08);
-  color: var(--brass-light);
+  color: var(--brass);
 }
 
 @media (max-width: 760px) {

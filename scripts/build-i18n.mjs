@@ -73,6 +73,11 @@ const SOURCE_FILES = {
   '/news/how-to-become-outdoor-kitchen-dealer/': 'src/pages/news/[slug].astro',
   '/privacy/': 'src/pages/privacy/index.astro',
   '/products/': 'src/pages/products/index.astro',
+  '/products/catalogue/': 'src/pages/products/catalogue/index.astro',
+  '/products/compare/': 'src/pages/products/compare/index.astro',
+  '/products/configuration/': 'src/pages/products/configuration/index.astro',
+  '/products/configurator/': 'src/pages/products/configurator/index.astro',
+  '/products/loading/': 'src/pages/products/loading/index.astro',
   '/case-studies/': 'src/pages/case-studies/index.astro',
   '/resources/': 'src/pages/resources/index.astro',
   '/resources/compliance/': 'src/pages/resources/compliance/index.astro',
@@ -377,7 +382,53 @@ const SHARED_FILES = [
   'src/components/Header.astro',
   'src/components/Footer.astro',
   'src/styles/global.css',
+  'src/data/image-manifest.json',
 ];
+
+/**
+ * 每个路由的真实内容依赖：页面文件 + 该页读取的数据/样式。
+ * sitemap 的 lastmod 取这些文件里最新的提交时间，估不准就不输出。
+ */
+const DATA_DEPS = {
+  news: ['src/data/news.ts'],
+  range: ['src/data/range.ts'],
+  config: ['src/data/config.ts', 'src/data/configurator.ts', 'src/data/configurator-i18n.ts'],
+  pods: ['src/data/pods.ts'],
+  faq: ['src/data/faq.ts'],
+  site: ['src/data/site.ts'],
+};
+
+function depsFor(route) {
+  const files = [
+    SOURCE_FILES[route] ?? `src/pages${route}index.astro`,
+    ...SHARED_FILES,
+    ...DATA_DEPS.site,
+  ];
+  if (route.startsWith('/news')) files.push(...DATA_DEPS.news);
+  if (route.startsWith('/product/')) files.push(...DATA_DEPS.pods, ...DATA_DEPS.range);
+  if (route.startsWith('/products')) files.push(...DATA_DEPS.range);
+  if (route === '/' || route === '/faq/') files.push(...DATA_DEPS.faq);
+  if (
+    route === '/' ||
+    /^\/products\/(catalogue|compare|configuration|configurator|loading)\//.test(route)
+  ) {
+    files.push(...DATA_DEPS.config);
+  }
+  const unique = [...new Set(files.filter(Boolean))];
+  return unique.filter((file) => fs.existsSync(path.join(ROOT, file)));
+}
+
+// 工作区里改过但还没提交的文件，提交时间不能代表当前内容
+let dirtyFiles = new Set();
+try {
+  const porcelain = execFileSync('git', ['status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' });
+  dirtyFiles = new Set(
+    porcelain
+      .split('\n')
+      .map((line) => line.slice(3).trim())
+      .filter(Boolean)
+  );
+} catch {}
 
 const fileTimes = new Map();
 
@@ -396,10 +447,26 @@ function gitTime(file) {
   return time;
 }
 
+/**
+ * 返回该页的 lastmod：取依赖文件里最新的时间。
+ * 已提交文件用 git 提交时间；工作区里改过但未提交的用文件 mtime。
+ * 两者都拿不到的页面不输出 lastmod，避免给出编造的时间。
+ */
 function lastmodFor(route) {
-  const files = [SOURCE_FILES[route], ...SHARED_FILES].filter(Boolean);
-  const times = files.map(gitTime).filter(Boolean).sort();
-  return times.length ? times[times.length - 1] : BUILD_TIME;
+  const files = depsFor(route);
+  if (!files.length) return '';
+  const times = [];
+  for (const file of files) {
+    if (dirtyFiles.has(file)) {
+      try {
+        times.push(fs.statSync(path.join(ROOT, file)).mtime.toISOString());
+      } catch {}
+      continue;
+    }
+    const time = gitTime(file);
+    if (time) times.push(time);
+  }
+  return times.length ? times.sort()[times.length - 1] : '';
 }
 
 const DEFAULT_OG = `${ORIGIN}/og-image.png`;
@@ -458,10 +525,15 @@ async function prepareOgImages(pages) {
     const meta = await sharp(source).metadata();
     const scale = OG_SIZE.width / meta.width;
     if (scale > OG_MAX_UPSCALE) {
-      console.warn(
-        `og: ${page.route} 源图仅 ${meta.width}×${meta.height}，需放大 ${scale.toFixed(2)}×（上限 ${OG_MAX_UPSCALE}×），回退默认图`
+      // 窄图/竖图无法直接裁成 1200×630：改成「模糊铺底 + 原图完整居中」的横版卡片，
+      // 避免这些页面全部回退到默认图。
+      const card = await ogCard(source);
+      const file = path.join(OG_DIR, ogFileName(page.route));
+      fs.writeFileSync(file, card);
+      out.set(page.route, { url: `/og/${path.basename(file)}`, type: 'image/jpeg', width: OG_SIZE.width, height: OG_SIZE.height });
+      console.log(
+        `og: ${page.route} ${meta.width}×${meta.height} → 卡片（需放大 ${scale.toFixed(2)}×）`
       );
-      out.set(page.route, DEFAULT_OG_META);
       continue;
     }
 
@@ -492,6 +564,32 @@ async function prepareOgImages(pages) {
   return out;
 }
 
+/**
+ * 窄图/竖图专用横版卡片：同图模糊铺满 1200×630，前景放完整缩略图并居中。
+ * 用于源图宽度不足、直接裁切需要放大的路由（新闻竖图、产品线稿等）。
+ */
+async function ogCard(source) {
+  const backdrop = await sharp(source)
+    .resize(OG_SIZE.width, OG_SIZE.height, { fit: 'cover', position: 'centre' })
+    .blur(36)
+    .modulate({ brightness: 0.5, saturation: 0.8 })
+    .toBuffer();
+  const foreground = await sharp(source)
+    .resize({ width: OG_SIZE.width - 120, height: OG_SIZE.height - 120, fit: 'inside' })
+    .toBuffer();
+  const fg = await sharp(foreground).metadata();
+  return sharp(backdrop)
+    .composite([
+      {
+        input: foreground,
+        left: Math.round((OG_SIZE.width - fg.width) / 2),
+        top: Math.round((OG_SIZE.height - fg.height) / 2),
+      },
+    ])
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+}
+
 function applyOgImage(html, og) {
   const url = abs(og.url);
   return html
@@ -518,7 +616,8 @@ function buildSitemap(routes, images) {
         : '';
     for (const loc of [enUrl, zhUrl]) {
       entries.push(
-        `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lm}</lastmod>\n` +
+        `  <url>\n    <loc>${loc}</loc>\n` +
+          (lm ? `    <lastmod>${lm}</lastmod>\n` : '') +
           imageTag +
           `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${zhUrl}"/>\n` +
           `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>\n` +

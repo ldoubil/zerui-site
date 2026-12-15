@@ -289,6 +289,12 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
     }
 
     // ---------- 排柜：剩余空间 + 自动插空 ----------
+    // 纯计算集中在这里：既可在主线程直接调用，也可整段字符串化后放进 Worker。
+    function packingModule() {
+    var GAP = 0.04;
+    var EPS = 1e-6;
+    var STRATEGIES = ['compact', 'floor', 'front', 'width', 'height'];
+
     function volumeOf(m) { return m.w * m.d * m.h; }
 
     function orientations(m, container) {
@@ -359,8 +365,6 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       }
       return spaces;
     }
-
-    var STRATEGIES = ['compact', 'floor', 'front', 'width', 'height'];
 
     function candidateScore(space, waste, m, o, strategy) {
       if (strategy === 'floor') return [space.y0, waste, space.x0];
@@ -576,30 +580,79 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       return best;
     }
 
+    return { bestPack: bestPack };
+    }
+
+    var pack = packingModule();
+
     var result = null;
 
-    function refresh() {
-      var container = currentContainer();
-      var entries = selected();
+    // 排柜在工作线程里跑（beep 一次也就几毫秒，不阻塞输入）；
+    // Worker 不可用时退回主线程计算。
+    var packWorker = null;
+    try {
+      var workerSrc =
+        'var pack = (' + packingModule.toString() + ')();\n' +
+        'self.onmessage = function (e) {\n' +
+        '  var d = e.data;\n' +
+        '  self.postMessage({ id: d.id, result: pack.bestPack(d.container, d.entries) });\n' +
+        '};\n';
+      packWorker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' })));
+    } catch (err) {
+      packWorker = null;
+    }
+
+    var packRequestId = 0;
+    var packResolve = null;
+    if (packWorker) {
+      packWorker.onmessage = function (e) {
+        if (!packResolve || e.data.id !== packRequestId) return;
+        var done = packResolve;
+        packResolve = null;
+        done(e.data.result);
+      };
+    }
+
+    function computePlan(container, entries, cb) {
+      if (!packWorker) {
+        cb(pack.bestPack(container, entries));
+        return;
+      }
+      packRequestId++;
+      packResolve = cb;
+      packWorker.postMessage({ id: packRequestId, container: container, entries: entries });
+    }
+
+    // 连续点加减/输入时合并成一次计算：一帧之后再等 90ms 没有新操作才开始算
+    var refreshTimer = 0;
+    function scheduleRefresh() {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function () {
+        refreshTimer = 0;
+        refresh();
+      }, 90);
+    }
+
+    function paint(container, entries, plan) {
+      result = plan;
       var requested = entries.reduce(function (s, e) { return s + e.qty; }, 0);
-      result = bestPack(container, entries);
 
       var missing = [];
       entries.forEach(function (e) {
-        var got = result.loaded[e.model.id] || 0;
+        var got = plan.loaded[e.model.id] || 0;
         var miss = e.qty - got;
         if (miss > 0) missing.push({ model: e.model, qty: miss });
       });
-      result.missing = missing;
+      plan.missing = missing;
 
-      countEl.textContent = result.total + '/' + requested;
+      countEl.textContent = plan.total + '/' + requested;
       var vol = 0;
-      result.placed.forEach(function (p) { vol += p.w * p.h * p.d; });
+      plan.placed.forEach(function (p) { vol += p.w * p.h * p.d; });
       fillEl.textContent = Math.round((vol / (container.L * container.W * container.H)) * 100) + '%';
-      rowsEl.textContent = result.usedLength.toFixed(2) + ' m';
+      rowsEl.textContent = plan.usedLength.toFixed(2) + ' m';
       var kinds = 0;
       data.models.forEach(function (m) {
-        var loaded = result.loaded[m.id] || 0;
+        var loaded = plan.loaded[m.id] || 0;
         if (loaded > 0) kinds++;
         var qty = entries.filter(function (e) { return e.model.id === m.id; })[0];
         var want = qty ? qty.qty : 0;
@@ -614,7 +667,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       });
       kindsEl.textContent = kinds;
       mixTotal.textContent = requested + ' unit' + (requested === 1 ? '' : 's');
-      badge.textContent = container.id + ' · ' + result.total + ' / ' + requested + ' units';
+      badge.textContent = container.id + ' · ' + plan.total + ' / ' + requested + ' units';
 
       if (missing.length) {
         outsideEl.textContent = (isEn ? 'Outside container · ' : '柜外 · ') +
@@ -625,6 +678,15 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       } else {
         outsideEl.hidden = true;
       }
+      if (rebuild) rebuild();
+    }
+
+    function refresh() {
+      var container = currentContainer();
+      var entries = selected();
+      computePlan(container, entries, function (plan) {
+        paint(container, entries, plan);
+      });
     }
 
     mixList.addEventListener('click', function (e) {
@@ -633,20 +695,21 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       var input = btn.parentNode.querySelector('input');
       var v = Math.max(0, Math.min(99, (parseInt(input.value || '0', 10) || 0) + parseInt(btn.dataset.step, 10)));
       input.value = v;
-      refresh();
-      if (rebuild) rebuild();
+      scheduleRefresh();
     });
     mixList.addEventListener('change', function (e) {
       if (e.target.tagName !== 'INPUT') return;
-      refresh();
-      if (rebuild) rebuild();
+      scheduleRefresh();
     });
     contSel.addEventListener('change', function () {
-      refresh();
-      if (rebuild) rebuild();
+      scheduleRefresh();
     });
 
-    refresh();
+    (function firstPaint() {
+      var container = currentContainer();
+      var entries = selected();
+      paint(container, entries, pack.bestPack(container, entries));
+    })();
 
     try {
       var THREE = await import('three');
@@ -696,15 +759,42 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       var playing = false;
       var dims = null;
 
+      // 几何体与材质按尺寸/系列缓存复用，重建时只摘掉节点，不再销毁
+      var geoCache = {};
+      var matCache = {};
+      var outsideMatCache = {};
+      var shellCache = {};
+      var edgeMat = new THREE.LineBasicMaterial({ color: 0xe2b87d, transparent: true, opacity: 0.32 });
+
       function clearGroup(g) {
-        while (g.children.length) {
-          var ch = g.children.pop();
-          if (ch.geometry) ch.geometry.dispose();
-          if (ch.material) {
-            if (Array.isArray(ch.material)) ch.material.forEach(function (m) { m.dispose(); });
-            else ch.material.dispose();
-          }
+        while (g.children.length) g.children.pop();
+      }
+
+      function cachedBox(w, h, d) {
+        var key = w + '|' + h + '|' + d;
+        if (!geoCache[key]) {
+          geoCache[key] = {
+            geo: new THREE.BoxGeometry(w, h, d),
+            edges: new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)),
+          };
         }
+        return geoCache[key];
+      }
+
+      function unitMaterial(familyId, shade) {
+        var key = familyId + '|' + shade;
+        if (!matCache[key]) {
+          var color = new THREE.Color(COLORS[familyId] || 0x9aa3b2);
+          if (shade) color.multiplyScalar(0.86);
+          matCache[key] = new THREE.MeshStandardMaterial({
+            color: color,
+            metalness: 0.25,
+            roughness: 0.62,
+            transparent: true,
+            opacity: 0.96,
+          });
+        }
+        return matCache[key];
       }
 
       var DIM_COLOR = 0xe2b87d;
@@ -830,14 +920,17 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         clearGroup(outsideG);
         playing = false;
 
-        var box = new THREE.BoxGeometry(container.L, container.H, container.W);
-        var edges = new THREE.LineSegments(
-          new THREE.EdgesGeometry(box),
-          new THREE.LineBasicMaterial({ color: 0xe2b87d, transparent: true, opacity: 0.42 })
-        );
-        edges.position.y = container.H / 2;
-        shell.add(edges);
-        box.dispose();
+        if (!shellCache[container.id]) {
+          var box = new THREE.BoxGeometry(container.L, container.H, container.W);
+          var edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(box),
+            new THREE.LineBasicMaterial({ color: 0xe2b87d, transparent: true, opacity: 0.42 })
+          );
+          edges.position.y = container.H / 2;
+          box.dispose();
+          shellCache[container.id] = { edges: edges, floor: null, grid: null };
+        }
+        shell.add(shellCache[container.id].edges);
 
         // 未装下的型号：柜外陈列（每种最多两台，总数封顶）
         var outList = [];
@@ -874,48 +967,32 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         var spanX = rightX - minX + 1.2;
         var centerX = (minX - 1.2 + rightX) / 2;
 
-        var floor = new THREE.Mesh(
-          new THREE.PlaneGeometry(spanX + 2, container.W + 3),
-          new THREE.MeshStandardMaterial({ color: 0x0e1319, roughness: 1, metalness: 0 })
-        );
-        floor.rotation.x = -Math.PI / 2;
-        floor.position.set(centerX, 0.001, 0);
-        shell.add(floor);
+        var shellParts = shellCache[container.id];
+        if (!shellParts.floor) {
+          shellParts.floor = new THREE.Mesh(
+            new THREE.PlaneGeometry(spanX + 2, container.W + 3),
+            new THREE.MeshStandardMaterial({ color: 0x0e1319, roughness: 1, metalness: 0 })
+          );
+          shellParts.floor.rotation.x = -Math.PI / 2;
+          shellParts.floor.position.set(centerX, 0.001, 0);
+          shellParts.grid = new THREE.GridHelper(Math.max(spanX, container.W) + 2, 20, 0x2a3038, 0x1b2028);
+          shellParts.grid.position.set(centerX, 0.012, 0);
+        }
+        shell.add(shellParts.floor);
+        shell.add(shellParts.grid);
 
-        var grid = new THREE.GridHelper(Math.max(spanX, container.W) + 2, 20, 0x2a3038, 0x1b2028);
-        grid.position.set(centerX, 0.012, 0);
-        shell.add(grid);
-
-        var edgeMat = new THREE.LineBasicMaterial({ color: 0xe2b87d, transparent: true, opacity: 0.32 });
-        var geos = {};
         var now = performance.now();
 
         p.placed.forEach(function (pos, i) {
-          var key = pos.w + '|' + pos.h + '|' + pos.d;
-          if (!geos[key]) {
-            geos[key] = {
-              geo: new THREE.BoxGeometry(pos.w, pos.h, pos.d),
-              edges: new THREE.EdgesGeometry(new THREE.BoxGeometry(pos.w, pos.h, pos.d))
-            };
-          }
-          var base = COLORS[pos.familyId] || 0x9aa3b2;
-          var color = new THREE.Color(base);
-          if (pos.y > pos.h + 0.01) color.multiplyScalar(0.86);
-          var mat = new THREE.MeshStandardMaterial({
-            color: color,
-            metalness: 0.25,
-            roughness: 0.62,
-            transparent: true,
-            opacity: 0.96
-          });
-          var mesh = new THREE.Mesh(geos[key].geo, mat);
+          var geos = cachedBox(pos.w, pos.h, pos.d);
+          var mat = unitMaterial(pos.familyId, pos.y > pos.h + 0.01);
+          var mesh = new THREE.Mesh(geos.geo, mat);
           mesh.position.set(pos.x - container.L / 2, pos.y, pos.z);
           mesh.userData.targetY = pos.y;
           mesh.userData.t0 = now + i * 18;
           mesh.userData.startY = pos.y + 2.4;
           mesh.position.y = mesh.userData.startY;
-          mesh.material.opacity = 0.05;
-          mesh.add(new THREE.LineSegments(geos[key].edges, edgeMat));
+          mesh.add(new THREE.LineSegments(geos.edges, edgeMat));
           units.add(mesh);
         });
 
@@ -923,27 +1000,25 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         drawDims(container, p);
         dimsGroup.visible = dimsOn;
         playing = true;
+        wake();
       }
 
+      var outsideEdgeMat = new THREE.LineBasicMaterial({ color: 0xe0a08f, transparent: true, opacity: 0.72 });
+
       function addOutsideBox(m, x, y, z) {
-        var geo = new THREE.BoxGeometry(m.w, m.h, m.d);
-        var mesh = new THREE.Mesh(
-          geo,
-          new THREE.MeshStandardMaterial({
+        var geo = cachedBox(m.w, m.h, m.d);
+        if (!outsideMatCache[m.familyId]) {
+          outsideMatCache[m.familyId] = new THREE.MeshStandardMaterial({
             color: COLORS[m.familyId] || 0x9aa3b2,
             metalness: 0.15,
             roughness: 0.75,
             transparent: true,
             opacity: 0.22
-          })
-        );
+          });
+        }
+        var mesh = new THREE.Mesh(geo.geo, outsideMatCache[m.familyId]);
         mesh.position.set(x, y, z);
-        mesh.add(
-          new THREE.LineSegments(
-            new THREE.EdgesGeometry(geo),
-            new THREE.LineBasicMaterial({ color: 0xe0a08f, transparent: true, opacity: 0.72 })
-          )
-        );
+        mesh.add(new THREE.LineSegments(geo.edges, outsideEdgeMat));
         outsideG.add(mesh);
       }
 
@@ -958,6 +1033,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
           mesh.material.opacity = 0.05;
         });
         playing = true;
+        wake();
       });
 
       rotateBtn.addEventListener('click', function () {
@@ -990,8 +1066,13 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       new ResizeObserver(resize).observe(stage);
       resize();
 
+      // 画布不可见时停掉 rAF；静止 0.9s 后也停，交互/动画时再续
+      var rafId = 0;
+      var stageVisible = true;
+      var lastInteract = 0;
+
       function tick() {
-        requestAnimationFrame(tick);
+        rafId = 0;
         var now = performance.now();
         var done = true;
         if (playing) {
@@ -1008,8 +1089,34 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         controls.update();
         renderer.render(scene, camera);
         labelRenderer.render(scene, camera);
+        if (playing || now - lastInteract < 900) rafId = requestAnimationFrame(tick);
       }
-      tick();
+
+      function wake() {
+        if (!rafId && stageVisible) rafId = requestAnimationFrame(tick);
+      }
+
+      ['pointerdown', 'pointermove', 'wheel', 'touchstart'].forEach(function (type) {
+        stage.addEventListener(type, function () {
+          lastInteract = performance.now();
+          wake();
+        }, { passive: true });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(
+          function (entries) {
+            stageVisible = entries[0].isIntersecting;
+            if (stageVisible) wake();
+            else if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          },
+          { rootMargin: '160px' }
+        ).observe(stage);
+      }
+      wake();
     } catch (err) {
       fallback.style.display = 'flex';
       fallback.textContent = isEn

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { newsPosts } from '../../data/news';
+import { imgProps } from '../../lib/image-src';
 import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -55,6 +56,7 @@ const schema = localized((lang) => [
   titleEn="Company News & Updates | ZERUI"
   descZh="ZERUI 的生产进展、新款发布与出货记录：临沂工厂的实时动态，含舱体生产、装柜与安装现场。"
   descEn="Production updates, new models, shipment records and factory news from ZERUI — stainless steel outdoor kitchen pods made in Linyi, China."
+  ogImage={posts[0]?.image}
   schema={schema}
 >
   <PageHero
@@ -107,7 +109,7 @@ const schema = localized((lang) => [
               {post.image && (
                 <figure class="news-row-media">
                   <img
-                    src={post.image}
+                    {...imgProps(post.image, '(max-width: 760px) 92vw, 232px')}
                     alt={post.imageAltZh}
                     data-alt-en={post.imageAltEn}
                     loading="lazy"

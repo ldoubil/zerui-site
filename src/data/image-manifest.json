@@ -1,0 +1,217 @@
+{
+  "/news-barbecue-fire.jpg": {
+    "w": 1600,
+    "h": 736,
+    "variants": {
+      "360": "/images/news/news-barbecue-fire-360.webp",
+      "720": "/images/news/news-barbecue-fire-720.webp",
+      "1080": "/images/news/news-barbecue-fire-1080.webp"
+    }
+  },
+  "/news-barbecue-night.jpg": {
+    "w": 1600,
+    "h": 736,
+    "variants": {
+      "360": "/images/news/news-barbecue-night-360.webp",
+      "720": "/images/news/news-barbecue-night-720.webp",
+      "1080": "/images/news/news-barbecue-night-1080.webp"
+    }
+  },
+  "/news-barbecue-trio.jpg": {
+    "w": 1600,
+    "h": 736,
+    "variants": {
+      "360": "/images/news/news-barbecue-trio-360.webp",
+      "720": "/images/news/news-barbecue-trio-720.webp",
+      "1080": "/images/news/news-barbecue-trio-1080.webp"
+    }
+  },
+  "/news-copper-closed.jpg": {
+    "w": 1600,
+    "h": 736,
+    "variants": {
+      "360": "/images/news/news-copper-closed-360.webp",
+      "720": "/images/news/news-copper-closed-720.webp",
+      "1080": "/images/news/news-copper-closed-1080.webp"
+    }
+  },
+  "/news-copper-install.jpg": {
+    "w": 736,
+    "h": 1600,
+    "variants": {
+      "360": "/images/news/news-copper-install-360.webp",
+      "720": "/images/news/news-copper-install-720.webp"
+    }
+  },
+  "/news-copper-lift.jpg": {
+    "w": 883,
+    "h": 1843,
+    "variants": {
+      "360": "/images/news/news-copper-lift-360.webp",
+      "720": "/images/news/news-copper-lift-720.webp"
+    }
+  },
+  "/news-dealer-guide.jpg": {
+    "w": 1600,
+    "h": 736,
+    "variants": {
+      "360": "/images/news/news-dealer-guide-360.webp",
+      "720": "/images/news/news-dealer-guide-720.webp",
+      "1080": "/images/news/news-dealer-guide-1080.webp"
+    }
+  },
+  "/news-mirror-night.jpg": {
+    "w": 900,
+    "h": 1957,
+    "variants": {
+      "360": "/images/news/news-mirror-night-360.webp",
+      "720": "/images/news/news-mirror-night-720.webp"
+    }
+  },
+  "/news-obsidian-front.jpg": {
+    "w": 900,
+    "h": 1957,
+    "variants": {
+      "360": "/images/news/news-obsidian-front-360.webp",
+      "720": "/images/news/news-obsidian-front-720.webp"
+    }
+  },
+  "/news-obsidian-side.jpg": {
+    "w": 900,
+    "h": 1957,
+    "variants": {
+      "360": "/images/news/news-obsidian-side-360.webp",
+      "720": "/images/news/news-obsidian-side-720.webp"
+    }
+  },
+  "/news-winter-frost-yard.jpg": {
+    "w": 1100,
+    "h": 1941,
+    "variants": {
+      "360": "/images/news/news-winter-frost-yard-360.webp",
+      "720": "/images/news/news-winter-frost-yard-720.webp",
+      "1080": "/images/news/news-winter-frost-yard-1080.webp"
+    }
+  },
+  "/news-winter-packing-workshop.jpg": {
+    "w": 1600,
+    "h": 736,
+    "variants": {
+      "360": "/images/news/news-winter-packing-workshop-360.webp",
+      "720": "/images/news/news-winter-packing-workshop-720.webp",
+      "1080": "/images/news/news-winter-packing-workshop-1080.webp"
+    }
+  },
+  "/canopy-pod.jpg": {
+    "w": 1080,
+    "h": 1350,
+    "variants": {
+      "360": "/images/news/canopy-pod-360.webp",
+      "720": "/images/news/canopy-pod-720.webp",
+      "1080": "/images/news/canopy-pod-1080.webp"
+    }
+  },
+  "/stainless-steel-sheets.jpg": {
+    "w": 2000,
+    "h": 1250,
+    "variants": {
+      "360": "/images/news/stainless-steel-sheets-360.webp",
+      "720": "/images/news/stainless-steel-sheets-720.webp",
+      "1080": "/images/news/stainless-steel-sheets-1080.webp"
+    }
+  },
+  "/videos/poster-loading.webp": {
+    "w": 720,
+    "h": 1280,
+    "variants": {
+      "360": "/images/news/poster-loading-360.webp",
+      "720": "/images/news/poster-loading-720.webp"
+    }
+  },
+  "/videos/poster-packing.webp": {
+    "w": 720,
+    "h": 1280,
+    "variants": {
+      "360": "/images/news/poster-packing-360.webp",
+      "720": "/images/news/poster-packing-720.webp"
+    }
+  },
+  "/videos/poster-showroom.webp": {
+    "w": 720,
+    "h": 1280,
+    "variants": {
+      "360": "/images/news/poster-showroom-360.webp",
+      "720": "/images/news/poster-showroom-720.webp"
+    }
+  },
+  "/videos/poster-wiring.webp": {
+    "w": 720,
+    "h": 1280,
+    "variants": {
+      "360": "/images/news/poster-wiring-360.webp",
+      "720": "/images/news/poster-wiring-720.webp"
+    }
+  },
+  "/videos/poster-yard.webp": {
+    "w": 720,
+    "h": 1280,
+    "variants": {
+      "360": "/images/news/poster-yard-360.webp",
+      "720": "/images/news/poster-yard-720.webp"
+    }
+  },
+  "/images/catalogue/family-1.webp": {
+    "w": 1600,
+    "h": 1195,
+    "variants": {
+      "480": "/images/catalogue/family-1-480.webp",
+      "760": "/images/catalogue/family-1-760.webp",
+      "1200": "/images/catalogue/family-1-1200.webp"
+    }
+  },
+  "/images/catalogue/family-13.webp": {
+    "w": 1600,
+    "h": 1205,
+    "variants": {
+      "480": "/images/catalogue/family-13-480.webp",
+      "760": "/images/catalogue/family-13-760.webp",
+      "1200": "/images/catalogue/family-13-1200.webp"
+    }
+  },
+  "/images/catalogue/family-5.webp": {
+    "w": 1600,
+    "h": 1020,
+    "variants": {
+      "480": "/images/catalogue/family-5-480.webp",
+      "760": "/images/catalogue/family-5-760.webp",
+      "1200": "/images/catalogue/family-5-1200.webp"
+    }
+  },
+  "/images/catalogue/family-6.webp": {
+    "w": 1600,
+    "h": 1197,
+    "variants": {
+      "480": "/images/catalogue/family-6-480.webp",
+      "760": "/images/catalogue/family-6-760.webp",
+      "1200": "/images/catalogue/family-6-1200.webp"
+    }
+  },
+  "/images/catalogue/family-7.webp": {
+    "w": 1600,
+    "h": 1157,
+    "variants": {
+      "480": "/images/catalogue/family-7-480.webp",
+      "760": "/images/catalogue/family-7-760.webp",
+      "1200": "/images/catalogue/family-7-1200.webp"
+    }
+  },
+  "/images/catalogue/family-8.webp": {
+    "w": 1600,
+    "h": 1142,
+    "variants": {
+      "480": "/images/catalogue/family-8-480.webp",
+      "760": "/images/catalogue/family-8-760.webp",
+      "1200": "/images/catalogue/family-8-1200.webp"
+    }
+  }
+}

@@ -296,17 +296,27 @@ const compareData = rangeModels.map((m) => ({
       var root = new THREE.Group();
       scene.add(root);
 
-      function clear() {
-        while (root.children.length) {
-          var ch = root.children.pop();
-          ch.traverse(function (o) {
-            if (o.geometry) o.geometry.dispose();
-            if (o.material) {
-              if (Array.isArray(o.material)) o.material.forEach(function (m) { m.dispose(); });
-              else o.material.dispose();
-            }
-          });
+      // 几何体/材质按尺寸与角色缓存，切换型号时不再整组重建后销毁
+      var geoCache = {};
+      var boxCache = {};
+      var matCache = {};
+
+      function cachedGeo(w, h, d) {
+        var key = w + '|' + h + '|' + d;
+        if (!geoCache[key]) {
+          var box = new THREE.BoxGeometry(w, h, d);
+          geoCache[key] = { geo: box, edges: new THREE.EdgesGeometry(box) };
         }
+        return geoCache[key];
+      }
+
+      function cachedMaterial(key, make) {
+        if (!matCache[key]) matCache[key] = make();
+        return matCache[key];
+      }
+
+      function clear() {
+        while (root.children.length) root.children.pop();
       }
 
       var dims = null;
@@ -327,28 +337,28 @@ const compareData = rangeModels.map((m) => ({
       }
 
       function addUnit(m, x, color, opacity, edgeColor) {
-        var geo = new THREE.BoxGeometry(m.w, m.h, m.d);
-        var mesh = new THREE.Mesh(
-          geo,
-          new THREE.MeshStandardMaterial({
+        var geo = cachedGeo(m.w, m.h, m.d);
+        var role = color + '|' + opacity;
+        var mat = cachedMaterial(role, function () {
+          return new THREE.MeshStandardMaterial({
             color: color,
             metalness: 0.25,
             roughness: 0.55,
             transparent: opacity < 1,
             opacity: opacity
-          })
-        );
+          });
+        });
+        var edgeMat = cachedMaterial('edge|' + edgeColor, function () {
+          return new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity: 0.9 });
+        });
+        var mesh = new THREE.Mesh(geo.geo, mat);
         mesh.position.set(x, m.h / 2, 0);
-        mesh.add(
-          new THREE.LineSegments(
-            new THREE.EdgesGeometry(geo),
-            new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity: 0.9 })
-          )
-        );
+        mesh.add(new THREE.LineSegments(geo.edges, edgeMat));
         root.add(mesh);
       }
 
       function build() {
+        if (typeof wake === 'function') wake();
         clear();
         var a = find(selA.value) || data[0];
         var b = find(selB.value) || data[1];
@@ -363,17 +373,22 @@ const compareData = rangeModels.map((m) => ({
         addUnit(a, -spanX / 2 + a.w / 2, 0xe2b87d, 0.9, 0xf2d6a8);
         addUnit(b, spanX / 2 - b.w / 2, 0xb9c6d6, 0.34, 0xe6edf5);
 
-        var floor = new THREE.Mesh(
-          new THREE.PlaneGeometry(spanX * 1.5, maxD * 6),
-          new THREE.MeshStandardMaterial({ color: 0x0e1319, roughness: 1, metalness: 0 })
-        );
-        floor.rotation.x = -Math.PI / 2;
-        floor.position.y = 0.001;
-        root.add(floor);
-
-        var grid = new THREE.GridHelper(Math.max(spanX, maxD * 5), 14, 0x2a3038, 0x1b2028);
-        grid.position.y = 0.01;
-        root.add(grid);
+        var floorKey = spanX.toFixed(2) + '|' + maxD.toFixed(2);
+        if (!boxCache[floorKey]) {
+          var floor = new THREE.Mesh(
+            new THREE.PlaneGeometry(spanX * 1.5, maxD * 6),
+            cachedMaterial('floor', function () {
+              return new THREE.MeshStandardMaterial({ color: 0x0e1319, roughness: 1, metalness: 0 });
+            })
+          );
+          floor.rotation.x = -Math.PI / 2;
+          floor.position.y = 0.001;
+          var grid = new THREE.GridHelper(Math.max(spanX, maxD * 5), 14, 0x2a3038, 0x1b2028);
+          grid.position.y = 0.01;
+          boxCache[floorKey] = { floor: floor, grid: grid };
+        }
+        root.add(boxCache[floorKey].floor);
+        root.add(boxCache[floorKey].grid);
 
         frame(spanX, maxD * 2.4, maxH);
       }
@@ -386,6 +401,7 @@ const compareData = rangeModels.map((m) => ({
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         if (dims) frame(dims.x, dims.z, dims.y);
+        wake();
       }
       new ResizeObserver(resize).observe(stage);
 
@@ -395,12 +411,43 @@ const compareData = rangeModels.map((m) => ({
       build();
       resize();
 
+      // 画布离开视口就停掉 rAF；静止 0.9s 后也停，交互时再续
+      var rafId = 0;
+      var stageVisible = true;
+      var lastInteract = 0;
+
       function tick() {
-        requestAnimationFrame(tick);
+        rafId = 0;
         controls.update();
         renderer.render(scene, camera);
+        if (performance.now() - lastInteract < 900) rafId = requestAnimationFrame(tick);
       }
-      tick();
+
+      function wake() {
+        if (!rafId && stageVisible) rafId = requestAnimationFrame(tick);
+      }
+
+      ['pointerdown', 'pointermove', 'wheel', 'touchstart'].forEach(function (type) {
+        stage.addEventListener(type, function () {
+          lastInteract = performance.now();
+          wake();
+        }, { passive: true });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(
+          function (entries) {
+            stageVisible = entries[0].isIntersecting;
+            if (stageVisible) wake();
+            else if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          },
+          { rootMargin: '160px' }
+        ).observe(stage);
+      }
+      wake();
     } catch (err) {
       setView('2d');
       viewBtns.forEach(function (b) {

@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { newsPosts } from '../../data/news';
+import { imgProps } from '../../lib/image-src';
 import { article, breadcrumb, localized } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -119,7 +120,7 @@ const schema = localized((lang) => [
             post.image && (
               <figure class="article-figure article-figure--hero">
                 <img
-                  src={post.image}
+                  {...imgProps(post.image, '(max-width: 900px) 92vw, 720px')}
                   alt={post.imageAltZh}
                   data-alt-en={post.imageAltEn}
                   loading="eager"
@@ -163,7 +164,7 @@ const schema = localized((lang) => [
                 {post.gallery.map((item) => (
                   <figure class="article-figure">
                     <img
-                      src={item.src}
+                      {...imgProps(item.src, '(max-width: 760px) 92vw, 340px')}
                       alt={item.altZh}
                       data-alt-en={item.altEn}
                       loading="lazy"
@@ -207,7 +208,7 @@ const schema = localized((lang) => [
                 <div class="related-media">
                   {item.image && (
                     <img
-                      src={item.image}
+                      {...imgProps(item.image, '(max-width: 760px) 92vw, 300px')}
                       alt={item.imageAltZh}
                       data-alt-en={item.imageAltEn}
                       loading="lazy"

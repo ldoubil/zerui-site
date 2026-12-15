@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import InquiryCard from '../components/InquiryCard.astro';
 import { getHeroSources } from '../lib/hero-images';
 import { images } from '../lib/images';
+import { imgProps } from '../lib/image-src';
 import { faqGroups } from '../data/faq';
 import { rangeFamilies } from '../data/range';
 import { newsPosts } from '../data/news';
@@ -99,6 +100,7 @@ const coreFaq = faqGroups[0].items;
       type: 'image/avif',
     },
   ]}
+  ogImage={images.heroNight.src}
   schema={localized((lang) => [faqPage(lang, '/', coreFaq)])}
 >
   <Hero />
@@ -149,7 +151,7 @@ const coreFaq = faqGroups[0].items;
             <a class="showcase-card" href={item.href}>
               <div class="showcase-media">
                 <img
-                  src={item.image}
+                  {...imgProps(item.image, '(max-width: 760px) 92vw, 560px')}
                   alt={item.alt}
                   data-alt-en={item.altEn}
                   loading="lazy"
@@ -353,7 +355,7 @@ const coreFaq = faqGroups[0].items;
                 post.image && (
                   <img
                     class="principle-thumb"
-                    src={post.image}
+                    {...imgProps(post.image, '(max-width: 760px) 92vw, 380px')}
                     alt={post.imageAltZh}
                     data-alt-en={post.imageAltEn}
                     loading="lazy"

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { rangeFamilies } from '../../data/range';
+import { imgProps } from '../../lib/image-src';
 import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 import '../../styles/product-tools.css';
 
@@ -14,6 +15,7 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
   titleEn="Outdoor Kitchen Pods & Prefab Kitchens | ZERUI"
   descZh="户外厨房舱与预制户外厨房：四大系列、九款工厂型号，不锈钢结构、集成烹饪台与可升降顶篷。"
   descEn="Outdoor kitchen pods and prefab outdoor kitchens: four families and nine factory models in stainless steel, with lift-up canopies and integrated cooking."
+  ogImage="/images/catalogue/family-6.webp"
   schema={localized((lang) => [
     // 概览页只给出系列入口；「起价」是系列起步价，不对应单一型号，因此不标 offers / price
     collectionPage(lang, {
@@ -56,7 +58,7 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
       </div>
       <figure class="prod-hero-media">
         <img
-          src="/images/catalogue/family-6.webp"
+          {...imgProps('/images/catalogue/family-6.webp', '(max-width: 900px) 92vw, 620px')}
           alt="泽锐三代户外厨房舱，顶篷升起"
           data-alt-en="ZERUI 3rd generation outdoor kitchen pod with canopy raised"
           loading="eager"
@@ -79,7 +81,7 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
             <article class="fam" data-family={f.id}>
               <div class="fam-media">
                 <img
-                  src={f.image}
+                  {...imgProps(f.image, '(max-width: 760px) 92vw, 560px')}
                   alt={`${f.nameZh}户外厨房`}
                   data-alt-en={`ZERUI ${f.nameEn} outdoor kitchen`}
                   loading="lazy"
