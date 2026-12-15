@@ -115,18 +115,19 @@
     });
   }
 
-  /* 首页悬浮导航：离开 Hero 后变实底 */
-  var overlayHeader = document.getElementById('site-header');
-  if (overlayHeader && overlayHeader.classList.contains('site-header--overlay')) {
-    var hero = document.querySelector('.hero');
+  /* 悬浮导航：离开 Hero（内页一开始滚动）后变实底 */
+  var siteHeader = document.getElementById('site-header');
+  if (siteHeader) {
+    var overlayHeader = siteHeader.classList.contains('site-header--overlay');
+    var hero = overlayHeader ? document.querySelector('.hero') : null;
     var ticking = false;
 
     var updateHeader = function () {
       ticking = false;
       var threshold = hero
-        ? Math.max(hero.offsetHeight - overlayHeader.offsetHeight - 12, 80)
-        : 90;
-      overlayHeader.classList.toggle('is-scrolled', window.scrollY > threshold);
+        ? Math.max(hero.offsetHeight - siteHeader.offsetHeight - 12, 80)
+        : 8;
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > threshold);
     };
 
     window.addEventListener(

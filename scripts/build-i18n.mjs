@@ -303,6 +303,17 @@ function render(html, route, lang, ogMap = new Map()) {
     if (link) link.setAttribute('href', href);
   }
 
+  // 旧路径跳转页（Astro redirect）：目标按当前语言重写，canonical 指向目标页
+  const refresh = root.querySelector('meta[http-equiv="refresh"]');
+  if (refresh) {
+    const target = (refresh.getAttribute('content') || '').replace(/^.*url=/i, '').trim();
+    if (target.startsWith('/')) {
+      const next = rewriteHref(target, lang);
+      refresh.setAttribute('content', `0; url=${next}`);
+      if (canonical) canonical.setAttribute('href', abs(next.split('#')[0]));
+    }
+  }
+
   // 站内链接指向当前语言版本
   for (const a of root.querySelectorAll('a[href]')) {
     const href = a.getAttribute('href');

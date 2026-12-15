@@ -8,7 +8,11 @@
 export const ROUTE_MAP = Object.freeze({});
 
 function normalize(path) {
-  return path.endsWith('/') ? path : `${path}/`;
+  // 只规范化 pathname，query / hash 原样保留（否则 ?family=gen3 会被补成 gen3/）
+  const cut = path.search(/[?#]/);
+  const pathname = cut === -1 ? path : path.slice(0, cut);
+  const suffix = cut === -1 ? '' : path.slice(cut);
+  return `${pathname.endsWith('/') ? pathname : `${pathname}/`}${suffix}`;
 }
 
 /** 源路由（中文页面）→ 英文路径 */

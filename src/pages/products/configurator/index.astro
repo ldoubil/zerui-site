@@ -255,7 +255,13 @@ const dims = (m: (typeof MODELS)[number]) =>
           </div>
           <button class="cfg-modal-close" id="cfgModalClose" type="button" aria-label="关闭" data-en="Close">关闭</button>
         </header>
-        <div class="cfg-sheet-scroll">
+        <div
+          class="cfg-sheet-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="配置单预览"
+          data-aria-en="Configuration sheet preview"
+        >
           <img class="cfg-sheet-img" id="cfgSheetImg" alt="Configuration sheet" />
         </div>
         <footer class="cfg-modal-foot">

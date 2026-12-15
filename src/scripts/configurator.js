@@ -877,6 +877,15 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
     return canvas;
   }
 
+  const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function focusables() {
+    return Array.prototype.filter.call(el.modal.querySelectorAll(FOCUSABLE), function (node) {
+      return node.offsetWidth > 0 || node.offsetHeight > 0 || node === document.activeElement;
+    });
+  }
+
   async function openModal() {
     lastFocus = document.activeElement;
     el.modal.hidden = false;
@@ -996,7 +1005,25 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
   });
   el.download.addEventListener('click', downloadSheet);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !el.modal.hidden) closeModal();
+    if (el.modal.hidden) return;
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    // 弹层内焦点循环，避免 Tab 到背景内容
+    if (e.key !== 'Tab') return;
+    const list = focusables();
+    if (!list.length) return;
+    const first = list[0];
+    const last = list[list.length - 1];
+    const inside = el.modal.contains(document.activeElement);
+    if (e.shiftKey && (!inside || document.activeElement === first)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   function syncLabels() {

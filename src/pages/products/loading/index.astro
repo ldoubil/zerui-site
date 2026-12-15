@@ -99,10 +99,10 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
           <div class="mix-list" id="mixList"></div>
 
           <div class="load-stats">
-            <div><b id="loadCount">—</b><span>已装 / 需求 / Units</span></div>
-            <div><b id="loadFill">—</b><span>容积利用率 / Fill</span></div>
-            <div><b id="loadRows">—</b><span>占用长度 / Used</span></div>
-            <div><b id="loadKinds">—</b><span>使用型号 / Models</span></div>
+            <div><b id="loadCount">—</b><span data-en="Loaded / requested · Units">已装 / 需求 / Units</span></div>
+            <div><b id="loadFill">—</b><span data-en="Volume fill">容积利用率 / Fill</span></div>
+            <div><b id="loadRows">—</b><span data-en="Length used">占用长度 / Used</span></div>
+            <div><b id="loadKinds">—</b><span data-en="Models used">使用型号 / Models</span></div>
           </div>
 
           <div class="load-actions">
@@ -140,7 +140,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
               rangeModels.map((m) => (
                 <tr>
                   <td><b>{m.model}</b></td>
-                  <td>{m.family.nameZh}</td>
+                  <td data-en={m.family.nameEn}>{m.family.nameZh}</td>
                   <td class="load-num" data-en={`${count40(m)} units`}>{count40(m)} 台</td>
                   <td class="load-num" data-en={`${count20(m)} units`}>{count20(m)} 台</td>
                 </tr>
@@ -246,7 +246,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
     data.containers.forEach(function (c) {
       var o = document.createElement('option');
       o.value = c.id;
-      o.textContent = c.nameZh + ' · ' + c.nameEn;
+      o.textContent = isEn ? c.nameEn : c.nameZh + ' · ' + c.nameEn;
       contSel.appendChild(o);
     });
     contSel.value = '40HQ';
@@ -254,16 +254,20 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
     // 组合行
     var rows = {};
     data.models.forEach(function (m) {
+      var name = isEn ? (m.labelEn || m.label) : m.label;
       var row = document.createElement('div');
       row.className = 'mix-row';
       row.dataset.id = m.id;
       row.innerHTML =
         '<i class="mix-dot" style="background:#' + COLORS[m.familyId].toString(16).padStart(6, '0') + '"></i>' +
-        '<span class="mix-name">' + (isEn ? (m.labelEn || m.label) : m.label) + '<em class="mix-stat"></em></span>' +
+        '<span class="mix-name">' + name + '<em class="mix-stat"></em></span>' +
         '<span class="mix-qty">' +
-        '<button type="button" data-step="-1" aria-label="minus">−</button>' +
-        '<input type="number" min="0" max="99" step="1" value="' + (DEFAULTS[m.id] || 0) + '">' +
-        '<button type="button" data-step="1" aria-label="plus">+</button>' +
+        '<button type="button" data-step="-1" aria-label="' +
+        (isEn ? 'Decrease ' + name + ' quantity' : '减少数量：' + name) + '">−</button>' +
+        '<input type="number" min="0" max="99" step="1" value="' + (DEFAULTS[m.id] || 0) +
+        '" aria-label="' + (isEn ? name + ' quantity' : name + ' 数量') + '">' +
+        '<button type="button" data-step="1" aria-label="' +
+        (isEn ? 'Increase ' + name + ' quantity' : '增加数量：' + name) + '">+</button>' +
         '</span>';
       mixList.appendChild(row);
       rows[m.id] = row;
@@ -613,8 +617,10 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       badge.textContent = container.id + ' · ' + result.total + ' / ' + requested + ' units';
 
       if (missing.length) {
-        outsideEl.textContent =
-          '柜外 · ' + missing.map(function (o) { return o.model.label + ' ×' + o.qty; }).join(' / ');
+        outsideEl.textContent = (isEn ? 'Outside container · ' : '柜外 · ') +
+          missing.map(function (o) {
+            return (isEn ? (o.model.labelEn || o.model.label) : o.model.label) + ' ×' + o.qty;
+          }).join(' / ');
         outsideEl.hidden = false;
       } else {
         outsideEl.hidden = true;
@@ -1006,7 +1012,9 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       tick();
     } catch (err) {
       fallback.style.display = 'flex';
-      fallback.textContent = '当前浏览器无法显示 3D，请查看下方装柜速查表。';
+      fallback.textContent = isEn
+        ? 'This browser cannot show the 3D preview. Use the loading table below.'
+        : '当前浏览器无法显示 3D，请查看下方装柜速查表。';
     }
   })();
 </script>

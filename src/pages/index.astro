@@ -24,7 +24,7 @@ function newsDateZh(iso: string) {
 
 const latestNews = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
-const { desktopAvif, mobileAvif } = await getHeroSources();
+const { avif } = await getHeroSources();
 
 // 首页商品列表与 /products/ 共用 range.ts，改型号只改一处
 const showcase = rangeFamilies.map((family) => ({
@@ -66,7 +66,7 @@ const partners = [
     descEn: 'Plan the kitchen around the site, available utilities and required installation conditions.',
     linkZh: '项目解决方案',
     linkEn: 'Project solutions',
-    href: '/custom/#projects',
+    href: '/custom/#dealer',
   },
   {
     no: '03',
@@ -93,18 +93,10 @@ const coreFaq = faqGroups[0].items;
   descEn="Outdoor kitchen pod manufacturer in China: prefab stainless steel pods, modular systems, grills and cabinets for dealers and contractors."
   preload={[
     {
-      href: desktopAvif.src,
-      srcset: desktopAvif.srcSet.attribute,
+      href: avif.src,
+      srcset: avif.srcSet.attribute,
       sizes: '100vw',
       type: 'image/avif',
-      media: '(min-width: 901px)',
-    },
-    {
-      href: mobileAvif.src,
-      srcset: mobileAvif.srcSet.attribute,
-      sizes: '100vw',
-      type: 'image/avif',
-      media: '(max-width: 900px)',
     },
   ]}
   schema={localized((lang) => [faqPage(lang, '/', coreFaq)])}
