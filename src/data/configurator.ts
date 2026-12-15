@@ -257,12 +257,6 @@ export const CFG = {
           "state": "available",
           "status": "available-range",
         },
-        {
-          "name": "星空顶",
-          "priceCNY": 1300,
-          "state": "available",
-          "status": "available",
-        }
       ],
     },
     {
@@ -414,12 +408,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "嵌入式电磁炉",
-          "spec": "✓",
-          "cat": "电器",
-          "on": true
-        },
-        {
           "name": "油烟机",
           "spec": "✓",
           "cat": "电器",
@@ -442,8 +430,8 @@ export const CFG = {
         {
           "name": "嵌入式电磁炉",
           "priceCNY": 300,
-          "state": "standard",
-          "status": "included"
+          "state": "available",
+          "status": "available"
         },
         {
           "name": "地锅",
@@ -609,12 +597,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "嵌入式电磁炉",
-          "spec": "✓",
-          "cat": "电器",
-          "on": true
-        },
-        {
           "name": "油烟机",
           "spec": "✓",
           "cat": "电器",
@@ -637,8 +619,8 @@ export const CFG = {
         {
           "name": "嵌入式电磁炉",
           "priceCNY": 300,
-          "state": "standard",
-          "status": "included"
+          "state": "available",
+          "status": "available"
         },
         {
           "name": "地锅",
@@ -828,12 +810,6 @@ export const CFG = {
           "state": "available",
           "status": "available-range",
         },
-        {
-          "name": "星空顶",
-          "priceCNY": 1300,
-          "state": "available",
-          "status": "available",
-        }
       ],
     },
     {
@@ -985,12 +961,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "嵌入式电磁炉",
-          "spec": "✓",
-          "cat": "电器",
-          "on": true
-        },
-        {
           "name": "油烟机",
           "spec": "✓",
           "cat": "电器",
@@ -1013,8 +983,8 @@ export const CFG = {
         {
           "name": "嵌入式电磁炉",
           "priceCNY": 300,
-          "state": "standard",
-          "status": "included"
+          "state": "available",
+          "status": "available"
         },
         {
           "name": "地锅",
@@ -1179,12 +1149,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "嵌入式电磁炉",
-          "spec": "✓",
-          "cat": "电器",
-          "on": true
-        },
-        {
           "name": "油烟机",
           "spec": "✓",
           "cat": "电器",
@@ -1207,8 +1171,8 @@ export const CFG = {
         {
           "name": "嵌入式电磁炉",
           "priceCNY": 300,
-          "state": "standard",
-          "status": "included"
+          "state": "available",
+          "status": "available"
         },
         {
           "name": "地锅",
@@ -1399,12 +1363,6 @@ export const CFG = {
           "state": "available",
           "status": "available-range",
         },
-        {
-          "name": "星空顶",
-          "priceCNY": 1300,
-          "state": "confirm",
-          "status": "confirm"
-        }
       ],
     },
     {
@@ -1556,12 +1514,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "嵌入式电磁炉",
-          "spec": "✓",
-          "cat": "电器",
-          "on": true
-        },
-        {
           "name": "油烟机",
           "spec": "— 本型号不含",
           "cat": "电器",
@@ -1584,8 +1536,8 @@ export const CFG = {
         {
           "name": "嵌入式电磁炉",
           "priceCNY": 300,
-          "state": "standard",
-          "status": "included"
+          "state": "available",
+          "status": "available"
         },
         {
           "name": "地锅",
@@ -1596,8 +1548,8 @@ export const CFG = {
         {
           "name": "星空顶",
           "priceCNY": 1500,
-          "state": "confirm",
-          "status": "confirm"
+          "state": "available",
+          "status": "available"
         }
       ],
     },
@@ -1750,12 +1702,6 @@ export const CFG = {
           "on": true
         },
         {
-          "name": "嵌入式电磁炉",
-          "spec": "✓",
-          "cat": "电器",
-          "on": true
-        },
-        {
           "name": "油烟机",
           "spec": "— 本型号不含",
           "cat": "电器",
@@ -1778,8 +1724,8 @@ export const CFG = {
         {
           "name": "嵌入式电磁炉",
           "priceCNY": 300,
-          "state": "standard",
-          "status": "included"
+          "state": "available",
+          "status": "available"
         },
         {
           "name": "地锅",
@@ -1790,8 +1736,8 @@ export const CFG = {
         {
           "name": "星空顶",
           "priceCNY": 1500,
-          "state": "confirm",
-          "status": "confirm"
+          "state": "available",
+          "status": "available"
         }
       ],
     }
