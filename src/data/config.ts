@@ -131,8 +131,8 @@ export const configModels: ConfigModel[] = [
 ];
 
 export const configFamilies = [
-  { id: 'gen2', zh: '二代', en: '2nd Gen' },
-  { id: 'gen3', zh: '三代', en: '3rd Gen' },
+  { id: 'gen2', zh: '二代', en: '2nd Generation' },
+  { id: 'gen3', zh: '三代', en: '3rd Generation' },
   { id: 'fold', zh: '折叠款', en: 'Foldable' },
   { id: 'simple', zh: '简版', en: 'Simple' }
 ];

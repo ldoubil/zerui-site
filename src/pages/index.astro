@@ -11,17 +11,6 @@ import { rangeFamilies } from '../data/range';
 import { newsPosts } from '../data/news';
 import { faqPage, localized } from '../lib/schema';
 
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-function newsDateEn(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${MONTHS_EN[m - 1]} ${d}, ${y}`;
-}
-
-function newsDateZh(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${y} 年 ${m} 月 ${d} 日`;
-}
 
 const latestNews = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
@@ -347,32 +336,39 @@ const coreFaq = faqGroups[0].items;
         </div>
         <a class="section-link" href="/news/" data-en="All news">全部动态</a>
       </div>
-      <div class="principles">
+      <div class="news-rows news-rows--compact">
         {
-          latestNews.map((post) => (
-            <div class="principle">
-              {
-                post.image && (
-                  <img
-                    class="principle-thumb"
-                    {...imgProps(post.image, '(max-width: 760px) 92vw, 380px')}
-                    alt={post.imageAltZh}
-                    data-alt-en={post.imageAltEn}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )
-              }
-              <span class="step-no" data-en={newsDateEn(post.date)}>
-                {newsDateZh(post.date)}
-              </span>
-              <h3 data-en={post.titleEn}>{post.titleZh}</h3>
-              <p data-en={post.summaryEn}>{post.summaryZh}</p>
-              <a class="principle-link" href={`/news/${post.slug}/`} data-en="Read more">
-                阅读全文
+          latestNews.map((post) => {
+            const [year, month, day] = post.date.split('-');
+            return (
+              <a class="news-row" href={`/news/${post.slug}/`}>
+                <div class="news-date">
+                  <b>{day}</b>
+                  <span data-en={`${year}.${month}`}>
+                    {year}.{month}
+                  </span>
+                </div>
+                <div class="news-row-body">
+                  <p class="news-row-meta">
+                    <span class="news-tag" data-en={post.tagEn}>{post.tagZh}</span>
+                  </p>
+                  <h3 class="news-row-title" data-en={post.titleEn}>{post.titleZh}</h3>
+                  <p class="news-row-summary" data-en={post.summaryEn}>{post.summaryZh}</p>
+                </div>
+                {post.image && (
+                  <figure class="news-row-media">
+                    <img
+                      {...imgProps(post.image, '(max-width: 920px) 0px, 132px')}
+                      alt={post.imageAltZh}
+                      data-alt-en={post.imageAltEn}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                )}
               </a>
-            </div>
-          ))
+            );
+          })
         }
       </div>
     </div>

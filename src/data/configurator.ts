@@ -70,7 +70,7 @@ export const CFG = {
     },
     {
       "id": "simple",
-      "name": "简约款",
+      "name": "简版",
       "en": "SIMPLE",
       "tag": "开放框架 · 平顶",
       "image": "./assets/img/simple.webp",
@@ -1670,8 +1670,8 @@ export const CFG = {
       "family": "simple",
       "width": 2850,
       "style": "露台款",
-      "name": "简约款 2850",
-      "fullName": "简约款 2850 · 露台款",
+      "name": "简版 2850",
+      "fullName": "简版 2850 · 露台款",
       "price": 3450,
       "actuator": "no-lift",
       "dims": {
@@ -2029,3 +2029,14 @@ export const CFG = {
     }
   }
 } as const;
+
+/* 系列中英文名与副标题以 src/data/range.ts 为唯一来源：
+   本文件的 FAMILIES 只保留配置器特有的宽度/配置数据，名称在加载时覆盖。 */
+import { rangeFamilies } from './range';
+for (const family of CFG.FAMILIES) {
+  const source = rangeFamilies.find((item) => item.id === family.id);
+  if (!source) continue;
+  family.name = source.nameZh;
+  family.en = source.nameEn;
+  family.tag = source.tagZh;
+}

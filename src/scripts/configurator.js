@@ -29,6 +29,7 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
     summaryModel: $('cfgSummaryModel'),
     summaryDims: $('cfgSummaryDims'),
     total: $('cfgTotal'),
+    stickyTotal: $('cfgStickyTotal'),
     breakdown: $('cfgBreakdown'),
     exportBtn: $('cfgExport'),
     modal: $('cfgModal'),
@@ -468,6 +469,7 @@ import { cartonSize, mountCrateViewer } from './crate-viewer.js';
     el.summaryModel.textContent = fullName(m);
     el.summaryDims.textContent = dimsText(m);
     el.total.textContent = money(total);
+    if (el.stickyTotal) el.stickyTotal.textContent = money(total);
 
     const rows = [];
     rows.push(`<div><span>${esc(L(ui.base))}</span><span>${money(m.price)}</span></div>`);

@@ -487,3 +487,21 @@ export const pods: Pod[] = [
     related: ['obsidian', 'lumiere', 'copper-studio'],
   },
 ];
+
+/** 系列 → 型号页：只放尺寸/结构与 range.ts 对得上的（gen3 2850 → Lumière，gen3 3500 → Chef Edition） */
+export const podFamilies: Record<string, string[]> = {
+  gen2: [],
+  gen3: ['lumiere', 'chef-edition'],
+  fold: [],
+  simple: [],
+};
+
+/** 品类 → 相关型号页：分类页底部的「相关型号」入口，可互换配置 */
+export const podCategories: Record<string, string[]> = {
+  islands: ['obsidian', 'lumiere', 'chef-edition'],
+  modular: ['mirror-edition', 'copper-studio', 'obsidian'],
+  grills: ['chef-edition', 'copper-studio', 'obsidian'],
+  cabinets: ['copper-studio', 'mirror-edition', 'lumiere'],
+};
+
+export const podBySlug = (slug: string) => pods.find((pod) => pod.slug === slug);

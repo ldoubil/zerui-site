@@ -327,8 +327,8 @@ function render(html, route, lang, ogMap = new Map()) {
   }
 
   // 语言切换（放在链接重写之后，避免被再次改写）
-  const toggle = root.querySelector('#lang-toggle');
-  if (toggle) {
+  for (const toggle of [root.querySelector('#lang-toggle'), root.querySelector('#nav-lang')]) {
+    if (!toggle) continue;
     if (isEn) {
       toggle.setAttribute('href', zhRoute);
       toggle.setAttribute('hreflang', 'zh-CN');
@@ -763,6 +763,7 @@ for (const page of pages) {
 
   const text = en.html
     .replace(/<a class="lang-btn"[\s\S]*?<\/a>/g, ' ')
+    .replace(/<a[^>]*id="nav-lang"[\s\S]*?<\/a>/g, ' ')
     .replace(/<script[\s\S]*?<\/script>/g, ' ')
     .replace(/<style[\s\S]*?<\/style>/g, ' ')
     .replace(/<[^>]+>/g, ' ');
@@ -785,7 +786,9 @@ for (const page of pages) {
   }
 }
 
-const sitemapRoutes = routes.filter((route) => !redirectRoutes.has(route));
+// 占位内容页（thin content）暂不进 sitemap：案例页待真实素材补齐后再收录
+const THIN_ROUTES = new Set(['/case-studies/']);
+const sitemapRoutes = routes.filter((route) => !redirectRoutes.has(route) && !THIN_ROUTES.has(route));
 fs.writeFileSync(path.join(DIST, 'sitemap-0.xml'), buildSitemap(sitemapRoutes, images));
 fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'), buildIndex());
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildIndex());

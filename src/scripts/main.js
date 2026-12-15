@@ -68,23 +68,52 @@
 
   /* 移动端菜单 */
   if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () {
-      var open = body.classList.toggle('nav-open');
+    var scrim = document.getElementById('nav-scrim');
+    var MENU_LABEL = {
+      open: { zh: '打开菜单', en: 'Open menu' },
+      close: { zh: '关闭菜单', en: 'Close menu' },
+    };
+
+    var setMenu = function (open, restoreFocus) {
+      body.classList.toggle('nav-open', open);
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', (open ? MENU_LABEL.close : MENU_LABEL.open)[lang]);
+      if (scrim) scrim.hidden = !open;
+      if (!open && restoreFocus) menuBtn.focus();
+    };
+
+    menuBtn.addEventListener('click', function () {
+      setMenu(!body.classList.contains('nav-open'));
     });
+
+    if (scrim) {
+      scrim.addEventListener('click', function () {
+        setMenu(false, true);
+      });
+    }
 
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        body.classList.remove('nav-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
+        if (link.closest('.nav-foot')) return;
+        setMenu(false);
       });
     });
 
     document.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape') return;
-      body.classList.remove('nav-open');
-      menuBtn.setAttribute('aria-expanded', 'false');
+      if (!body.classList.contains('nav-open')) return;
+      setMenu(false, true);
     });
+
+    // 面板贴着实际页头高度，避免 760 断点下与页头重叠
+    var siteHeaderEl = document.getElementById('site-header');
+    var syncHeaderHeight = function () {
+      if (siteHeaderEl) {
+        html.style.setProperty('--hdr-h', siteHeaderEl.offsetHeight + 'px');
+      }
+    };
+    window.addEventListener('resize', syncHeaderHeight, { passive: true });
+    syncHeaderHeight();
   }
 
   /* 获取报价：先弹窗给联系方式，而不是直接跳转 */

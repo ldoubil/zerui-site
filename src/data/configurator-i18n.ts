@@ -87,12 +87,6 @@ export const CFG_I18N = {
     dimCrateH: b('外箱高', 'Crate height'),
     shareNote: b('本配置单用于配置确认与初步报价，不构成合同要约。', 'This sheet records the selected configuration and an indicative price. It is not a contractual offer.')
   },
-  families: {
-    gen2: { tag: b('表面安装推杆 · 0.96 m 深', 'Surface-mounted actuators · 0.96 m deep') },
-    gen3: { tag: b('暗装内嵌推杆 · 0.73 m 深', 'Concealed actuators · 0.73 m deep') },
-    fold: { tag: b('收合高度 1.16 m', 'Folds to 1.16 m') },
-    simple: { tag: b('开放框架 · 平顶', 'Open frame · flat top') }
-  },
   styles: {
     缩小款: b('缩小款', 'Compact'),
     标准款: b('标准款', 'Standard'),
