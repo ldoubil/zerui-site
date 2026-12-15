@@ -66,7 +66,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: var(--brass-light);
+  color: var(--brass);
   pointer-events: none;
 }
 
@@ -77,7 +77,7 @@
   max-width: 45%;
   text-align: right;
   line-height: 1.4;
-  font-size: 9.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: rgba(245, 242, 234, 0.45);
   pointer-events: none;
@@ -95,7 +95,7 @@
   background: rgba(10, 13, 18, 0.82);
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--brass-light);
+  color: var(--brass);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -113,7 +113,7 @@
   border: 1px solid rgba(220, 215, 201, 0.18);
   background: transparent;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   color: rgba(245, 242, 234, 0.6);
   cursor: pointer;
@@ -121,13 +121,13 @@
 
 .cfg-crate-views button:hover {
   border-color: rgba(217, 181, 126, 0.45);
-  color: var(--brass-light);
+  color: var(--brass);
 }
 
 .cfg-crate-views button.is-on {
   border-color: rgba(217, 181, 126, 0.6);
   background: rgba(217, 181, 126, 0.08);
-  color: var(--brass-light);
+  color: var(--brass);
 }
 
 @media (max-width: 760px) {
@@ -145,7 +145,7 @@
   }
 
   .cfg-crate-hint {
-    font-size: 9px;
+    font-size: var(--fs-label);
   }
 
   .cfg-crate-hint.is-touch {

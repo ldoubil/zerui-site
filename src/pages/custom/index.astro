@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
+import { images } from '../../lib/images';
 import { breadcrumb, localized, webPage } from '../../lib/schema';
 ---
 
@@ -12,6 +13,7 @@ import { breadcrumb, localized, webPage } from '../../lib/schema';
   titleEn="Custom, OEM & Dealers | ZERUI"
   descZh="户外厨房定制、OEM 与经销合作：尺寸、设备与品牌按市场配置，一台起订。告诉我们市场与数量，直接详聊。"
   descEn="Custom outdoor kitchens, OEM and dealer partnerships: dimensions, equipment and branding set for your market, from one unit, with private label available."
+  ogImage={images.aboutBand.src}
   schema={localized((lang) => [
     webPage(lang, {
       path: '/custom/',

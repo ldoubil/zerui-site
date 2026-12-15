@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { faqGroups, faqLinks } from '../../data/faq';
+import { images } from '../../lib/images';
 import { breadcrumb, faqPage, localized } from '../../lib/schema';
 
 const total = faqGroups.reduce((sum, group) => sum + group.items.length, 0);
@@ -16,6 +17,7 @@ const allFaq = faqGroups.flatMap((group) => group.items);
   titleEn="FAQ | ZERUI Outdoor Kitchens"
   descZh="关于户外厨房定制、报价、起订量、排期、物流、安装与售后的常见问题。答案给出条件与处理方式，不做绝对承诺。"
   descEn="Answers on custom outdoor kitchens: quotes, minimum quantities, scheduling, shipping, installation and after-sales — with the conditions behind each answer."
+  ogImage={images.factoryWeld.src}
   schema={localized((lang) => [
     // 问答文本与页面渲染同源（src/data/faq.ts），保证一字不差
     faqPage(lang, '/faq/', allFaq),

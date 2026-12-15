@@ -150,6 +150,9 @@ const pages = walk(DIST)
   .filter((page) => !page.route.startsWith('/_astro'))
   .sort((a, b) => a.route.localeCompare(b.route));
 
+// 占位内容页：明确 noindex 且不进 sitemap（与 build-i18n.mjs 的 THIN_ROUTES 保持一致）
+const THIN_NOINDEX = new Set(['/case-studies/']);
+
 const titles = new Map();
 const descs = new Map();
 const checkedUrls = new Set();
@@ -422,7 +425,7 @@ for (const page of pages) {
   // 页面本身要可索引，且不能被 robots 元标记挡住分享图抓取
   const robots = (page.html.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
   if (!robots.includes('index')) fail(label, `robots 元标记未允许索引：${robots || '缺失'}`);
-  if (/noindex/i.test(robots)) fail(label, 'robots 元标记含 noindex');
+  if (/noindex/i.test(robots) && !THIN_NOINDEX.has(base)) fail(label, 'robots 元标记含 noindex');
   if (/noimageindex/i.test(robots)) fail(label, 'robots 元标记含 noimageindex，会挡住图片抓取');
   if (!/<meta property="og:title" content="[^"]+"/.test(page.html)) fail(label, '缺少 og:title');
   if (!/<meta property="og:description" content="[^"]+"/.test(page.html)) fail(label, '缺少 og:description');
@@ -448,6 +451,8 @@ else {
   const pageUrls = new Set();
   for (const page of pages) {
     if (page.route === '/404/' || /http-equiv="refresh"/i.test(page.html)) continue;
+    const base = page.route.replace(/^\/zh(?=\/)/, '');
+    if (THIN_NOINDEX.has(base)) continue;
     pageUrls.add(`${ORIGIN}${page.route}`);
   }
   const notInSitemap = [...pageUrls].filter((url) => !locs.includes(url));

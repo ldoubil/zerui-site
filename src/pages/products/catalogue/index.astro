@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { rangeFamilies, containers, packModel } from '../../../data/range';
 import { configModels, featureDefs } from '../../../data/config';
+import { imgProps } from '../../../lib/image-src';
 import {
   ORIGIN,
   ORGANIZATION_ID,
@@ -96,6 +97,7 @@ const catalogueSchema = (lang: Lang) => {
   titleEn="Full Catalogue 2026 | ZERUI Outdoor Kitchens"
   descZh="ZERUI 2026 完整产品目录：四大系列、九款型号的尺寸、重量、装柜数与配置。"
   descEn="The complete ZERUI 2026 catalogue: dimensions, weights, container counts and configurations for four families and nine models."
+  ogImage="/images/catalogue/family-1.webp"
   schema={localized((lang) => [
     catalogueSchema(lang),
     breadcrumb(lang, [
@@ -138,7 +140,7 @@ const catalogueSchema = (lang: Lang) => {
             <header class="cat-head">
               <div class="cat-media">
                 <img
-                  src={f.image}
+                  {...imgProps(f.image, '(max-width: 860px) 92vw, 520px')}
                   alt={`${f.nameZh}户外厨房`}
                   data-alt-en={`ZERUI ${f.nameEn} outdoor kitchen`}
                   loading="lazy"

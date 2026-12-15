@@ -1,10 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { rangeFamilies } from '../../data/range';
+import { pods, podFamilies } from '../../data/pods';
+import { categories } from '../../data/site';
+import { images } from '../../lib/images';
+import { imgProps } from '../../lib/image-src';
 import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 import '../../styles/product-tools.css';
 
 const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
+const podsOf = (familyId: string) =>
+  (podFamilies[familyId] ?? []).map((slug) => pods.find((pod) => pod.slug === slug)).filter(Boolean);
 ---
 
 <Layout
@@ -14,6 +21,7 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
   titleEn="Outdoor Kitchen Pods & Prefab Kitchens | ZERUI"
   descZh="户外厨房舱与预制户外厨房：四大系列、九款工厂型号，不锈钢结构、集成烹饪台与可升降顶篷。"
   descEn="Outdoor kitchen pods and prefab outdoor kitchens: four families and nine factory models in stainless steel, with lift-up canopies and integrated cooking."
+  ogImage="/images/catalogue/family-6.webp"
   schema={localized((lang) => [
     // 概览页只给出系列入口；「起价」是系列起步价，不对应单一型号，因此不标 offers / price
     collectionPage(lang, {
@@ -56,7 +64,7 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
       </div>
       <figure class="prod-hero-media">
         <img
-          src="/images/catalogue/family-6.webp"
+          {...imgProps('/images/catalogue/family-6.webp', '(max-width: 900px) 92vw, 620px')}
           alt="泽锐三代户外厨房舱，顶篷升起"
           data-alt-en="ZERUI 3rd generation outdoor kitchen pod with canopy raised"
           loading="eager"
@@ -79,7 +87,7 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
             <article class="fam" data-family={f.id}>
               <div class="fam-media">
                 <img
-                  src={f.image}
+                  {...imgProps(f.image, '(max-width: 760px) 92vw, 560px')}
                   alt={`${f.nameZh}户外厨房`}
                   data-alt-en={`ZERUI ${f.nameEn} outdoor kitchen`}
                   loading="lazy"
@@ -93,6 +101,22 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
                 </div>
                 <h3 data-en={f.nameEn}>{f.nameZh}</h3>
                 <p class="fam-tag" data-en={f.tagEn}>{f.tagZh}</p>
+                {podsOf(f.id).length > 0 && (
+                  <ul class="fam-pods">
+                    <li class="fam-pods-label" data-en="Model pages">型号页</li>
+                    {podsOf(f.id).map((pod) => (
+                      <li>
+                        <a
+                          class="fam-pod-link"
+                          href={`/product/${pod!.slug}/`}
+                          data-en={`${pod!.nameEn} outdoor kitchen pod`}
+                        >
+                          {pod!.nameZh} 户外厨房舱
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div class="fam-foot">
                   <span class="fam-price">
                     {money(f.from)}
@@ -110,10 +134,73 @@ const money = (n: number) => `USD ${n.toLocaleString('en-US')}`;
     </div>
   </section>
 
-  <section class="prod-section">
+  <section class="prod-section" id="pods">
     <div class="wrap">
       <header class="prod-head">
         <span class="prod-no">02</span>
+        <h2 data-en="Signature pods">成品型号</h2>
+        <p data-en="Five built configurations, each sized on a family above and documented on its own page.">
+          五款按系列尺寸做出来的整机配置，各自有独立型号页。
+        </p>
+      </header>
+
+      <div class="pod-grid prod-pods">
+        {
+          pods.map((pod) => (
+            <a class="pod-card" href={`/product/${pod.slug}/`}>
+              <div class="pod-media">
+                <Image
+                  src={images[pod.image as keyof typeof images]}
+                  alt={pod.altZh}
+                  data-alt-en={pod.altEn}
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 760px) 92vw, 33vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="pod-copy">
+                <span class="eyebrow" data-en={pod.seriesEn}>{pod.seriesZh}</span>
+                <h3 class="pod-name" data-en={`${pod.nameEn} outdoor kitchen pod`}>
+                  {pod.nameZh} 户外厨房舱
+                </h3>
+                <span class="pod-link" data-en="View model page ↗">查看型号页 ↗</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-section" id="categories">
+    <div class="wrap">
+      <header class="prod-head">
+        <span class="prod-no">03</span>
+        <h2 data-en="By product type">按品类看</h2>
+        <p data-en="Same factory, four ways to buy: a complete island, flat-pack modules, the grill alone, or cabinets only.">
+          同一个工厂，四种买法：整机岛台、模块化散件、单配烤炉、只做柜体。
+        </p>
+      </header>
+
+      <nav class="prod-cats" aria-label="Product categories">
+        {
+          categories.map((category) => (
+            <a class="prod-cat" href={`/products/${category.slug}/`}>
+              <span class="prod-cat-no">{category.no}</span>
+              <span class="prod-cat-name" data-en={category.titleEn}>{category.titleZh}</span>
+              <span class="prod-cat-go" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="prod-section">
+    <div class="wrap">
+      <header class="prod-head">
+        <span class="prod-no">04</span>
         <h2 data-en="Go deeper">继续了解</h2>
       </header>
 

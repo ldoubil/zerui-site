@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { newsPosts } from '../../data/news';
+import { imgProps } from '../../lib/image-src';
 import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -55,6 +56,7 @@ const schema = localized((lang) => [
   titleEn="Company News & Updates | ZERUI"
   descZh="ZERUI 的生产进展、新款发布与出货记录：临沂工厂的实时动态，含舱体生产、装柜与安装现场。"
   descEn="Production updates, new models, shipment records and factory news from ZERUI — stainless steel outdoor kitchen pods made in Linyi, China."
+  ogImage={posts[0]?.image}
   schema={schema}
 >
   <PageHero
@@ -107,7 +109,7 @@ const schema = localized((lang) => [
               {post.image && (
                 <figure class="news-row-media">
                   <img
-                    src={post.image}
+                    {...imgProps(post.image, '(max-width: 760px) 92vw, 232px')}
                     alt={post.imageAltZh}
                     data-alt-en={post.imageAltEn}
                     loading="lazy"
@@ -187,7 +189,7 @@ const schema = localized((lang) => [
 
   .news-count b {
     margin-right: 6px;
-    color: var(--brass-light, #e2b87d);
+    color: var(--brass);
     font-weight: 500;
   }
 
@@ -200,9 +202,9 @@ const schema = localized((lang) => [
   .news-filter {
     padding: 7px 13px;
     border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: transparent;
-    color: rgba(244, 241, 234, 0.58);
+    color: var(--ink-2);
     font-family: inherit;
     font-size: 10.5px;
     letter-spacing: 0.06em;
@@ -212,191 +214,18 @@ const schema = localized((lang) => [
 
   .news-filter:hover {
     border-color: rgba(226, 184, 125, 0.45);
-    color: #f4f1ea;
+    color: var(--ink);
   }
 
   .news-filter.is-active {
-    border-color: var(--brass-light, #e2b87d);
-    background: var(--brass-light, #e2b87d);
-    color: #15130f;
-  }
-
-  .news-rows {
-    margin-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .news-row {
-    display: grid;
-    grid-template-columns: 86px minmax(0, 1fr) 232px 38px;
-    align-items: center;
-    gap: 28px;
-    padding: 26px 16px;
-    margin: 0 -16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    color: inherit;
-    text-decoration: none;
-    transition: background 0.2s ease;
-  }
-
-  .news-row[hidden] {
-    display: none;
-  }
-
-  .news-row:hover {
-    background: rgba(255, 255, 255, 0.026);
-  }
-
-  .news-date b {
-    display: block;
-    font-size: 30px;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: #f4f1ea;
-  }
-
-  .news-date span {
-    display: block;
-    margin-top: 6px;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(244, 241, 234, 0.38);
-  }
-
-  .news-row-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 9px;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 9.5px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: rgba(244, 241, 234, 0.42);
-  }
-
-  .news-tag {
-    display: inline-block;
-    padding: 4px 9px;
-    border: 1px solid rgba(226, 184, 125, 0.3);
-    border-radius: 999px;
-    color: var(--brass-light, #e2b87d);
-    font-size: 9px;
-    letter-spacing: 0.08em;
-  }
-
-  .news-dot {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.24);
-  }
-
-  .news-row-title {
-    margin: 0 0 8px;
-    font-size: clamp(20px, 2.2vw, 27px);
-    font-weight: 400;
-    line-height: 1.28;
-    letter-spacing: -0.02em;
-    color: #f4f1ea;
-    transition: color 0.2s ease;
-  }
-
-  .news-row:hover .news-row-title {
-    color: var(--brass-light, #e2b87d);
-  }
-
-  .news-row-summary {
-    display: -webkit-box;
-    margin: 0;
-    max-width: 60ch;
-    overflow: hidden;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    font-size: 13.5px;
-    line-height: 1.75;
-    color: rgba(244, 241, 234, 0.52);
-  }
-
-  .news-row-media {
-    margin: 0;
-    aspect-ratio: 16 / 10;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .news-row-media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.55s ease;
-  }
-
-  .news-row:hover .news-row-media img {
-    transform: scale(1.04);
-  }
-
-  .news-row-arrow {
-    display: grid;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 50%;
-    font-size: 14px;
-    color: #f4f1ea;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .news-row:hover .news-row-arrow {
-    border-color: var(--brass-light, #e2b87d);
-    background: var(--brass-light, #e2b87d);
+    border-color: var(--brass);
+    background: var(--brass);
     color: #15130f;
   }
 
   @media (max-width: 920px) {
     .news-section {
       padding: 28px 0 56px;
-    }
-
-    .news-row {
-      grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 24px 0;
-      margin: 0;
-    }
-
-    .news-date {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .news-date b {
-      font-size: 18px;
-    }
-
-    .news-date span {
-      margin: 0;
-    }
-
-    .news-row-media {
-      order: 2;
-      aspect-ratio: 16 / 9;
-    }
-
-    .news-row-arrow {
-      display: none;
-    }
-
-    .news-row-summary {
-      -webkit-line-clamp: 3;
     }
   }
 </style>

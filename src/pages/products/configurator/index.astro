@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { CFG } from '../../../data/configurator';
 import { CFG_I18N } from '../../../data/configurator-i18n';
+import { rangeFamilies } from '../../../data/range';
 import { breadcrumb, localized } from '../../../lib/schema';
 import '../../../styles/product-tools.css';
 import '../../../styles/configurator.css';
@@ -10,6 +11,8 @@ import '../../../styles/crate-viewer.css';
 const { MODELS, FAMILIES } = CFG;
 const initial = MODELS[0];
 const familyOf = (id: string) => FAMILIES.find((f) => f.id === id) ?? FAMILIES[0];
+const rangeOf = (id: string) => rangeFamilies.find((f) => f.id === id);
+const familyTagEn = (id: string) => rangeOf(id)?.tagEn ?? '';
 const styleEn = (style: string) => CFG_I18N.styles[style as keyof typeof CFG_I18N.styles]?.en ?? style;
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 const dims = (m: (typeof MODELS)[number]) =>
@@ -84,7 +87,7 @@ const dims = (m: (typeof MODELS)[number]) =>
                     <span class="cfg-family-name" data-en={f.en}>{f.name}</span>
                     <span
                       class="cfg-family-tag"
-                      data-en={CFG_I18N.families[f.id as keyof typeof CFG_I18N.families]?.tag.en ?? f.tag}
+                      data-en={familyTagEn(f.id)}
                     >{f.tag}</span>
                   </button>
                 ))}
@@ -227,7 +230,19 @@ const dims = (m: (typeof MODELS)[number]) =>
 
               <dl class="cfg-breakdown" id="cfgBreakdown"></dl>
 
-              <button class="btn btn-solid cfg-export" id="cfgExport" type="button" data-en="Export sheet image">
+              <button
+                class="btn btn-solid cfg-quote"
+                id="cfgQuote"
+                type="button"
+                data-wa="quote"
+                data-en="Request a quote for this build"
+              >
+                带着这份配置询价
+              </button>
+              <p class="cfg-fine" data-en="Sends the total and configuration to our team; option pricing is confirmed in the reply.">
+                总价与配置会一起发给我们；选装价格在回复中确认。
+              </p>
+              <button class="cfg-export" id="cfgExport" type="button" data-en="Export sheet image">
                 导出配置单图片
               </button>
               <p class="cfg-fine" data-en="Exports an A4 portrait PNG, ready to print, save or share.">
@@ -238,6 +253,14 @@ const dims = (m: (typeof MODELS)[number]) =>
               </p>
             </div>
           </aside>
+        </div>
+
+        <div class="cfg-sticky">
+          <div class="cfg-sticky-price">
+            <span data-en="Total">总价</span>
+            <strong id="cfgStickyTotal">{money(initial.price)}</strong>
+          </div>
+          <button class="btn btn-solid" type="button" data-wa="quote" data-en="Request a quote">询价</button>
         </div>
 
         <noscript>
@@ -255,8 +278,20 @@ const dims = (m: (typeof MODELS)[number]) =>
           </div>
           <button class="cfg-modal-close" id="cfgModalClose" type="button" aria-label="关闭" data-en="Close">关闭</button>
         </header>
-        <div class="cfg-sheet-scroll">
-          <img class="cfg-sheet-img" id="cfgSheetImg" alt="Configuration sheet" />
+        <div
+          class="cfg-sheet-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="配置单预览"
+          data-aria-en="Configuration sheet preview"
+        >
+          <img
+            class="cfg-sheet-img"
+            id="cfgSheetImg"
+            width="1240"
+            height="1754"
+            alt="Configuration sheet"
+          />
         </div>
         <footer class="cfg-modal-foot">
           <span class="cfg-modal-note" data-en="A4 portrait · high-resolution PNG">A4 竖版 · 高清 PNG</span>

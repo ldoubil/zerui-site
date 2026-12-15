@@ -2,6 +2,7 @@
 import logo from '../assets/brand/logo.svg';
 import { SITE, navItems } from '../data/site';
 import { rangeFamilies } from '../data/range';
+import { categories } from '../data/site';
 
 const year = new Date().getFullYear();
 const siteNav = navItems;
@@ -79,6 +80,15 @@ const siteNav = navItems;
               </li>
             ))
           }
+          {
+            categories.map((category) => (
+              <li>
+                <a href={`/products/${category.slug}/`} data-en={category.titleEn}>
+                  {category.titleZh}
+                </a>
+              </li>
+            ))
+          }
           <li><a href="/products/catalogue/" data-en="Full catalogue">完整目录</a></li>
         </ul>
       </div>
@@ -86,7 +96,6 @@ const siteNav = navItems;
       <div class="footer-col">
         <h3 data-en="Resources">资源</h3>
         <ul>
-          <li><a href="/case-studies/" data-en="Case studies">项目案例</a></li>
           <li><a href="/resources/" data-en="Resources">采购资源</a></li>
           <li><a href="/resources/compliance/" data-en="Compliance">合规与认证</a></li>
           <li><a href="/resources/shipping/" data-en="Shipping">包装与运输</a></li>
