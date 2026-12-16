@@ -1013,7 +1013,7 @@ if (process.env.SKIP_BAIDU_PUSH !== '1' && BAIDU_PUSH_TOKEN) {
   const urlList = batch.map((route) => abs(zhPath(route)));
   try {
     const res = await fetch(
-      `https://data.zz.baidu.com/urls?site=${encodeURIComponent(BAIDU_PUSH_SITE)}&token=${encodeURIComponent(BAIDU_PUSH_TOKEN)}`,
+      `http://data.zz.baidu.com/urls?site=${encodeURIComponent(BAIDU_PUSH_SITE)}&token=${encodeURIComponent(BAIDU_PUSH_TOKEN)}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
@@ -1025,7 +1025,7 @@ if (process.env.SKIP_BAIDU_PUSH !== '1' && BAIDU_PUSH_TOKEN) {
   } catch (error) {
     // 本地/代理环境 Node fetch 可能不通，退回系统 curl（CI 直连时一般走不到这里）
     try {
-      const apiUrl = `https://data.zz.baidu.com/urls?site=${encodeURIComponent(BAIDU_PUSH_SITE)}&token=${encodeURIComponent(BAIDU_PUSH_TOKEN)}`;
+      const apiUrl = `http://data.zz.baidu.com/urls?site=${encodeURIComponent(BAIDU_PUSH_SITE)}&token=${encodeURIComponent(BAIDU_PUSH_TOKEN)}`;
       const body = execFileSync(
         process.platform === 'win32' ? 'curl.exe' : 'curl',
         ['-sS', '-m', '40', '-H', 'Content-Type:text/plain', '--data-binary', '@-', apiUrl],
