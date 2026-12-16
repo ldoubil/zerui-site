@@ -855,7 +855,7 @@ fs.writeFileSync(path.join(DIST, 'zh', 'search-index.json'), JSON.stringify(sear
     '- Custom options: width, depth, layout, countertop, door style, cut-outs, equipment, finish, branding and export packing',
     '- Minimum order: 1 unit. Standard production: about 20 days. Shipping: export crates, 40HQ loads 12–24 units depending on model',
     '- Warranty: 1 year with spare parts. Certification documents are confirmed per project and destination market',
-    '- Design patent: outdoor kitchen design, ZL 2025 3 0624697.9 (authorization announcement CN 309938993 S), granted 21 April 2026; patent holder: Linyi Hongyi Metal Products Co., Ltd.',
+    '- Design patents: 5 design patents granted by CNIPA to Linyi Hongyi Metal Products Co., Ltd. (inventor: Zhao Kankang): Outdoor kitchen (ZL 2025 3 0624697.9 / CN 309938993 S, granted 21 April 2026), Beer bar (CN 309774581 S), Game console kiosk (CN 309894594 S), Kiosk - Retro Telephone (CN 309894595 S), Camera kiosk (CN 309958653 S)',
     '- Contact: WhatsApp +86 178 5399 3611, email zeruioutdoor@gmail.com',
     '',
   ];

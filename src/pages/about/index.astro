@@ -340,10 +340,10 @@ const contactNotes = [
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-en="DESIGN PATENT">外观设计专利</p>
-            <h2 class="section-title" data-en="Outdoor kitchen design patent">户外厨房外观设计专利</h2>
+            <p class="eyebrow" data-en="DESIGN PATENTS">外观设计专利</p>
+            <h2 class="section-title" data-en="Granted design patents">授权外观设计专利</h2>
           </div>
-          <span class="section-note" data-en="CNIPA · 2026">国家知识产权局 · 2026</span>
+          <span class="section-note" data-en="CNIPA · 5 PATENTS">国家知识产权局 · 5 项</span>
         </div>
 
         <div class="patent-grid">
@@ -370,17 +370,12 @@ const contactNotes = [
           </figure>
 
           <div class="patent-copy">
+            <h3 class="patent-title" data-en="Outdoor kitchen">户外厨房</h3>
             <p
               class="lede"
-              data-en="The ZERUI outdoor kitchen design has been granted a design patent by the China National Intellectual Property Administration (CNIPA), covering the overall form of the outdoor kitchen."
+              data-en="Granted a design patent by the China National Intellectual Property Administration (CNIPA)."
             >
-              泽锐户外厨房的外观设计已获中国国家知识产权局授予外观设计专利权，保护户外厨房产品的整体造型。
-            </p>
-            <p
-              class="lede"
-              data-en="The patent was filed on 24 October 2025 and granted on 21 April 2026. The certificate is issued to Linyi Hongyi Metal Products Co., Ltd., with Zhao Kankang as the designer."
-            >
-              该专利于 2025 年 10 月 24 日提交申请，2026 年 4 月 21 日授权公告，专利权人为临沂弘艺金属制品有限公司，设计人赵康康。
+              已获中国国家知识产权局授予外观设计专利权。
             </p>
 
             <dl class="patent-meta">
@@ -418,6 +413,47 @@ const contactNotes = [
               </div>
             </dl>
           </div>
+        </div>
+
+        <div class="patent-more">
+          <div class="patent-more-head">
+            <p class="eyebrow" data-en="MORE GRANTED PATENTS">其他授权专利</p>
+            <span data-en="All granted by CNIPA">均已获中国国家知识产权局授权</span>
+          </div>
+          <ol class="patent-list">
+            <li>
+              <span class="patent-no">02</span>
+              <h3 data-en="Beer bar">啤酒售卖吧台</h3>
+              <p>
+                <span>CN309774581S</span>
+                <span data-en="Granted 2026-02-06">2026-02-06 授权</span>
+              </p>
+            </li>
+            <li>
+              <span class="patent-no">03</span>
+              <h3 data-en="Game console kiosk">游戏机售卖亭</h3>
+              <p>
+                <span>CN309894594S</span>
+                <span data-en="Granted 2026-04-03">2026-04-03 授权</span>
+              </p>
+            </li>
+            <li>
+              <span class="patent-no">04</span>
+              <h3 data-en="Kiosk (Retro Telephone)">售卖亭（复古电话机）</h3>
+              <p>
+                <span>CN309894595S</span>
+                <span data-en="Granted 2026-04-03">2026-04-03 授权</span>
+              </p>
+            </li>
+            <li>
+              <span class="patent-no">05</span>
+              <h3 data-en="Camera kiosk">售卖亭（相机）</h3>
+              <p>
+                <span>CN309958653S</span>
+                <span data-en="Granted 2026-05-01">2026-05-01 授权</span>
+              </p>
+            </li>
+          </ol>
         </div>
       </div>
     </div>
@@ -597,6 +633,92 @@ const contactNotes = [
     font-size: 14px;
     line-height: 1.6;
     color: var(--ink);
+  }
+
+  .about-page :global(.patent-title) {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .about-page :global(.patent-more) {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .about-page :global(.patent-more-head) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .about-page :global(.patent-more-head .eyebrow) {
+    margin: 0;
+  }
+
+  .about-page :global(.patent-more-head > span) {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .about-page :global(.patent-list) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .about-page :global(.patent-list li) {
+    padding: 22px 22px 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.25s var(--ease);
+  }
+
+  .about-page :global(.patent-list li:hover) {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .about-page :global(.patent-no) {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .about-page :global(.patent-list h3) {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .about-page :global(.patent-list p) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    color: var(--muted);
   }
 
   .about-page :global(.audience-list),

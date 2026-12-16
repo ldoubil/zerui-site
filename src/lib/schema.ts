@@ -82,8 +82,33 @@ export function organization(lang: Lang): Node {
     additionalProperty: [
       {
         '@type': 'PropertyValue',
-        name: 'Design patent',
+        name: 'Design patents',
+        value: '5 design patents granted by CNIPA',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Design patent: Outdoor kitchen',
         value: 'ZL 2025 3 0624697.9 (CN 309938993 S)',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Design patent: Beer bar',
+        value: 'CN 309774581 S',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Design patent: Game console kiosk',
+        value: 'CN 309894594 S',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Design patent: Kiosk (Retro Telephone)',
+        value: 'CN 309894595 S',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Design patent: Camera kiosk',
+        value: 'CN 309958653 S',
       },
     ],
   };
