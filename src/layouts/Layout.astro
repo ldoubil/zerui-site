@@ -30,6 +30,7 @@ const enEquivalent = is404 ? '/' : enPath(pagePath);
 const canonicalEn = new URL(enEquivalent, site).href;
 const zhEquivalent = is404 ? '/zh/' : zhPath(pagePath);
 const canonicalZh = new URL(zhEquivalent, site).href;
+const dateUpdate = new Date().toISOString().slice(0, 10);
 const ogImageUrl = ogImage
   ? new URL(ogImage, site).href
   : new URL('/og-image.png', site).href;
@@ -54,6 +55,7 @@ const graphFor = (lang: 'zh' | 'en') => ({
       content="户外厨房,户外厨房工厂,不锈钢户外厨房,定制户外厨房,户外厨房制造商,户外厨房OEM,泽锐,zerui,outdoor kitchen,outdoor kitchen manufacturer,custom outdoor kitchen,outdoor kitchen factory,stainless steel outdoor kitchen,modular outdoor kitchen"
     />
     <meta name="author" content="泽锐 zerui" />
+    <meta name="dateUpdate" content={dateUpdate} />
     {SITE.baiduVerification && <meta name="baidu-site-verification" content={SITE.baiduVerification} />}
     <meta
       name="robots"
