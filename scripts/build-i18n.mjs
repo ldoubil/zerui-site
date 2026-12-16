@@ -1023,6 +1023,17 @@ if (process.env.SKIP_BAIDU_PUSH !== '1' && BAIDU_PUSH_TOKEN) {
     const body = (await res.text()).replace(/\s+/g, ' ').slice(0, 200);
     console.log(`baidu push: ${res.status} (${urlList.length} urls) ${body}`);
   } catch (error) {
-    console.log(`baidu push skipped: ${error.message}`);
+    // 本地/代理环境 Node fetch 可能不通，退回系统 curl（CI 直连时一般走不到这里）
+    try {
+      const apiUrl = `https://data.zz.baidu.com/urls?site=${encodeURIComponent(BAIDU_PUSH_SITE)}&token=${encodeURIComponent(BAIDU_PUSH_TOKEN)}`;
+      const body = execFileSync(
+        process.platform === 'win32' ? 'curl.exe' : 'curl',
+        ['-sS', '-m', '40', '-H', 'Content-Type:text/plain', '--data-binary', '@-', apiUrl],
+        { input: urlList.join('\n'), encoding: 'utf8' }
+      );
+      console.log(`baidu push (curl): ${body.replace(/\s+/g, ' ').slice(0, 200)}`);
+    } catch (curlError) {
+      console.log(`baidu push skipped: ${error.message}; curl: ${curlError.message}`);
+    }
   }
 }
