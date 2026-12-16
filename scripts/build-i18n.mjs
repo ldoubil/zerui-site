@@ -977,20 +977,51 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   }
 }
 
-// 百度搜索资源平台「普通收录」主动推送：配置 BAIDU_PUSH_TOKEN 后启用，推送中文页面
-if (process.env.BAIDU_PUSH_TOKEN) {
-  const token = process.env.BAIDU_PUSH_TOKEN;
-  const urlList = sitemapRoutes.map((route) => abs(zhPath(route)));
+// 百度搜索资源平台「普通收录」主动推送：每次静态构建自动提交中文页面。
+// 账号每日配额为 10 条，按 UTC 日期轮换批次，数天内覆盖全部中文页面；可用环境变量覆盖。
+const BAIDU_PUSH_TOKEN = process.env.BAIDU_PUSH_TOKEN || 'Gl84nJNGVQSb6nCK';
+const BAIDU_PUSH_SITE = process.env.BAIDU_PUSH_SITE || 'http://zeruioutdoor.com';
+const BAIDU_DAILY_LIMIT = Math.max(1, Number(process.env.BAIDU_PUSH_LIMIT) || 10);
+const BAIDU_PRIORITY = [
+  '/',
+  '/solutions/',
+  '/guides/price/',
+  '/guides/material/',
+  '/solutions/homestay/',
+  '/solutions/camping/',
+  '/solutions/villa/',
+  '/solutions/commercial/',
+  '/faq/',
+  '/products/',
+  '/products/configurator/',
+  '/products/catalogue/',
+  '/guides/',
+  '/resources/installation/',
+];
+
+if (process.env.SKIP_BAIDU_PUSH !== '1' && BAIDU_PUSH_TOKEN) {
+  const rank = (route) => {
+    const index = BAIDU_PRIORITY.indexOf(route);
+    return index === -1 ? BAIDU_PRIORITY.length : index;
+  };
+  const allZh = [...sitemapRoutes].sort(
+    (a, b) => rank(a) - rank(b) || a.localeCompare(b, 'en')
+  );
+  const limit = Math.min(BAIDU_DAILY_LIMIT, allZh.length);
+  const day = Math.floor(Date.now() / 86400000);
+  const batch = Array.from({ length: limit }, (_, i) => allZh[(day * limit + i) % allZh.length]);
+  const urlList = batch.map((route) => abs(zhPath(route)));
   try {
     const res = await fetch(
-      `https://data.zz.baidu.com/urls?site=${encodeURIComponent(ORIGIN)}&token=${encodeURIComponent(token)}`,
+      `https://data.zz.baidu.com/urls?site=${encodeURIComponent(BAIDU_PUSH_SITE)}&token=${encodeURIComponent(BAIDU_PUSH_TOKEN)}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: urlList.join('\n'),
       }
     );
-    console.log(`baidu push: ${res.status} ${(await res.text()).slice(0, 200)}`);
+    const body = (await res.text()).replace(/\s+/g, ' ').slice(0, 200);
+    console.log(`baidu push: ${res.status} (${urlList.length} urls) ${body}`);
   } catch (error) {
     console.log(`baidu push skipped: ${error.message}`);
   }
