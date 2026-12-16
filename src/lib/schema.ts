@@ -79,6 +79,13 @@ export function organization(lang: Lang): Node {
         availableLanguage: ['en', 'zh-CN'],
       },
     ],
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Design patent',
+        value: 'ZL 2025 3 0624697.9 (CN 309938993 S)',
+      },
+    ],
   };
 }
 
@@ -122,6 +129,32 @@ export function webPage(
     inLanguage: inLanguage(lang),
     isPartOf: { '@id': WEBSITE_ID },
     publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+/** 操作步骤：HowTo（步骤必须与页面上展示的清单一致） */
+export function howTo(
+  lang: Lang,
+  opts: {
+    path: string;
+    name: Bi;
+    description?: Bi;
+    steps: { name: Bi; text: Bi }[];
+  }
+): Node {
+  const url = abs(opts.path, lang);
+  return {
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    name: pick(opts.name, lang),
+    ...(opts.description ? { description: pick(opts.description, lang) } : {}),
+    inLanguage: inLanguage(lang),
+    step: opts.steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: pick(step.name, lang),
+      text: pick(step.text, lang),
+    })),
   };
 }
 
@@ -180,6 +213,11 @@ export function article(
     summaryZh: string;
     summaryEn: string;
     image?: string;
+    gallery?: { src: string }[];
+    tagZh?: string;
+    tagEn?: string;
+    bodyZh?: string[];
+    bodyEn?: string[];
   }
 ): Node {
   const path = `/news/${post.slug}/`;
@@ -197,8 +235,30 @@ export function article(
     publisher: { '@id': ORGANIZATION_ID },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     isPartOf: { '@id': WEBSITE_ID },
+    articleSection: lang === 'zh' ? post.tagZh : post.tagEn,
+    keywords: [
+      lang === 'zh' ? post.tagZh : post.tagEn,
+      'outdoor kitchen',
+      '户外厨房',
+      'stainless steel kitchen pod',
+    ].filter(Boolean),
   };
-  if (post.image) node.image = [`${ORIGIN}${post.image}`];
+  const body = (lang === 'zh' ? post.bodyZh : post.bodyEn) || [];
+  if (body.length) {
+    node.wordCount =
+      lang === 'zh'
+        ? body.join('').replace(/\s+/g, '').length
+        : body.join(' ').split(/\s+/).filter(Boolean).length;
+  }
+  const postImages = [
+    post.image,
+    ...(post.gallery || []).map((item) => item.src),
+  ].filter(Boolean) as string[];
+  if (postImages.length) {
+    node.image = [...new Set(postImages)].map((src) =>
+      /^https?:\/\//.test(src) ? src : `${ORIGIN}${src}`
+    );
+  }
   return node;
 }
 

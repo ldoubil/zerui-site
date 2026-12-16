@@ -26,7 +26,11 @@ const { avif, webp } = await getHeroSources();
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title-solo" data-en="Outdoor Kitchen">户外厨房</h1>
+      <h1 id="hero-title" class="hero-title-solo">
+        <span class="hero-h1-main" data-en="Outdoor Kitchen">户外厨房</span>{
+          ' '
+        }<span class="hero-h1-sub" data-en="Manufacturer &amp; Custom Factory">制造商 · 按项目定制</span>
+      </h1>
 
       <div class="cta-row">
         <a
@@ -37,7 +41,7 @@ const { avif, webp } = await getHeroSources();
           rel="noopener"
           data-en="Get a Quote">获取报价</a
         >
-        <a class="btn btn-line" href="/products/" data-en="Explore the Range">浏览全系产品</a>
+        <a class="btn btn-line" href="/products/" data-en="View the range">浏览全系产品</a>
       </div>
 
       <div class="hero-spec" aria-label="Factory benchmark">

@@ -11,8 +11,8 @@ export const CFG = {
     "latin": "ZERUI",
     "line": "OUTDOOR KITCHEN",
     "system": "CONFIGURATION",
-    "slogan": "Crafted for outdoor living — engineered in stainless steel, built to last.",
-    "sloganCn": "泽锐户外厨房 · 为户外生活而生",
+    "slogan": "Stainless steel outdoor kitchens, built to order.",
+    "sloganCn": "不锈钢户外厨房，按订单生产。",
     "contact": {
       "title": "ZeRui Outdoor Kitchen",
       "wechat": "",

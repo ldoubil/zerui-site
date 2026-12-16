@@ -67,6 +67,10 @@ const schema = localized((lang) => [
   ogImage={post.image ?? undefined}
   schema={schema}
 >
+  <Fragment slot="head">
+    <link rel="alternate" type="text/markdown" href={`/news/${post.slug}.md`} data-md-alt />
+  </Fragment>
+
   <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
 
   <section class="article-section">

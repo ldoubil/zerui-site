@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import MediaBand from '../../components/MediaBand.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { images } from '../../lib/images';
+import patentCertificate from '../../assets/images/patent-certificate.webp';
 import { principles, audiences, SITE } from '../../data/site';
 import { breadcrumb, localized, webPage } from '../../lib/schema';
 
@@ -89,8 +90,8 @@ const contactNotes = [
   current="/about/"
   titleZh="关于泽锐｜工厂、做法与联系"
   titleEn="About ZERUI | Factory, Approach and Contact"
-  descZh="泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂。了解我们的做法、临沂工厂、制造与出口能力，以及联系方式。"
-  descEn="ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China. Our approach, factory, manufacturing capability and contact details."
+  descZh="泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂。了解我们的做法、临沂工厂、制造与出口能力、外观设计专利以及联系方式。"
+  descEn="ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China. Our approach, factory, manufacturing capability, design patent and contact details."
   ogImage={images.aboutBand.src}
   schema={localized((lang) => [
     webPage(lang, {
@@ -98,8 +99,8 @@ const contactNotes = [
       type: 'AboutPage',
       name: { zh: '关于泽锐：工厂、做法与联系', en: 'About ZERUI: factory, approach and contact' },
       description: {
-        zh: '泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂：临沂工厂、制造流程、质检与联系方式。',
-        en: 'ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China: factory, production process, quality control and contact details.',
+        zh: '泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂：临沂工厂、制造流程、质检、外观设计专利与联系方式。',
+        en: 'ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China: factory, production process, quality control, design patent and contact details.',
       },
     }),
     breadcrumb(lang, [
@@ -119,6 +120,7 @@ const contactNotes = [
     <nav class="company-nav" aria-label="About sections">
       <a class="on" href="#about" data-en="About">关于</a>
       <a href="#factory" data-en="Factory">工厂</a>
+      <a href="#patent" data-en="Patent">专利</a>
       <a href="#contact" data-en="Contact">联系</a>
     </nav>
   </PageHero>
@@ -138,8 +140,8 @@ const contactNotes = [
         <div class="split split--text">
           <div class="split-copy">
             <p class="eyebrow" data-en="WHY OUTDOOR KITCHENS">为什么是户外厨房</p>
-            <h2 class="section-title" data-en="The hard part is not how it looks">
-              难的不是好看
+            <h2 class="section-title" data-en="Why the details matter">
+              为什么要在意细节
             </h2>
           </div>
           <div class="split-copy">
@@ -152,16 +154,15 @@ const contactNotes = [
             </p>
             <p
               class="lede"
-              data-en="So we start from the parts that are hard to change later — structure, drainage, ventilation, service access — and only then settle the surface."
+              data-en="We start with the parts that are hard to change later: structure, drainage, ventilation and service access. The surface finish is chosen after these are settled."
             >
-              所以我们从那些后期很难改的地方开始：结构、排水、通风、检修口，最后才定表面。
+              所以我们先从那些后期很难改的地方开始：结构、排水、通风和检修口，最后才定表面。
             </p>
             <p
               class="lede"
-              data-en="ZERUI is a manufacturer, not a trading desk. Design, metalwork, finishing and assembly sit in the same factory, which is what makes it possible to answer for the whole unit."
+              data-en="ZERUI is a manufacturer, not a trading company. Design, metalwork, finishing and assembly are all in the same factory, so one team answers for the whole unit."
             >
-              泽锐是制造工厂，不是贸易商。设计、钣金、表面与装配在同一间工厂里，才有可能为一台整机
-              负责到底。
+              泽锐是制造工厂，不是贸易商。设计、钣金、表面与装配都在同一间工厂里，由同一个团队负责整机。
             </p>
           </div>
         </div>
@@ -171,8 +172,8 @@ const contactNotes = [
     <div class="section section--dark">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="section-title" data-en="Three things we hold to">三条坚持</h2>
-          <span class="section-note" data-en="Not slogans">不是口号</span>
+          <h2 class="section-title" data-en="How we work">我们的做法</h2>
+          <span class="section-note" data-en="In practice">实际执行</span>
         </div>
         <div class="principles">
           {
@@ -188,10 +189,9 @@ const contactNotes = [
         <p
           class="note"
           style="border-left-color:var(--brass-light); color:rgba(245,242,234,0.58);"
-          data-en="These are working rules rather than marketing language: they decide what we quote, what we refuse to change late, and what we check before a crate is closed."
+          data-en="They decide what we quote, which changes we will not accept late, and what we check before a crate is closed."
         >
-          这些是工作规则，不是宣传语：它们决定我们怎么报价、什么改动到了后期不再接，以及封箱前
-          还要检查什么。
+          它们决定我们怎么报价、哪些改动到后期不再接受，以及封箱前要检查什么。
         </p>
       </div>
     </div>
@@ -335,6 +335,94 @@ const contactNotes = [
     </div>
   </section>
 
+  <section id="patent" class="section-anchor">
+    <div class="section section--pale">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-en="DESIGN PATENT">外观设计专利</p>
+            <h2 class="section-title" data-en="Outdoor kitchen design patent">户外厨房外观设计专利</h2>
+          </div>
+          <span class="section-note" data-en="CNIPA · 2026">国家知识产权局 · 2026</span>
+        </div>
+
+        <div class="patent-grid">
+          <figure class="patent-figure">
+            <a
+              class="patent-cert"
+              href={patentCertificate.src}
+              target="_blank"
+              rel="noopener"
+              aria-label="查看户外厨房外观设计专利证书"
+              data-aria-en="View the outdoor kitchen design patent certificate"
+            >
+              <Image
+                src={patentCertificate}
+                alt="国家知识产权局颁发的户外厨房外观设计专利证书"
+                data-alt-en="Design patent certificate for an outdoor kitchen issued by the China National Intellectual Property Administration"
+                widths={[420, 640, 900]}
+                sizes="(max-width: 900px) 86vw, 360px"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption data-en="Click the certificate to view it full size">点击证书查看大图</figcaption>
+          </figure>
+
+          <div class="patent-copy">
+            <p
+              class="lede"
+              data-en="The ZERUI outdoor kitchen design has been granted a design patent by the China National Intellectual Property Administration (CNIPA), covering the overall form of the outdoor kitchen."
+            >
+              泽锐户外厨房的外观设计已获中国国家知识产权局授予外观设计专利权，保护户外厨房产品的整体造型。
+            </p>
+            <p
+              class="lede"
+              data-en="The patent was filed on 24 October 2025 and granted on 21 April 2026. The certificate is issued to Linyi Hongyi Metal Products Co., Ltd., with Zhao Kankang as the designer."
+            >
+              该专利于 2025 年 10 月 24 日提交申请，2026 年 4 月 21 日授权公告，专利权人为临沂弘艺金属制品有限公司，设计人赵康康。
+            </p>
+
+            <dl class="patent-meta">
+              <div>
+                <dt data-en="Design name">外观设计名称</dt>
+                <dd data-en="Outdoor kitchen">户外厨房</dd>
+              </div>
+              <div>
+                <dt data-en="Patent number">专利号</dt>
+                <dd>ZL 2025 3 0624697.9</dd>
+              </div>
+              <div>
+                <dt data-en="Authorization announcement">授权公告号</dt>
+                <dd>CN 309938993 S</dd>
+              </div>
+              <div>
+                <dt data-en="Certificate no.">证书号</dt>
+                <dd data-en="No. 9956624">第 9956624 号</dd>
+              </div>
+              <div>
+                <dt data-en="Filing date">专利申请日</dt>
+                <dd data-en="24 October 2025">2025 年 10 月 24 日</dd>
+              </div>
+              <div>
+                <dt data-en="Grant date">授权公告日</dt>
+                <dd data-en="21 April 2026">2026 年 4 月 21 日</dd>
+              </div>
+              <div>
+                <dt data-en="Patent holder">专利权人</dt>
+                <dd data-en="Linyi Hongyi Metal Products Co., Ltd.">临沂弘艺金属制品有限公司</dd>
+              </div>
+              <div>
+                <dt data-en="Designer">设计人</dt>
+                <dd data-en="Zhao Kankang">赵康康</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="section-anchor">
     <div class="section">
       <div class="wrap">
@@ -439,6 +527,78 @@ const contactNotes = [
     margin-top: 0;
   }
 
+  .about-page :global(.patent-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 52px;
+    align-items: start;
+  }
+
+  .about-page :global(.patent-figure) {
+    margin: 0;
+  }
+
+  .about-page :global(.patent-cert) {
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #f5f2ea;
+    box-shadow: 0 32px 70px -34px rgba(0, 0, 0, 0.85);
+    transition: transform 0.35s var(--ease), border-color 0.22s var(--ease);
+  }
+
+  .about-page :global(.patent-cert:hover) {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .about-page :global(.patent-cert img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .about-page :global(.patent-figure figcaption) {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .about-page :global(.patent-copy .lede + .lede) {
+    margin-top: 14px;
+  }
+
+  .about-page :global(.patent-meta) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+    margin: 30px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .about-page :global(.patent-meta > div) {
+    padding: 15px 0 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .about-page :global(.patent-meta dt) {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .about-page :global(.patent-meta dd) {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
   .about-page :global(.audience-list),
   .about-page :global(.contact-notes) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -489,6 +649,23 @@ const contactNotes = [
       padding: 20px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       border-right: 0;
+    }
+
+    .about-page :global(.patent-grid) {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-page :global(.patent-figure) {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-page :global(.patent-meta) {
+      grid-template-columns: 1fr;
+      gap: 0;
     }
   }
 </style>

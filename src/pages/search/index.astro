@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { breadcrumb, localized, webPage } from '../../lib/schema';
+---
+
+<Layout
+  path="/search/"
+  current="/search/"
+  titleZh="站内搜索｜ZERUI"
+  titleEn="Search | ZERUI Outdoor Kitchens"
+  descZh="搜索泽锐 ZERUI 的产品、指南、动态与资源：户外厨房舱、模块化系统、物流与安装等。"
+  descEn="Search ZERUI outdoor kitchens: pods, modular systems, buying guides, factory news, shipping and installation resources for dealers and contractors."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/search/',
+      name: { zh: '站内搜索', en: 'Search' },
+      description: {
+        zh: '搜索泽锐 ZERUI 的产品、指南、动态与资源。',
+        en: 'Search ZERUI products, guides, news and resources.',
+      },
+      type: 'SearchResultsPage',
+    }),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '站内搜索', en: 'Search' } },
+    ]),
+  ])}
+>
+  <PageHero
+    eyebrowZh="Search"
+    eyebrowEn="Search"
+    titleZh="搜索 ZERUI"
+    titleEn="Search ZERUI"
+    ledeZh="查产品型号、采购指南、工厂动态与采购资源。输入关键词，例如「模块化」「shipping」「OEM」。"
+    ledeEn="Find products, buying guides, factory news and buyer resources. Try “modular”, “shipping” or “OEM”."
+  >
+    <form class="search-form" id="site-search-form" role="search">
+      <label class="sr-only" for="site-search-input" data-en="Search this site">搜索本站</label>
+      <input
+        class="search-input"
+        id="site-search-input"
+        type="search"
+        name="q"
+        autocomplete="off"
+        placeholder="输入关键词…"
+        data-ph-en="Type a keyword…"
+      />
+      <button class="btn btn-dark" type="submit" data-en="Search">搜索</button>
+    </form>
+    <p class="page-hero-meta" data-en="Chinese and English · Products, guides, news and resources">
+      中英文均可搜索 · 覆盖产品、指南、动态与采购资源
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <ol class="search-results" id="search-results"></ol>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../../scripts/search.js';
+</script>

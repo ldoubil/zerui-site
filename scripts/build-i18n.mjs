@@ -32,10 +32,11 @@ const EN_TITLES = {
   '/news/canopy-lift-strut/': 'What Holds the Canopy Up | ZERUI News',
   '/news/mirror-pod-at-night/': 'The Mirror Pod at Night | ZERUI News',
   '/news/canopy-pod-factory-video/': 'A Barbecue Night in the Yard | ZERUI News',
-  '/news/website-live/': 'A Copper Kitchen Pod, Installed at a Customer\'s Site | ZERUI News',
+  '/news/website-live/': 'Copper Kitchen Pod Installed at a Customer Site | ZERUI',
   '/news/complete-outdoor-kitchen-one-unit/': 'One Unit, One Whole Outdoor Kitchen | ZERUI News',
   '/news/how-to-become-outdoor-kitchen-dealer/': 'How to Become an Outdoor Kitchen Dealer | ZERUI News',
   '/privacy/': 'Privacy Policy | ZERUI',
+  '/search/': 'Search | ZERUI Outdoor Kitchens',
   '/products/': 'Outdoor Kitchen Pods & Prefab Kitchens | ZERUI',
   '/products/cabinets/': 'Stainless Steel Outdoor Kitchen Cabinets | ZERUI',
   '/products/grills/': 'Outdoor Grill Manufacturer: Built-In & Freestanding | ZERUI',
@@ -72,6 +73,7 @@ const SOURCE_FILES = {
   '/news/complete-outdoor-kitchen-one-unit/': 'src/pages/news/[slug].astro',
   '/news/how-to-become-outdoor-kitchen-dealer/': 'src/pages/news/[slug].astro',
   '/privacy/': 'src/pages/privacy/index.astro',
+  '/search/': 'src/pages/search/index.astro',
   '/products/': 'src/pages/products/index.astro',
   '/products/catalogue/': 'src/pages/products/catalogue/index.astro',
   '/products/compare/': 'src/pages/products/compare/index.astro',
@@ -344,6 +346,14 @@ function render(html, route, lang, ogMap = new Map()) {
     }
   }
 
+  const rssLink = root.querySelector('link[rel="alternate"][type="application/rss+xml"]');
+  if (rssLink) rssLink.setAttribute('href', `${ORIGIN}${isEn ? '/rss.xml' : '/zh/rss.xml'}`);
+
+  for (const mdLink of root.querySelectorAll('link[data-md-alt]')) {
+    const href = mdLink.getAttribute('href') || '';
+    mdLink.setAttribute('href', isEn ? href : `/zh${href}`);
+  }
+
   let output = selectJsonLd(root.toString(), lang);
   output = applyOgImage(output, ogMap.get(route) ?? DEFAULT_OG_META);
   return { html: decodeNumericNonAscii(output), enRoute, zhRoute };
@@ -609,11 +619,10 @@ function buildSitemap(routes, images) {
     const lm = lastmodFor(route);
     const enUrl = abs(enPath(route));
     const zhUrl = abs(zhPath(route));
-    const image = images.get(route);
-    const imageTag =
-      image && image !== DEFAULT_OG
-        ? `    <image:image><image:loc>${image}</image:loc></image:image>\n`
-        : '';
+    const routeImages = (images.get(route) || []).filter((url) => url && url !== DEFAULT_OG);
+    const imageTag = routeImages
+      .map((url) => `    <image:image><image:loc>${url}</image:loc></image:image>\n`)
+      .join('');
     for (const loc of [enUrl, zhUrl]) {
       entries.push(
         `  <url>\n    <loc>${loc}</loc>\n` +
@@ -633,11 +642,11 @@ function buildSitemap(routes, images) {
   );
 }
 
-function buildIndex() {
+function buildIndex(latest) {
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    `  <sitemap><loc>${ORIGIN}/sitemap-0.xml</loc><lastmod>${BUILD_TIME}</lastmod></sitemap>\n` +
+    `  <sitemap><loc>${ORIGIN}/sitemap-0.xml</loc><lastmod>${latest}</lastmod></sitemap>\n` +
     `</sitemapindex>\n`
   );
 }
@@ -748,7 +757,24 @@ const redirectRoutes = new Set(
 );
 const images = new Map();
 const ogImages = await prepareOgImages(pages);
+const searchIndex = { en: [], zh: [] };
 let enWithCjk = 0;
+
+function searchEntry(html, url) {
+  const root = parse(html);
+  const clean = (value) => (value || '').replace(/\s+/g, ' ').trim();
+  const title = clean(root.querySelector('title')?.textContent);
+  if (!title) return null;
+  const description =
+    root.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+  const h1 = clean(root.querySelector('h1')?.textContent);
+  const headings = root
+    .querySelectorAll('main h2, main h3')
+    .map((el) => clean(el.textContent))
+    .filter(Boolean)
+    .slice(0, 16);
+  return { title, url, description, h1, headings };
+}
 
 for (const page of pages) {
   const html = fs.readFileSync(page.file, 'utf8');
@@ -757,6 +783,13 @@ for (const page of pages) {
 
   writePage(en.enRoute, en.html);
   writePage(zh.zhRoute, zh.html);
+
+  if (!redirectRoutes.has(page.route) && page.route !== '/search/') {
+    const enEntry = searchEntry(en.html, en.enRoute);
+    const zhEntry = searchEntry(zh.html, zh.zhRoute);
+    if (enEntry) searchIndex.en.push(enEntry);
+    if (zhEntry) searchIndex.zh.push(zhEntry);
+  }
 
   writeStub(`/en${page.route}`, en.enRoute);
   if (en.enRoute !== page.route) writeStub(page.route, en.enRoute);
@@ -769,7 +802,13 @@ for (const page of pages) {
     .replace(/<[^>]+>/g, ' ');
   const cjk = [...text].filter(isChinese).length;
   if (cjk) enWithCjk++;
-  images.set(page.route, (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || '');
+  // 图片 sitemap：og:image + 正文/图集里所有本地图片（jpg/png/webp/avif）
+  const ogImage = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || '';
+  const inlineImages = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)]
+    .map((m) => m[1])
+    .filter((src) => /\.(jpe?g|png|webp|avif)(\?.*)?$/i.test(src) && !/logo|icon/i.test(src))
+    .map((src) => (/^https?:\/\//.test(src) ? src : abs(src)));
+  images.set(page.route, [...new Set([ogImage, ...inlineImages])].filter(Boolean).slice(0, 24));
 
   // 每个产品页生成一份英文规格表 PDF
   if (page.route.startsWith('/product/')) {
@@ -789,9 +828,71 @@ for (const page of pages) {
 // 占位内容页（thin content）暂不进 sitemap：案例页待真实素材补齐后再收录
 const THIN_ROUTES = new Set(['/case-studies/']);
 const sitemapRoutes = routes.filter((route) => !redirectRoutes.has(route) && !THIN_ROUTES.has(route));
+fs.writeFileSync(path.join(DIST, 'search-index.json'), JSON.stringify(searchIndex.en));
+fs.writeFileSync(path.join(DIST, 'zh', 'search-index.json'), JSON.stringify(searchIndex.zh));
+
+// llms.txt：给 AI 爬虫的站点摘要与文章索引
+{
+  const groups = [
+    ['Products', /^\/(products|product)\//],
+    ['Guides & resources', /^\/(guides|resources|faq)\//],
+    ['News', /^\/news\//],
+    ['Custom, dealers & company', /^\/(custom|about|case-studies|contact|search)\//],
+  ];
+  const lines = [
+    '# ZERUI Outdoor Kitchens',
+    '',
+    '> Stainless steel outdoor kitchen pods, modular systems, grills and cabinets. Made to order in our own factory in Linyi, Shandong, China since 2019. 1 unit minimum, about 20 days standard production.',
+    '',
+    'Languages: English at / , Chinese at /zh/ . Every page has hreflang alternates; news articles are also available as Markdown at /news/<slug>.md and /zh/news/<slug>.md.',
+    '',
+    '## Key facts',
+    '',
+    '- Company: ZERUI Outdoor Kitchens (泽锐 zerui), stainless steel outdoor kitchen manufacturer, not a trading company',
+    '- Location: Linyi, Shandong, China',
+    '- Founded: 2019. Workshop: 5,000 m². Team: 60+ people. Capacity: 200+ units per month',
+    '- Products: integrated outdoor kitchen pods, modular outdoor kitchen systems, built-in and freestanding grills, stainless steel cabinets and accessories',
+    '- Custom options: width, depth, layout, countertop, door style, cut-outs, equipment, finish, branding and export packing',
+    '- Minimum order: 1 unit. Standard production: about 20 days. Shipping: export crates, 40HQ loads 12–24 units depending on model',
+    '- Warranty: 1 year with spare parts. Certification documents are confirmed per project and destination market',
+    '- Design patent: outdoor kitchen design, ZL 2025 3 0624697.9 (authorization announcement CN 309938993 S), granted 21 April 2026; patent holder: Linyi Hongyi Metal Products Co., Ltd.',
+    '- Contact: WhatsApp +86 178 5399 3611, email zeruioutdoor@gmail.com',
+    '',
+  ];
+  for (const [name, re] of groups) {
+    lines.push(`## ${name}`, '');
+    for (const entry of searchIndex.en.filter((e) => re.test(e.url))) {
+      lines.push(`- [${entry.title}](${ORIGIN}${entry.url}): ${entry.description}`);
+    }
+    lines.push('');
+  }
+  lines.push('## Chinese', '');
+  for (const entry of searchIndex.zh.slice(0, 20)) {
+    lines.push(`- [${entry.title}](${ORIGIN}${entry.url})`);
+  }
+  lines.push('');
+  fs.writeFileSync(path.join(DIST, 'llms.txt'), lines.join('\n'));
+
+  // llms-full.txt：站点摘要 + 全部动态的 Markdown 全文，方便 AI 搜索直接引用
+  const parts = [lines.join('\n')];
+  for (const dir of [path.join(DIST, 'news'), path.join(DIST, 'zh', 'news')]) {
+    if (!fs.existsSync(dir)) continue;
+    for (const name of fs.readdirSync(dir).filter((file) => file.endsWith('.md')).sort()) {
+      parts.push(fs.readFileSync(path.join(dir, name), 'utf8').trim());
+    }
+  }
+  fs.writeFileSync(path.join(DIST, 'llms-full.txt'), parts.join('\n\n---\n\n') + '\n');
+}
+
+const sitemapLatest =
+  sitemapRoutes
+    .map((route) => lastmodFor(route))
+    .filter(Boolean)
+    .sort()
+    .pop() || BUILD_TIME;
 fs.writeFileSync(path.join(DIST, 'sitemap-0.xml'), buildSitemap(sitemapRoutes, images));
-fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'), buildIndex());
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildIndex());
+fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'), buildIndex(sitemapLatest));
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildIndex(sitemapLatest));
 
 console.log(`routes: ${routes.length} (redirects skipped in sitemap: ${redirectRoutes.size})`);
 console.log(`og images: ${[...ogImages.values()].filter((og) => og.url.startsWith('/og/')).length} cropped, ${[...ogImages.values()].filter((og) => !og.url.startsWith('/og/')).length} fell back to default`);

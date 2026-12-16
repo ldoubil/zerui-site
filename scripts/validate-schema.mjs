@@ -40,7 +40,9 @@ const PAGE_TYPES = [
   { test: /^\/guides\/$/, expect: ['WebPage', 'FAQPage'] },
   { test: /^\/custom\/oem\/$/, expect: ['WebPage', 'FAQPage'] },
   { test: /^\/about\/$/, expect: ['AboutPage'] },
-  { test: /^\/(custom|case-studies|resources\/compliance|resources\/shipping|resources\/installation|privacy)\/$/, expect: ['WebPage'] },
+  { test: /^\/search\/$/, expect: ['SearchResultsPage'] },
+  { test: /^\/resources\/installation\/$/, expect: ['WebPage', 'HowTo'] },
+  { test: /^\/(custom|case-studies|resources\/compliance|resources\/shipping|privacy)\/$/, expect: ['WebPage'] },
   { test: /^\/resources\/$/, expect: ['CollectionPage'] },
 ];
 

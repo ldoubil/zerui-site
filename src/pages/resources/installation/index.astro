@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import InquiryCard from '../../../components/InquiryCard.astro';
-import { breadcrumb, localized, webPage } from '../../../lib/schema';
+import { breadcrumb, howTo, localized, webPage } from '../../../lib/schema';
 
 const checklist = [
   {
@@ -101,6 +101,18 @@ const checklist = [
         zh: '基础与承重、搬运通道与吊装、水电燃气与排水、环境与遮蔽、安装顺序与交付后维护。',
         en: 'Foundation and load, access and lifting, utilities and drainage, exposure, installation sequence and aftercare.',
       },
+    }),
+    howTo(lang, {
+      path: '/resources/installation/',
+      name: { zh: '户外厨房安装前准备', en: 'Preparing an outdoor kitchen installation' },
+      description: {
+        zh: '安装一台户外厨房舱之前需要确认的六项内容。',
+        en: 'Six things to confirm before installing an outdoor kitchen pod.',
+      },
+      steps: checklist.map((item) => ({
+        name: { zh: item.titleZh, en: item.titleEn },
+        text: { zh: item.bodyZh[0], en: item.bodyEn[0] },
+      })),
     }),
     breadcrumb(lang, [
       { name: { zh: '首页', en: 'Home' }, path: '/' },
