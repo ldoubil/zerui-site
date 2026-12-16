@@ -1,0 +1,255 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import InquiryCard from '../../components/InquiryCard.astro';
+import { solutions } from '../../data/solutions';
+import { faqGroups } from '../../data/faq';
+import { breadcrumb, collectionPage, faqPage, localized } from '../../lib/schema';
+
+const domesticGroup = faqGroups.find((group) => group.id === 'domestic');
+const hubFaq = (domesticGroup?.items ?? []).filter((item) =>
+  ['domestic-projects', 'domestic-price', 'domestic-install'].includes(item.id)
+);
+
+const steps = [
+  {
+    titleZh: '先看场地与通道',
+    titleEn: 'Start with the site and access',
+    descZh:
+      '量出可用长度、进深与净高，确认门洞、台阶、转角和吊装落点。通道允许、希望一次成型选整机；通道窄或分期投入选模块化或折叠款。',
+    descEn:
+      'Measure usable length, depth and height, and check doorways, steps, corners and the lifting position. Clear access and a one-piece install point to a complete pod; narrow access or phased investment points to modular or Foldable.',
+  },
+  {
+    titleZh: '再看使用频率与运营',
+    titleEn: 'Then how often it will be used',
+    descZh:
+      '家庭日常、民宿旺季接待、营地集中使用或餐饮连续出品，对应的宽度、台面长度、设备数量与清洁维护方式并不相同。',
+    descEn:
+      'Family use, peak-season guesthouse service, busy campsite kitchens and continuous commercial output call for different widths, worktop lengths, equipment counts and cleaning routines.',
+  },
+  {
+    titleZh: '最后确认水电与气候',
+    titleEn: 'Then utilities and climate',
+    descZh:
+      '国内项目按 220V 预留电源，给排水与燃气或电按设备确认；沿海、多雨或北方冻融环境，把防腐、防水与防冻要求写进确认图纸。',
+    descEn:
+      'Domestic projects are prepared for 220V, with water, drainage and gas or electric confirmed for the chosen equipment. For coastal, rainy or freeze–thaw sites, put corrosion, waterproofing and frost requirements on the approved drawings.',
+  },
+];
+
+const resources = [
+  {
+    zh: '户外厨房价格与报价说明',
+    en: 'Outdoor kitchen pricing and quote factors',
+    href: '/guides/price/',
+  },
+  {
+    zh: '采购与安装指南',
+    en: 'Buying and installation guide',
+    href: '/guides/',
+  },
+  {
+    zh: '完整产品目录 2026（尺寸、重量、配置与价格）',
+    en: 'Full catalogue 2026: dimensions, weights, configuration and prices',
+    href: '/products/catalogue/',
+  },
+  {
+    zh: '在线配置，实时看价',
+    en: 'Configure online and see prices live',
+    href: '/products/configurator/',
+  },
+];
+---
+
+<Layout
+  path="/solutions/"
+  current="/solutions/"
+  titleZh="户外厨房场景方案：民宿、露营地、别墅庭院与商业项目｜ZERUI 泽锐"
+  titleEn="Outdoor Kitchen Solutions by Setting | ZERUI"
+  descZh="按使用场景选择户外厨房：民宿与农家乐、露营地公共厨房、别墅庭院与自建房、餐饮外摆与文旅项目，说明各场景的配置思路、水电条件、安装基础与价格构成。"
+  descEn="Choose an outdoor kitchen by setting: homestays, campsites, villas and terraces, or commercial projects. Layout, utilities, installation and pricing explained."
+  schema={localized((lang) => [
+    collectionPage(lang, {
+      path: '/solutions/',
+      name: { zh: '户外厨房场景方案', en: 'Outdoor Kitchen Solutions by Setting' },
+      description: {
+        zh: '按民宿、露营地、别墅庭院与商业项目整理户外厨房的配置思路。',
+        en: 'Outdoor kitchen configurations for homestays, campsites, villas and commercial projects.',
+      },
+      items: solutions.map((item) => ({
+        name: { zh: item.titleZh, en: item.titleEn },
+        path: `/solutions/${item.slug}/`,
+      })),
+    }),
+    faqPage(lang, '/solutions/', hubFaq),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '场景方案', en: 'Solutions' } },
+    ]),
+  ])}
+>
+  <PageHero
+    eyebrowZh="SCENARIOS"
+    eyebrowEn="SCENARIOS"
+    titleZh="户外厨房场景方案"
+    titleEn="Outdoor Kitchen Solutions by Setting"
+    ledeZh="同一套户外厨房，放进不同场地，配置重点并不相同。先看使用频率、动线、天气与水电条件，再定型号、尺寸与设备。"
+    ledeEn="The same outdoor kitchen works differently in different settings. Start with use, flow, weather and utilities, then choose the model, size and equipment."
+  >
+    <div class="page-hero-meta">
+      <span data-en="4 settings">4 类场景</span>
+      <span data-en="1 unit minimum">1 台起订</span>
+      <span data-en="Built to drawings">按图纸定制</span>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="principles principles--four">
+        {
+          solutions.map((item) => (
+            <div class="principle">
+              <span class="step-no">{item.no}</span>
+              <h2 class="sol-card-title">
+                <a href={`/solutions/${item.slug}/`} data-en={item.nameEn}>
+                  {item.nameZh}
+                </a>
+              </h2>
+              <p data-en={item.ledeEn}>{item.ledeZh}</p>
+              <a
+                class="principle-link"
+                href={`/solutions/${item.slug}/`}
+                data-en="View the solution →"
+              >
+                查看方案 →
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="HOW TO CHOOSE">选型顺序</p>
+          <h2 class="section-title" data-en="Choose the setting first, then the configuration">
+            先选场景，再定配置
+          </h2>
+        </div>
+      </div>
+      <div class="principles">
+        {
+          steps.map((step, index) => (
+            <div class="principle">
+              <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
+              <h3 data-en={step.titleEn}>{step.titleZh}</h3>
+              <p data-en={step.descEn}>{step.descZh}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="PRICING & RESOURCES">价格与资料</p>
+          <h2 class="section-title" data-en="Pricing and further reading">
+            价格与进一步了解
+          </h2>
+        </div>
+        <a class="section-link" href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+      </div>
+      <nav class="sol-links" aria-label="价格与资料" data-aria-en="Pricing and resources">
+        {
+          resources.map((link) => (
+            <a class="sol-link" href={link.href}>
+              <span data-en={link.en}>{link.zh}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="FAQ">常见问题</p>
+          <h2 class="section-title" data-en="Questions about domestic projects">
+            国内项目常见问题
+          </h2>
+        </div>
+        <a class="section-link" href="/faq/" data-en="All FAQ">全部问题</a>
+      </div>
+      <div class="faq-list" style="max-width:860px;">
+        {
+          hubFaq.map((entry) => (
+            <div class="faq-item" id={entry.id}>
+              <h3 class="faq-q">
+                <span class="idx">Q</span>
+                <span data-en={entry.q.en}>{entry.q.zh}</span>
+              </h3>
+              <p class="faq-a" data-en={entry.a.en}>{entry.a.zh}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <InquiryCard
+        eyebrowZh="YOUR SETTING"
+        eyebrowEn="YOUR SETTING"
+        titleZh="说说你的场地和用途"
+        titleEn="Tell us about your site and how it will be used"
+        descZh="场地照片或草图、可用尺寸、使用场景与预计人数、现有水电条件，是我们给出配置建议所需的基本信息。"
+        descEn="A site photo or sketch, available dimensions, the setting and expected numbers, and existing utilities are what we need to suggest a configuration."
+        secondaryLabelZh="查看完整目录"
+        secondaryLabelEn="See the full catalogue"
+        secondaryHref="/products/catalogue/"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sol-card-title {
+    margin-bottom: 12px;
+    font-size: 19px;
+    font-weight: 400;
+  }
+  .sol-card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .sol-card-title a:hover {
+    color: var(--brass);
+  }
+  .sol-links {
+    display: grid;
+    gap: 0;
+  }
+  .sol-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 2px;
+    border-top: 1px solid var(--line, #e3e1dc);
+    font-size: 17px;
+  }
+  .sol-links .sol-link:last-child {
+    border-bottom: 1px solid var(--line, #e3e1dc);
+  }
+</style>

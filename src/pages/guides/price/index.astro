@@ -1,0 +1,437 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import InquiryCard from '../../../components/InquiryCard.astro';
+import { rangeFamilies } from '../../../data/range';
+import { customSteps } from '../../../data/site';
+import { pricePair } from '../../../lib/price';
+import { breadcrumb, faqPage, localized, webPage } from '../../../lib/schema';
+
+const modelRows = rangeFamilies.flatMap((family) =>
+  family.models.map((model) => ({
+    family,
+    model,
+    price: pricePair(model.priceCNY),
+  }))
+);
+
+const costParts = [
+  {
+    titleZh: '结构与顶篷',
+    titleEn: 'Structure and canopy',
+    descZh: '框架、顶篷、推杆与铰链决定开合方式和抗风防雨能力，也是整机与简版、二代与三代的主要差别。',
+    descEn: 'Frame, canopy, actuators and hinges set how it opens and how it handles wind and rain — the main difference between models.',
+  },
+  {
+    titleZh: '柜体与五金',
+    titleEn: 'Cabinets and hardware',
+    descZh: '304 不锈钢柜体、门板、抽屉、层板与户外五金，按柜体数量和内部配置计价。',
+    descEn: '304 stainless cabinets, doors, drawers, shelves and outdoor hardware, priced by the number and internal fit-out of units.',
+  },
+  {
+    titleZh: '台面与收边',
+    titleEn: 'Worktop and edges',
+    descZh: '岩板、石英石或不锈钢，厚度、收边方式与设备开孔都会影响台面部分的成本。',
+    descEn: 'Sintered stone, quartz or stainless steel; thickness, edge profile and equipment cut-outs all affect the worktop cost.',
+  },
+  {
+    titleZh: '设备清单',
+    titleEn: 'Equipment list',
+    descZh: '烤炉尺寸与炉头数、水槽与龙头、冰箱、电磁炉、油烟机与音响，按选配逐项计。',
+    descEn: 'Grill size and burners, sink and tap, fridge, induction, hood and audio are each priced as selected options.',
+  },
+  {
+    titleZh: '表面处理',
+    titleEn: 'Surface finish',
+    descZh: '拉丝本色与按色板喷涂的工序不同；颜色、样块与批次确认后再排产。',
+    descEn: 'Brushed steel and a coated colour involve different processes; colour and samples are approved before production.',
+  },
+  {
+    titleZh: '运输与安装',
+    titleEn: 'Freight and installation',
+    descZh: '按项目地点、楼层、卸货与吊装条件核算运费；安装可按项目协调或由当地团队完成，单独计价。',
+    descEn: 'Freight follows destination, floor, unloading and lifting conditions; installation can be arranged or handled locally, priced separately.',
+  },
+];
+
+const priceFactors = [
+  {
+    titleZh: '宽度与进深',
+    titleEn: 'Width and depth',
+    descZh: '2.25 / 2.85 / 3.50 m 宽度与 0.96 / 0.73 m 进深对应不同用料与台面长度，宽度越大基础价越高。',
+    descEn: 'Widths of 2.25, 2.85 and 3.50 m and depths of 0.96 or 0.73 m use different amounts of material and worktop; wider units cost more.',
+  },
+  {
+    titleZh: '顶篷与开合方式',
+    titleEn: 'Canopy and opening type',
+    descZh: '二代外置推杆、三代隐藏推杆、简版开放框架与折叠款，结构复杂度不同，价格区间也不同。',
+    descEn: '2nd Generation surface actuators, 3rd Generation concealed actuators, the Simple open frame and the Foldable differ in complexity and price.',
+  },
+  {
+    titleZh: '设备与配置',
+    titleEn: 'Equipment and configuration',
+    descZh: '是否含水槽、冰箱、电磁炉、油烟机与音响，烤炉尺寸与炉头数，都会让总价上下浮动。',
+    descEn: 'Whether sink, fridge, induction, hood and audio are included, plus grill size and burners, moves the total up or down.',
+  },
+  {
+    titleZh: '台面材质与表面',
+    titleEn: 'Worktop and finish',
+    descZh: '岩板、石英石与不锈钢的加工方式不同；拉丝本色与喷涂颜色、样块确认也会影响成本。',
+    descEn: 'Sintered stone, quartz and stainless are machined differently; brushed steel versus a coated colour and sample approval also affect cost.',
+  },
+  {
+    titleZh: '数量、定制与交期',
+    titleEn: 'Quantity, customisation and timing',
+    descZh: '单台与批量分别排期；尺寸、布局、设备开孔与品牌包装的定制改动按范围评估。',
+    descEn: 'Single units and batches are scheduled separately; custom changes to size, layout, cut-outs and branding are assessed by scope.',
+  },
+];
+
+const quoteInfo = [
+  {
+    zh: '场地照片或草图，以及可用的长度、进深和净高',
+    en: 'Site photos or a sketch, with available length, depth and clear height',
+  },
+  {
+    zh: '使用场景、预计人数或客流，以及是否需要顶篷',
+    en: 'The setting, expected guest numbers or traffic, and whether cover is needed',
+  },
+  {
+    zh: '想用的设备清单（烤炉、水槽、冰箱、电磁炉、油烟机等）',
+    en: 'The equipment list you have in mind (grill, sink, fridge, induction, hood and so on)',
+  },
+  {
+    zh: '项目地点、楼层与通道情况、期望交付时间',
+    en: 'Project location, floor and access, and your target delivery date',
+  },
+];
+
+const priceFaq = [
+  {
+    id: 'price-how-much',
+    q: { zh: '户外厨房一套多少钱？', en: 'How much does an outdoor kitchen cost?' },
+    a: {
+      zh: '基础配置从人民币 2 万元起（折叠款 2250），完整配置的二代与三代按宽度约 2.7 万至 3.7 万元；选装、台面材质、运输与安装另计，以书面报价为准。',
+      en: 'Base configurations start from CNY 20,000 (Foldable 2250); full 2nd and 3rd Generation units run about CNY 27,000 to 37,000 by width. Options, worktop, freight and installation are additional, confirmed in a written quote.',
+    },
+  },
+  {
+    id: 'price-difference',
+    q: { zh: '为什么同样是户外厨房，价格差很多？', en: 'Why do outdoor kitchen prices vary so much?' },
+    a: {
+      zh: '结构形式（带顶篷升降、开放框架或折叠）、不锈钢用料、台面材质、设备品牌与数量、表面处理与定制程度都不同。看报价时要逐项核对包含项，而不只比较总价。',
+      en: 'Structure (lifting canopy, open frame or foldable), stainless specification, worktop material, equipment brand and count, finish and customisation all differ. Compare what each quote includes item by item, not just the total.',
+    },
+  },
+  {
+    id: 'price-freight',
+    q: { zh: '报价含运费和安装吗？', en: 'Does the quote include freight and installation?' },
+    a: {
+      zh: '目录基础价不含税费、运费与安装。运费按项目地点、楼层、卸货与吊装条件核算；安装可按项目协调或由当地团队完成，费用单独确认。',
+      en: 'Catalogue base prices exclude tax, freight and installation. Freight is quoted for the destination, floor, unloading and lifting conditions; installation can be arranged per project or by a local team, priced separately.',
+    },
+  },
+  {
+    id: 'price-minimum',
+    q: { zh: '可以只买一台吗？生产要多久？', en: 'Can I order a single unit, and how long does production take?' },
+    a: {
+      zh: '可以，1 件起订。标准配置生产约 20 天，从图纸与色板书面确认后计算；定制改动与批量项目按范围单独确认排期。',
+      en: 'Yes, the minimum is one unit. Standard production takes about 20 days from written approval of drawings and colour samples; custom changes and batch orders are scheduled by scope.',
+    },
+  },
+];
+
+const related = [
+  { zh: '户外厨房场景方案：按场地选配置', en: 'Outdoor kitchen solutions by setting', href: '/solutions/' },
+  { zh: '完整产品目录 2026', en: 'Full catalogue 2026', href: '/products/catalogue/' },
+  { zh: '在线配置，实时看价', en: 'Configure online and see prices live', href: '/products/configurator/' },
+  { zh: '安装前准备清单', en: 'Installation preparation checklist', href: '/resources/installation/' },
+  { zh: '定制流程与 OEM', en: 'Custom process and OEM', href: '/custom/' },
+];
+---
+
+<Layout
+  path="/guides/price/"
+  current="/guides/"
+  titleZh="户外厨房价格指南：基础价格区间、价格构成与报价说明｜ZERUI 泽锐"
+  titleEn="Outdoor Kitchen Price Guide: Base Prices & Quote Factors | ZERUI"
+  descZh="户外厨房价格由结构、柜体、台面、设备、表面处理、运输与安装共同决定。本文说明四大系列基础价格区间、影响价格的因素、报价需要提供的信息与常见问题。"
+  descEn="How outdoor kitchen prices are built up: base prices by series, structure, worktop, equipment, finish, freight, installation and what to send for a quote."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/guides/price/',
+      name: { zh: '户外厨房价格与报价说明', en: 'Outdoor Kitchen Price Guide' },
+      description: {
+        zh: '四大系列基础价格区间、价格构成、影响因素与报价所需信息。',
+        en: 'Base price ranges by series, what drives cost, and what to send for a quote.',
+      },
+    }),
+    faqPage(lang, '/guides/price/', priceFaq),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '采购指南', en: 'Buying Guide' }, path: '/guides/' },
+      { name: { zh: '价格与报价', en: 'Pricing' } },
+    ]),
+  ])}
+>
+  <PageHero
+    eyebrowZh="PRICING"
+    eyebrowEn="PRICING"
+    titleZh="户外厨房价格与报价说明"
+    titleEn="Outdoor Kitchen Pricing Explained"
+    ledeZh="先看基础配置的价格区间，再看哪些选配会改变总价，最后确认运费与安装的核算方式。"
+    ledeEn="Start with base configuration ranges, then see which options change the total, and how freight and installation are calculated."
+  >
+    <div class="page-hero-meta">
+      <span data-en="1 unit minimum">1 台起订</span>
+      <span data-en="About 20 days standard">标准配置约 20 天</span>
+      <span data-en="Written quote prevailing">以书面报价为准</span>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="guide-read">
+        <p
+          class="guide-read-intro"
+          data-en="An outdoor kitchen is not a single price. It is a structure, a set of cabinets and a worktop, a list of equipment, a finish, and transport and installation to your site. The tables below show the 2026 catalogue base prices by series and model so you can see where the range starts, then explain what moves the final figure."
+        >
+          户外厨房不是一个统一单价，而是由结构、柜体与台面、设备清单、表面处理，以及运输和安装共同组成。下面的表格先列出 2026
+          目录中四大系列、九款型号的基础配置价，再说明哪些因素会让最终价格变化。
+        </p>
+      </div>
+
+      <div class="section-head" style="margin-top:48px;">
+        <div>
+          <p class="eyebrow" data-en="BASE PRICES 2026">基础配置价</p>
+          <h2 class="section-title" data-en="Base prices by series and model">
+            基础配置价格区间
+          </h2>
+        </div>
+        <a class="section-link" href="/products/catalogue/" data-en="Full catalogue">完整目录</a>
+      </div>
+
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col" data-en="Series">系列</th>
+              <th scope="col" data-en="Model & size">型号与外形尺寸</th>
+              <th scope="col" data-en="Base price">基础配置价</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              modelRows.map(({ family, model, price }) => (
+                <tr>
+                  <td>
+                    <span data-en={family.nameEn}>{family.nameZh}</span>
+                    <br />
+                    <span class="price-sub" data-en={family.tagEn}>{family.tagZh}</span>
+                  </td>
+                  <td>
+                    {model.model} · {model.size}
+                  </td>
+                  <td data-en={price.en}>{price.zh}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p
+        class="note"
+        data-en="Prices above are the 2026 catalogue base configurations, in CNY. Tax, freight and installation are excluded; options, worktop material and custom changes are confirmed in the final written quotation."
+      >
+        以上为 2026 目录基础配置价（人民币），不含税费、运费与安装；选装、台面材质与定制项以最终书面报价确认。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="WHAT YOU PAY FOR">价格构成</p>
+          <h2 class="section-title" data-en="What the price is made of">
+            价格由哪几部分组成
+          </h2>
+        </div>
+      </div>
+      <div class="principles">
+        {
+          costParts.map((part, index) => (
+            <div class="principle">
+              <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
+              <h3 data-en={part.titleEn}>{part.titleZh}</h3>
+              <p data-en={part.descEn}>{part.descZh}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split split--text">
+        <div>
+          <p class="eyebrow" data-en="PRICE FACTORS">影响因素</p>
+          <h2 class="section-title" data-en="What changes the final figure">
+            哪些因素会让价格变化
+          </h2>
+        </div>
+        <div>
+          <ul class="plain-list">
+            {
+              priceFactors.map((factor, index) => (
+                <li>
+                  <span class="idx">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <strong data-en={factor.titleEn}>{factor.titleZh}</strong>
+                    <span data-en={factor.descEn}>{factor.descZh}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="GETTING A QUOTE">报价流程</p>
+          <h2 class="section-title" data-en="How to get an accurate quote">
+            怎么拿到更准确的报价
+          </h2>
+        </div>
+        <a class="section-link" href="/custom/" data-en="Custom process">定制流程</a>
+      </div>
+      <div class="principles principles--four">
+        {
+          customSteps.map((step) => (
+            <div class="principle">
+              <span class="step-no">{step.no}</span>
+              <h3 data-en={step.titleEn}>{step.titleZh}</h3>
+              <p data-en={step.descEn}>{step.descZh}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="split split--text" style="margin-top:56px;">
+        <div>
+          <p class="eyebrow" data-en="SEND US">发来这些信息</p>
+          <p class="lede" data-en="The more specific the brief, the closer the first quote.">
+            信息越具体，第一版报价越接近最终价格。
+          </p>
+        </div>
+        <div>
+          <ul class="plain-list">
+            {
+              quoteInfo.map((info, index) => (
+                <li>
+                  <span class="idx">{String(index + 1).padStart(2, '0')}</span>
+                  <span data-en={info.en}>{info.zh}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="FAQ">常见问题</p>
+          <h2 class="section-title" data-en="Pricing questions">
+            价格与报价常见问题
+          </h2>
+        </div>
+        <a class="section-link" href="/faq/" data-en="All FAQ">全部问题</a>
+      </div>
+      <div class="faq-list" style="max-width:860px;">
+        {
+          priceFaq.map((entry) => (
+            <div class="faq-item" id={entry.id}>
+              <h3 class="faq-q">
+                <span class="idx">Q</span>
+                <span data-en={entry.q.en}>{entry.q.zh}</span>
+              </h3>
+              <p class="faq-a" data-en={entry.a.en}>{entry.a.zh}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="RELATED">相关资料</p>
+          <h2 class="section-title" data-en="Related pages">
+            继续了解
+          </h2>
+        </div>
+        <a class="section-link" href="/guides/" data-en="Buying guide">采购指南</a>
+      </div>
+      <nav class="price-links" aria-label="相关资料" data-aria-en="Related pages">
+        {
+          related.map((link) => (
+            <a class="price-link" href={link.href}>
+              <span data-en={link.en}>{link.zh}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <InquiryCard
+        eyebrowZh="GET A QUOTE"
+        eyebrowEn="GET A QUOTE"
+        titleZh="把场地和需求发过来，给你一份按配置列明的报价"
+        titleEn="Send your site and brief for an itemised quote"
+        descZh="告诉我们尺寸、使用场景、想放的设备与项目地点，我们会先给配置方向，再按图纸与选配逐项报价。"
+        descEn="Tell us dimensions, the setting, equipment you have in mind and the project location; we suggest a configuration first, then quote item by item from drawings and options."
+        secondaryLabelZh="查看场景方案"
+        secondaryLabelEn="Solutions by setting"
+        secondaryHref="/solutions/"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .price-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .price-links {
+    display: grid;
+    gap: 0;
+  }
+  .price-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 2px;
+    border-top: 1px solid var(--line, #e3e1dc);
+    font-size: 17px;
+  }
+  .price-links .price-link:last-child {
+    border-bottom: 1px solid var(--line, #e3e1dc);
+  }
+</style>

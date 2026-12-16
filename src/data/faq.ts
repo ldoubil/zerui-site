@@ -78,6 +78,52 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
     ],
   },
   {
+    id: 'domestic',
+    title: { zh: '国内项目', en: 'China projects' },
+    items: [
+      {
+        id: 'domestic-projects',
+        q: { zh: '你们接国内项目吗？可以做哪些场景？', en: 'Do you supply projects in China?' },
+        a: {
+          zh: '接。国内项目与海外订单在同一工厂生产，可按民宿、露营地、别墅庭院、餐饮外摆等场景配置，1 件起订，标准配置约 20 天。尺寸、颜色、设备与水电位置按图纸确认。',
+          en: 'Yes. Domestic projects are built in the same factory as export orders, configured for homestays, campsites, villa gardens, restaurant terraces and similar settings. One-unit minimum; standard production about 20 days. Dimensions, colour, equipment and utility positions follow approved drawings.',
+        },
+      },
+      {
+        id: 'domestic-price',
+        q: { zh: '国内报价含运费和安装吗？', en: 'Does a domestic quote include freight and installation?' },
+        a: {
+          zh: '目录基础价不含税费、运费与安装。运费按项目地点、楼层或吊装条件核算；安装可按项目协调或由当地团队完成，费用单独确认，以书面报价为准。',
+          en: 'Catalogue base prices exclude tax, freight and installation. Freight is quoted for the destination, floor and lifting conditions; installation can be arranged per project or handled by a local team, priced separately and confirmed in writing.',
+        },
+      },
+      {
+        id: 'domestic-utilities',
+        q: { zh: '国内项目用电和燃气怎么预留？', en: 'How are power and gas prepared for projects in China?' },
+        a: {
+          zh: '国内项目按 220V 预留电源；燃气类型与设备（燃气、电或双燃料）按当地条件和设备清单确认。水电燃气接口位置随确认图纸给出，接管由当地持证人员完成。',
+          en: 'Domestic projects are prepared for 220V power; gas type and equipment (gas, electric or dual-fuel) follow the site and equipment list. Utility positions are issued with the approved drawings, with connections made by licensed local trades.',
+        },
+      },
+      {
+        id: 'domestic-install',
+        q: { zh: '国内安装需要我们准备什么？', en: 'What should we prepare for installation in China?' },
+        a: {
+          zh: '准备平整硬化的基础、搬运与吊装通道，以及已到位的给排水、电源和燃气接口。整机重约 530–1000 kg（按型号），需要叉车或吊车配合；通道不足时可改为模块化交付。',
+          en: 'Prepare a level, hard base, access for moving and lifting, and water, drainage, power and gas brought to the agreed points. Units weigh about 530–1000 kg by model and need a forklift or crane; where access is short, switch to modular delivery.',
+        },
+      },
+      {
+        id: 'domestic-warranty',
+        q: { zh: '国内项目的保修和备件怎么处理？', en: 'How do warranty and spare parts work for domestic projects?' },
+        a: {
+          zh: '保修 1 年并提供备件，具体条款按订单确认。铰链、滑轨、把手等常用件可按订单记录补发；使用与清洁说明在交付时一并提供。',
+          en: 'A 1-year warranty with spare parts is provided, with terms confirmed per order. Common parts such as hinges, runners and handles can be reissued against the order record; use and care instructions are provided at handover.',
+        },
+      },
+    ],
+  },
+  {
     id: 'quote',
     title: { zh: '报价与订单', en: 'Quotes & orders' },
     items: [
@@ -234,6 +280,31 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
 // 部分问答文末的「相关页面」内链，按条目 id 对应
 export const faqLinks: Record<string, { href: string; zh: string; en: string }> = {
   'what-is-a-pod': { href: '/products/', zh: '相关页面：产品系列', en: 'Related: the product range' },
+  'domestic-projects': {
+    href: '/solutions/',
+    zh: '相关页面：场景方案',
+    en: 'Related: solutions by setting',
+  },
+  'domestic-price': {
+    href: '/guides/price/',
+    zh: '相关页面：价格与报价说明',
+    en: 'Related: pricing and quotes',
+  },
+  'domestic-utilities': {
+    href: '/resources/installation/',
+    zh: '相关页面：安装前准备',
+    en: 'Related: installation preparation',
+  },
+  'domestic-install': {
+    href: '/resources/installation/',
+    zh: '相关页面：安装前准备',
+    en: 'Related: installation preparation',
+  },
+  'domestic-warranty': {
+    href: '/about/#contact',
+    zh: '相关页面：联系我们',
+    en: 'Related: contact us',
+  },
   'minimum-order': { href: '/custom/#dealer', zh: '相关页面：经销商计划', en: 'Related: dealer program' },
   'lead-time': { href: '/resources/shipping/', zh: '相关页面：包装与运输', en: 'Related: packing & shipping' },
   customise: { href: '/custom/', zh: '相关页面：定制与 OEM', en: 'Related: custom & OEM' },

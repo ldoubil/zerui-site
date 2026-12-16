@@ -24,6 +24,12 @@ const EN_TITLES = {
   '/custom/': 'Custom Outdoor Kitchens, OEM & Dealer Program | ZERUI',
   '/faq/': 'Outdoor Kitchen FAQ: MOQ, Shipping & Certification | ZERUI',
   '/guides/': 'Outdoor Kitchen Buying & Installation Guide | ZERUI',
+  '/guides/price/': 'Outdoor Kitchen Price Guide: Base Prices & Quote Factors | ZERUI',
+  '/solutions/': 'Outdoor Kitchen Solutions by Setting | ZERUI',
+  '/solutions/homestay/': 'Outdoor Kitchen for Homestays & Farm Stays | ZERUI',
+  '/solutions/camping/': 'Outdoor Kitchen for Campsites & Outdoor Bases | ZERUI',
+  '/solutions/villa/': 'Outdoor Kitchen for Villas, Courtyards & Terraces | ZERUI',
+  '/solutions/commercial/': 'Outdoor Kitchens for Restaurant Terraces & Projects | ZERUI',
   '/news/': 'Outdoor Kitchen News & Factory Updates | ZERUI',
   '/news/winter-packing-and-frost/': 'The Day the Yard Froze Over: Packing Pods | ZERUI News',
   '/news/stainless-steel-vs-aluminium/': 'Why We Use Stainless Steel, Not Aluminium | ZERUI News',
@@ -66,6 +72,12 @@ const SOURCE_FILES = {
   '/custom/': 'src/pages/custom/index.astro',
   '/faq/': 'src/pages/faq/index.astro',
   '/guides/': 'src/pages/guides/index.astro',
+  '/guides/price/': 'src/pages/guides/price/index.astro',
+  '/solutions/': 'src/pages/solutions/index.astro',
+  '/solutions/homestay/': 'src/pages/solutions/[slug].astro',
+  '/solutions/camping/': 'src/pages/solutions/[slug].astro',
+  '/solutions/villa/': 'src/pages/solutions/[slug].astro',
+  '/solutions/commercial/': 'src/pages/solutions/[slug].astro',
   '/news/': 'src/pages/news/index.astro',
   '/news/winter-packing-and-frost/': 'src/pages/news/[slug].astro',
   '/news/stainless-steel-vs-aluminium/': 'src/pages/news/[slug].astro',
@@ -411,6 +423,7 @@ const DATA_DEPS = {
   pods: ['src/data/pods.ts'],
   faq: ['src/data/faq.ts'],
   site: ['src/data/site.ts'],
+  solutions: ['src/data/solutions.ts'],
 };
 
 function depsFor(route) {
@@ -422,7 +435,9 @@ function depsFor(route) {
   if (route.startsWith('/news')) files.push(...DATA_DEPS.news);
   if (route.startsWith('/product/')) files.push(...DATA_DEPS.pods, ...DATA_DEPS.range);
   if (route.startsWith('/products')) files.push(...DATA_DEPS.range);
-  if (route === '/' || route === '/faq/') files.push(...DATA_DEPS.faq);
+  if (route === '/' || route === '/faq/' || route === '/solutions/') files.push(...DATA_DEPS.faq);
+  if (route.startsWith('/solutions')) files.push(...DATA_DEPS.solutions);
+  if (route === '/guides/price/') files.push(...DATA_DEPS.range);
   if (
     route === '/' ||
     /^\/products\/(catalogue|compare|configuration|configurator|loading)\//.test(route)
@@ -647,6 +662,22 @@ function buildSitemap(routes, images) {
   );
 }
 
+function buildZhSitemap(routes) {
+  const entries = routes.map((route) => {
+    const lm = lastmodFor(route);
+    return (
+      `  <url>\n    <loc>${abs(zhPath(route))}</loc>\n` +
+      (lm ? `    <lastmod>${lm}</lastmod>\n` : '') +
+      `  </url>`
+    );
+  });
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `${entries.join('\n')}\n</urlset>\n`
+  );
+}
+
 function buildIndex(latest) {
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -851,6 +882,18 @@ fs.writeFileSync(path.join(DIST, 'zh', 'search-index.json'), JSON.stringify(sear
     '',
     'Languages: English at / , Chinese at /zh/ . Every page has hreflang alternates; news articles are also available as Markdown at /news/<slug>.md and /zh/news/<slug>.md.',
     '',
+    '## 中文摘要（面向国内项目）',
+    '',
+    '- 公司：泽锐（ZERUI Outdoor Kitchens），山东临沂户外厨房制造工厂，2019 年成立，自有工厂 5,000 ㎡，团队 60+ 人，月产能 200+ 件',
+    '- 产品：不锈钢户外厨房舱（二代 / 三代 / 折叠款 / 简版）、模块化户外厨房系统、嵌入式与独立式烧烤炉、不锈钢柜体与配件',
+    '- 适用场景：民宿与农家乐、露营地与户外基地、别墅庭院与自建房、餐饮外摆与文旅项目',
+    '- 基础价格：人民币 20,000 元起（2026 目录基础配置价，不含税费、运费与安装；最终以书面报价为准）',
+    '- 起订与交期：1 件起订；标准配置生产约 20 天，从图纸与色板书面确认后计算',
+    '- 材质：舱体与柜体采用 304 不锈钢；台面可选岩板、石英石或不锈钢',
+    '- 外观专利：5 项外观设计专利，包括户外厨房（ZL 2025 3 0624697.9 / CN 309938993 S）、售卖亭、啤酒吧等',
+    '- 联系方式：电话 / WhatsApp +86 178 5399 3611；邮箱 zeruioutdoor@gmail.com',
+    '- 中文站：https://zeruioutdoor.com/zh/ ；中文站点地图：https://zeruioutdoor.com/sitemap-zh.xml',
+    '',
     '## Key facts',
     '',
     '- Company: ZERUI Outdoor Kitchens (泽锐 zerui), stainless steel outdoor kitchen manufacturer, not a trading company',
@@ -871,9 +914,11 @@ fs.writeFileSync(path.join(DIST, 'zh', 'search-index.json'), JSON.stringify(sear
     }
     lines.push('');
   }
-  lines.push('## Chinese', '');
-  for (const entry of searchIndex.zh.slice(0, 20)) {
-    lines.push(`- [${entry.title}](${ORIGIN}${entry.url})`);
+  lines.push('## Chinese / 中文页面', '');
+  for (const entry of searchIndex.zh) {
+    lines.push(
+      `- [${entry.title}](${ORIGIN}${entry.url})${entry.description ? `: ${entry.description}` : ''}`
+    );
   }
   lines.push('');
   fs.writeFileSync(path.join(DIST, 'llms.txt'), lines.join('\n'));
@@ -898,6 +943,7 @@ const sitemapLatest =
 fs.writeFileSync(path.join(DIST, 'sitemap-0.xml'), buildSitemap(sitemapRoutes, images));
 fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'), buildIndex(sitemapLatest));
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildIndex(sitemapLatest));
+fs.writeFileSync(path.join(DIST, 'sitemap-zh.xml'), buildZhSitemap(sitemapRoutes));
 
 console.log(`routes: ${routes.length} (redirects skipped in sitemap: ${redirectRoutes.size})`);
 console.log(`og images: ${[...ogImages.values()].filter((og) => og.url.startsWith('/og/')).length} cropped, ${[...ogImages.values()].filter((og) => !og.url.startsWith('/og/')).length} fell back to default`);
@@ -926,5 +972,24 @@ if (process.env.GITHUB_ACTIONS === 'true') {
     console.log(`indexnow: ${res.status} (${urlList.length} urls)`);
   } catch (error) {
     console.log(`indexnow skipped: ${error.message}`);
+  }
+}
+
+// 百度搜索资源平台「普通收录」主动推送：配置 BAIDU_PUSH_TOKEN 后启用，推送中文页面
+if (process.env.BAIDU_PUSH_TOKEN) {
+  const token = process.env.BAIDU_PUSH_TOKEN;
+  const urlList = sitemapRoutes.map((route) => abs(zhPath(route)));
+  try {
+    const res = await fetch(
+      `https://data.zz.baidu.com/urls?site=${encodeURIComponent(ORIGIN)}&token=${encodeURIComponent(token)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: urlList.join('\n'),
+      }
+    );
+    console.log(`baidu push: ${res.status} ${(await res.text()).slice(0, 200)}`);
+  } catch (error) {
+    console.log(`baidu push skipped: ${error.message}`);
   }
 }

@@ -37,7 +37,7 @@ const allFaq = faqGroups.flatMap((group) => group.items);
   >
     <div class="page-hero-meta">
       <span data-en={`${total} questions`}>{total} 个问题</span>
-      <span data-en="5 groups">5 个分组</span>
+      <span data-en={`${faqGroups.length} groups`}>{faqGroups.length} 个分组</span>
       <span data-en="Conditions stated">给条件，不给承诺</span>
     </div>
   </PageHero>

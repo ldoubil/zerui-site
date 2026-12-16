@@ -54,6 +54,7 @@ const graphFor = (lang: 'zh' | 'en') => ({
       content="户外厨房,户外厨房工厂,不锈钢户外厨房,定制户外厨房,户外厨房制造商,户外厨房OEM,泽锐,zerui,outdoor kitchen,outdoor kitchen manufacturer,custom outdoor kitchen,outdoor kitchen factory,stainless steel outdoor kitchen,modular outdoor kitchen"
     />
     <meta name="author" content="泽锐 zerui" />
+    {SITE.baiduVerification && <meta name="baidu-site-verification" content={SITE.baiduVerification} />}
     <meta
       name="robots"
       content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'}

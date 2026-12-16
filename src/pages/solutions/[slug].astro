@@ -1,0 +1,261 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import MediaBand from '../../components/MediaBand.astro';
+import InquiryCard from '../../components/InquiryCard.astro';
+import { solutions } from '../../data/solutions';
+import { images } from '../../lib/images';
+import { breadcrumb, faqPage, localized, webPage } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return solutions.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const path = `/solutions/${item.slug}/`;
+---
+
+<Layout
+  path={path}
+  current="/solutions/"
+  titleZh={item.metaTitleZh}
+  titleEn={item.metaTitleEn}
+  descZh={item.metaDescZh}
+  descEn={item.metaDescEn}
+  schema={localized((lang) => [
+    webPage(lang, {
+      path,
+      name: { zh: item.titleZh, en: item.titleEn },
+      description: { zh: item.metaDescZh, en: item.metaDescEn },
+    }),
+    faqPage(lang, path, item.faq),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '场景方案', en: 'Solutions' }, path: '/solutions/' },
+      { name: { zh: item.nameZh, en: item.nameEn } },
+    ]),
+  ])}
+>
+  <PageHero
+    eyebrowZh={`场景方案 / ${item.nameZh}`}
+    eyebrowEn={`SOLUTIONS / ${item.nameEn}`}
+    titleZh={item.titleZh}
+    titleEn={item.titleEn}
+    ledeZh={item.ledeZh}
+    ledeEn={item.ledeEn}
+  >
+    <div class="page-hero-meta">
+      {item.badges.map((badge) => <span data-en={badge.en}>{badge.zh}</span>)}
+    </div>
+  </PageHero>
+
+  <MediaBand
+    image={images[item.image]}
+    altZh={item.imageAltZh}
+    altEn={item.imageAltEn}
+    captionZh={item.imageCaptionZh}
+    captionEn={item.imageCaptionEn}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="guide-read">
+        {
+          item.introZh.map((paragraph, index) => (
+            <p class="guide-read-intro" data-en={item.introEn[index]}>
+              {paragraph}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="WHAT THIS SETTING NEEDS">场景要点</p>
+          <h2 class="section-title" data-en="What this setting needs">
+            这个场景要解决什么
+          </h2>
+        </div>
+      </div>
+      <div class="principles principles--four">
+        {
+          item.needs.map((need, index) => (
+            <div class="principle">
+              <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
+              <h3 data-en={need.titleEn}>{need.titleZh}</h3>
+              <p data-en={need.descEn}>{need.descZh}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="RECOMMENDED FORMS">推荐配置</p>
+          <h2 class="section-title" data-en="Recommended configurations">
+            推荐配置方向
+          </h2>
+        </div>
+        <span class="section-note" data-en="Confirmed on drawings">按现场图纸确认</span>
+      </div>
+      <div class="principles">
+        {
+          item.recommends.map((rec, index) => (
+            <div class="principle">
+              <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
+              <h3 data-en={rec.titleEn}>{rec.titleZh}</h3>
+              <p data-en={rec.descEn}>{rec.descZh}</p>
+              <a class="principle-link" href={rec.href} data-en={`${rec.linkEn} →`}>
+                {rec.linkZh} →
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="CONFIGURATION & SITE">配置与场地</p>
+          <h2 class="section-title" data-en="Configuration and site notes">
+            配置与场地要点
+          </h2>
+        </div>
+      </div>
+      <div class="split split--text">
+        <div>
+          <p class="eyebrow" data-en="CONFIGURATION">配置</p>
+          <ul class="plain-list">
+            {
+              item.config.map((row, index) => (
+                <li>
+                  <span class="idx">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <strong data-en={row.titleEn}>{row.titleZh}</strong>
+                    <span data-en={row.descEn}>{row.descZh}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow" data-en="SITE & UTILITIES">场地与水电</p>
+          <ul class="plain-list">
+            {
+              item.site.map((row, index) => (
+                <li>
+                  <span class="idx">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <strong data-en={row.titleEn}>{row.titleZh}</strong>
+                    <span data-en={row.descEn}>{row.descZh}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="FAQ">常见问题</p>
+          <h2 class="section-title" data-en="Questions for this setting">
+            这个场景常被问到的问题
+          </h2>
+        </div>
+        <a class="section-link" href="/faq/" data-en="All FAQ">全部问题</a>
+      </div>
+      <div class="faq-list" style="max-width:860px;">
+        {
+          item.faq.map((entry) => (
+            <div class="faq-item" id={entry.id}>
+              <h3 class="faq-q">
+                <span class="idx">Q</span>
+                <span data-en={entry.q.en}>{entry.q.zh}</span>
+              </h3>
+              <p class="faq-a" data-en={entry.a.en}>{entry.a.zh}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="RELATED">相关资料</p>
+          <h2 class="section-title" data-en="Related guides and pages">
+            相关方案与资料
+          </h2>
+        </div>
+        <a class="section-link" href="/solutions/" data-en="All solutions">全部场景方案</a>
+      </div>
+      <nav class="sol-links" aria-label="相关方案与资料" data-aria-en="Related solutions and pages">
+        {
+          item.related.map((link) => (
+            <a class="sol-link" href={link.href}>
+              <span data-en={link.en}>{link.zh}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <InquiryCard
+        eyebrowZh="THIS SETTING"
+        eyebrowEn="THIS SETTING"
+        titleZh="把你的场地和运营方式发过来"
+        titleEn="Send your site and how it will be used"
+        descZh="场地照片或草图、可用尺寸、预计使用人数、现有水电条件与设备想法，是我们给出配置建议所需的基本信息。"
+        descEn="A site photo or sketch, available dimensions, expected guest numbers, existing utilities and equipment ideas are what we need to suggest a configuration."
+        secondaryLabelZh="查看完整目录"
+        secondaryLabelEn="See the full catalogue"
+        secondaryHref="/products/catalogue/"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sol-links {
+    display: grid;
+    gap: 0;
+  }
+  .sol-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 2px;
+    border-top: 1px solid var(--line, #e3e1dc);
+    font-size: 17px;
+  }
+  .sol-links .sol-link:last-child {
+    border-bottom: 1px solid var(--line, #e3e1dc);
+  }
+</style>

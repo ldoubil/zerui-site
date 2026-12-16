@@ -4,8 +4,14 @@ export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://zeruioutdoor.com');
   const sitemapUrl = new URL('sitemap-index.xml', base).href;
 
-  // 显式放开主流搜索引擎与 AI 检索爬虫；站点摘要与文章索引见 /llms.txt
+  // 显式放开国内搜索引擎与主流 AI 检索爬虫；站点摘要与文章索引见 /llms.txt
   const aiBots = [
+    'Baiduspider',
+    'Baiduspider-render',
+    '360Spider',
+    'Sogou web spider',
+    'Bytespider',
+    'YisouSpider',
     'GPTBot',
     'OAI-SearchBot',
     'ChatGPT-User',
@@ -34,6 +40,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '# AI-readable site summary: https://zeruioutdoor.com/llms.txt',
     '# Full text for AI search: https://zeruioutdoor.com/llms-full.txt',
+    '# Chinese-only sitemap for Baidu: https://zeruioutdoor.com/sitemap-zh.xml',
     `Sitemap: ${sitemapUrl}`,
     '',
   ].join('\n');
