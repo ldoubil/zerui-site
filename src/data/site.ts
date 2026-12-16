@@ -11,7 +11,7 @@ export const SITE = {
   phoneHref: '+8617853993611',
   email: 'zeruioutdoor@gmail.com',
   /** 百度搜索资源平台「HTML 标签验证」的 content 值；留空则不输出 meta 标签 */
-  baiduVerification: '',
+  baiduVerification: 'codeva-1yQPbHJPfL',
 };
 
 export const navItems = [
