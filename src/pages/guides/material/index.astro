@@ -1,0 +1,350 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import MediaBand from '../../../components/MediaBand.astro';
+import InquiryCard from '../../../components/InquiryCard.astro';
+import { images } from '../../../lib/images';
+import { breadcrumb, faqPage, localized, webPage } from '../../../lib/schema';
+
+const bodySections = [
+  {
+    no: '01',
+    labelZh: '舱体与柜体',
+    labelEn: 'Body & cabinets',
+    titleZh: '为什么舱体与柜体用 304 不锈钢',
+    titleEn: 'Why the body and cabinets use 304 stainless steel',
+    paragraphsZh: [
+      '户外厨房舱要挂柜门、台面、油烟机和顶棚推杆，还要靠近炉火、常年放在户外。夹芯铝板看上去厚，但面板薄，铰链和推杆的固定点受力容易下陷；铝受热后强度下降也比不锈钢快。我们的舱体与柜体选用 304 不锈钢板，日常磕碰不容易留下坑。',
+      '柜体内部、背板与五金这些看不见的位置，同样按户外环境选材：不锈钢铰链与滑轨、外露焊缝打磨处理。整舱使用同一种金属，也避免了铝皮与不锈钢紧固件在潮湿环境里接触产生电偶腐蚀。',
+    ],
+    paragraphsEn: [
+      'An outdoor kitchen pod carries cabinet doors, a worktop, a hood and canopy actuators, sits beside a hot grill and stays outside all year. Aluminium sandwich panels look thick, but their skins are thin, so hinge and actuator anchor points sink under load; aluminium also loses strength faster than stainless when heated. Our body and cabinets use 304 stainless steel sheet, which resists everyday dents.',
+      'Places nobody photographs — cabinet interiors, back panels and hardware — are specified for outdoor conditions too: stainless hinges and runners, with exposed welds ground and finished. Building the pod in one metal also avoids galvanic corrosion where aluminium skins would meet stainless fasteners in damp conditions.',
+    ],
+  },
+  {
+    no: '02',
+    labelZh: '表面处理',
+    labelEn: 'Surface finish',
+    titleZh: '拉丝本色与喷涂怎么选',
+    titleEn: 'Brushed steel or a coated colour',
+    paragraphsZh: [
+      '拉丝本色耐看，局部划痕可以沿原有纹理方向做处理，修补后不明显。它不依赖涂层，适合希望保留金属质感、接受日常使用痕迹的项目。',
+      '喷涂颜色可以与建筑墙面、门窗或景观设施协调。颜色按色板确认，样块确认后再排产；出现划痕时建议用同色修补材料，大面积损伤需要更换部件，避免局部修补产生明显色差。',
+    ],
+    paragraphsEn: [
+      'Brushed stainless ages well, and light scratches can be treated along the existing grain so a local repair is hard to spot. It relies on no coating, which suits projects that want a metal finish and accept the marks of daily use.',
+      'A coated colour can be matched to walls, window frames or landscape elements. Colour is approved from a sample before production; scratches are best touched up with matching material, while large damage calls for part replacement to avoid visible colour differences.',
+    ],
+  },
+  {
+    no: '03',
+    labelZh: '气候与保养',
+    labelEn: 'Climate & care',
+    titleZh: '不同气候下怎么清洁与保养',
+    titleEn: 'Cleaning and care by climate',
+    paragraphsZh: [
+      '日常使用：台面与柜体用清水或中性清洁剂擦洗，再用软布擦干。避免钢丝球和含氯清洁剂，它们会破坏不锈钢表面的钝化膜，留下水痕甚至点蚀。',
+      '沿海与高湿环境：盐雾和长期潮湿会增加清洁频率，建议定期用清水冲洗并擦干，同时检查紧固件、铰链与密封件；项目在图纸阶段就应写明防腐、防水与五金要求。',
+      '多雨地区：保持排水通畅，避免台面与框架缝隙长期积水；雨后及时擦干操作台与柜门边缘。',
+      '北方冬季或长期停用：关闭水源与燃气，排空管路，覆盖透气防尘罩并保持通风；重新启用前检查接口与点火，具体按交付说明执行。',
+    ],
+    paragraphsEn: [
+      'Everyday use: wash worktops and cabinets with water or a mild detergent, then dry with a soft cloth. Avoid wire wool and chlorine-based cleaners, which attack the passive layer on stainless steel and can leave water marks or pitting.',
+      'Coastal and humid sites: salt spray and constant damp call for more frequent cleaning. Rinse with fresh water and dry regularly, and check fasteners, hinges and seals; corrosion, waterproofing and hardware requirements should be written into the drawings at project stage.',
+      'Rainy regions: keep drainage clear and avoid standing water in worktop or frame joints; dry the worktop and door edges after rain.',
+      'Northern winters or long shut-downs: turn off water and gas, drain lines, cover with a breathable cover and keep ventilation. Check connections and ignition before the next season, following the handover instructions.',
+    ],
+  },
+];
+
+const worktops = [
+  {
+    nameZh: '岩板',
+    nameEn: 'Sintered stone',
+    lookZh: '观感接近室内厨房，纹理与颜色选择多',
+    lookEn: 'Closest to an indoor kitchen, with a wide choice of pattern and colour',
+    weatherZh: '适合常规户外环境，边缘与开孔需按图纸加工',
+    weatherEn: 'Suits normal outdoor conditions; edges and cut-outs are machined to drawings',
+    careZh: '日常清水与中性清洁剂擦拭，避免硬物磕碰边角',
+    careEn: 'Wipe with water and mild detergent; protect edges from hard knocks',
+  },
+  {
+    nameZh: '石英石',
+    nameEn: 'Quartz',
+    lookZh: '表面均匀细腻，整体感强',
+    lookEn: 'Even, fine surface with a uniform look',
+    weatherZh: '适合有遮蔽或常规户外环境，按项目确认日晒与使用条件',
+    weatherEn: 'Suits sheltered or normal outdoor settings, with exposure confirmed per project',
+    careZh: '避免高温锅具直接放置，清洁后擦干',
+    careEn: 'Do not place hot pans directly on it; dry after cleaning',
+  },
+  {
+    nameZh: '304 不锈钢',
+    nameEn: '304 stainless steel',
+    lookZh: '金属质感，与舱体一致',
+    lookEn: 'A metal finish that matches the body',
+    weatherZh: '更耐候、耐热，适合无遮蔽或使用强度高的场地',
+    weatherEn: 'More weather- and heat-tolerant, suited to exposed or heavily used sites',
+    careZh: '清水与中性清洁剂擦洗，沿海增加冲洗与擦干频率',
+    careEn: 'Wash with water and mild detergent; rinse and dry more often near the coast',
+  },
+];
+
+const materialFaq = [
+  {
+    id: 'material-rust',
+    q: { zh: '304 不锈钢做的户外厨房会生锈吗？', en: 'Will a 304 stainless steel outdoor kitchen rust?' },
+    a: {
+      zh: '304 不锈钢在正常户外使用中不易生锈，但它不是不生锈的。海边盐雾、含氯清洁剂、长期积水和缝隙存水会留下水痕甚至点蚀。平时用清水冲洗并擦干，沿海环境增加清洁频率，可以保持表面状态。',
+      en: '304 stainless steel resists rust in normal outdoor use, but it is not rust-proof. Coastal salt, chlorine-based cleaners, standing water and damp joints can leave water marks or pitting. Rinsing with fresh water and drying — more often in coastal sites — keeps the surface in good condition.',
+    },
+  },
+  {
+    id: 'material-worktop',
+    q: { zh: '户外厨房台面选岩板还是不锈钢？', en: 'Should the worktop be sintered stone or stainless steel?' },
+    a: {
+      zh: '看观感、位置与使用习惯：希望接近室内厨房质感、场地有遮蔽，可以看岩板或石英石；场地无遮蔽、靠海或使用强度高，304 不锈钢更耐候、耐热也更好修补。最终按图纸与样块确认。',
+      en: 'It depends on look, position and use. For an indoor-kitchen feel on a sheltered site, consider sintered stone or quartz; for an exposed, coastal or heavily used site, 304 stainless is more weather- and heat-tolerant and easier to repair. The final choice is confirmed from drawings and samples.',
+    },
+  },
+  {
+    id: 'material-coating',
+    q: { zh: '喷涂颜色会掉吗？刮花了怎么处理？', en: 'Will a coated colour peel, and how are scratches treated?' },
+    a: {
+      zh: '喷涂表面按色板确认后生产，正常使用不易脱落；日常磕碰可能出现划痕，建议使用同色修补材料做局部处理。大面积损伤需要更换部件，避免局部修补产生明显色差。',
+      en: 'Coated surfaces are produced to an approved colour sample and do not peel in normal use. Daily knocks may leave marks, best treated locally with matching touch-up material. Large damage calls for part replacement to avoid visible colour differences.',
+    },
+  },
+  {
+    id: 'material-coastal',
+    q: { zh: '海边或北方冬天怎么保养？', en: 'How should it be cared for by the coast or through winter?' },
+    a: {
+      zh: '沿海项目需要更频繁地用清水冲洗并擦干，定期检查紧固件、焊缝与密封件，并在图纸阶段写明防腐要求。北方冬季长期不用时，关闭水源与燃气、排空管路，覆盖透气防尘罩并保持通风。',
+      en: 'Coastal projects need more frequent rinsing and drying, periodic checks of fasteners, welds and seals, and corrosion requirements written into the drawings. For long winter shut-downs in the north, turn off water and gas, drain lines, cover with a breathable cover and keep ventilation.',
+    },
+  },
+];
+
+const related = [
+  { zh: '为什么我们用不锈钢，不用铝', en: 'Why we use stainless steel, not aluminium', href: '/news/stainless-steel-vs-aluminium/' },
+  { zh: '别墅庭院户外厨房方案', en: 'Outdoor kitchens for villas and courtyards', href: '/solutions/villa/' },
+  { zh: '安装前准备清单', en: 'Installation preparation checklist', href: '/resources/installation/' },
+  { zh: '户外厨房价格与报价说明', en: 'Outdoor kitchen pricing explained', href: '/guides/price/' },
+  { zh: '完整产品目录 2026', en: 'Full catalogue 2026', href: '/products/catalogue/' },
+];
+---
+
+<Layout
+  path="/guides/material/"
+  current="/guides/"
+  titleZh="户外厨房材质与保养指南：304 不锈钢、台面选择与沿海防锈｜ZERUI 泽锐"
+  titleEn="Outdoor Kitchen Materials & Care Guide: 304 Stainless Steel | ZERUI"
+  descZh="户外厨房用什么材质、会不会生锈、台面怎么选？说明 304 不锈钢在舱体与柜体中的使用、拉丝与喷涂表面的差别、岩板/石英石/不锈钢台面的取舍，以及沿海、多雨与北方冬季的清洁保养方法。"
+  descEn="What outdoor kitchens are made from, whether stainless rusts, how to choose a worktop, and how to care for 304 steel in coastal or damp sites."
+  schema={localized((lang) => [
+    webPage(lang, {
+      path: '/guides/material/',
+      name: { zh: '户外厨房材质与保养指南', en: 'Outdoor Kitchen Materials and Care Guide' },
+      description: {
+        zh: '304 不锈钢、表面处理、台面材质与不同气候下的保养方法。',
+        en: '304 stainless steel, finishes, worktop materials and care by climate.',
+      },
+    }),
+    faqPage(lang, '/guides/material/', materialFaq),
+    breadcrumb(lang, [
+      { name: { zh: '首页', en: 'Home' }, path: '/' },
+      { name: { zh: '采购指南', en: 'Buying Guide' }, path: '/guides/' },
+      { name: { zh: '材质与保养', en: 'Materials & care' } },
+    ]),
+  ])}
+>
+  <PageHero
+    eyebrowZh="MATERIALS & CARE"
+    eyebrowEn="MATERIALS & CARE"
+    titleZh="户外厨房材质与保养指南"
+    titleEn="Outdoor Kitchen Materials & Care Guide"
+    ledeZh="材质决定一套户外厨房能用多久、好不好打理。先看哪些部位用什么材料，再看台面怎么选、不同气候下怎么保养。"
+    ledeEn="Materials decide how long an outdoor kitchen lasts and how easy it is to look after. Start with what goes where, then worktop choices and care by climate."
+  >
+    <div class="page-hero-meta">
+      <span data-en="304 stainless steel">304 不锈钢</span>
+      <span data-en="Brushed or coated">拉丝或喷涂</span>
+      <span data-en="Confirmed by sample">按样块确认</span>
+    </div>
+  </PageHero>
+
+  <MediaBand
+    image={images.aboutBand}
+    altZh="户外厨房台面、柜体与设备细节"
+    altEn="Countertop, cabinet and equipment details of an outdoor kitchen"
+    captionZh="台面、柜体与设备细节"
+    captionEn="Worktop, cabinet and equipment detail"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="guide-read">
+        <p
+          class="guide-read-intro"
+          data-en="An outdoor kitchen stays outside in rain, sun, salt air and frost. The materials are not a styling choice alone: they determine whether hinges stay firm, whether a hot grill affects the structure, and whether scratches can be repaired locally."
+        >
+          一套户外厨房要长期面对雨水、日晒、盐雾与冻融。材质不只是外观选择：它决定了铰链固定点会不会下陷、炉火附近的结构稳不稳，也决定了划痕能不能在本地修补。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="guide-read">
+        <div class="guide-sections">
+          {
+            bodySections.map((section) => (
+              <div class="guide-section">
+                <p class="guide-section-no">
+                  <span>{section.no}</span>
+                  <span data-en={section.labelEn}>{section.labelZh}</span>
+                </p>
+                <h2 class="guide-section-title" data-en={section.titleEn}>{section.titleZh}</h2>
+                {section.paragraphsZh.map((paragraph, index) => (
+                  <p class="guide-section-desc" data-en={section.paragraphsEn[index]}>{paragraph}</p>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="WORKTOPS">台面材质</p>
+          <h2 class="section-title" data-en="Choosing a worktop">
+            台面材质怎么选
+          </h2>
+        </div>
+        <a class="section-link" href="/products/configuration/" data-en="Configuration">配置差异</a>
+      </div>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col" data-en="Material">材质</th>
+              <th scope="col" data-en="Look">观感</th>
+              <th scope="col" data-en="Outdoor fit">户外适应性</th>
+              <th scope="col" data-en="Care">日常维护</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              worktops.map((row) => (
+                <tr>
+                  <td data-en={row.nameEn}>{row.nameZh}</td>
+                  <td data-en={row.lookEn}>{row.lookZh}</td>
+                  <td data-en={row.weatherEn}>{row.weatherZh}</td>
+                  <td data-en={row.careEn}>{row.careZh}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p
+        class="note"
+        data-en="Worktop material, thickness, edges and cut-outs are confirmed per project against drawings and samples."
+      >
+        台面材质、厚度、收边与开孔按项目图纸与样块确认。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--pale">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="FAQ">常见问题</p>
+          <h2 class="section-title" data-en="Materials and care questions">
+            材质与保养常见问题
+          </h2>
+        </div>
+        <a class="section-link" href="/faq/" data-en="All FAQ">全部问题</a>
+      </div>
+      <div class="faq-list" style="max-width:860px;">
+        {
+          materialFaq.map((entry) => (
+            <div class="faq-item" id={entry.id}>
+              <h3 class="faq-q">
+                <span class="idx">Q</span>
+                <span data-en={entry.q.en}>{entry.q.zh}</span>
+              </h3>
+              <p class="faq-a" data-en={entry.a.en}>{entry.a.zh}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="RELATED">相关资料</p>
+          <h2 class="section-title" data-en="Related pages">
+            继续了解
+          </h2>
+        </div>
+        <a class="section-link" href="/guides/" data-en="Buying guide">采购指南</a>
+      </div>
+      <nav class="material-links" aria-label="相关资料" data-aria-en="Related pages">
+        {
+          related.map((link) => (
+            <a class="material-link" href={link.href}>
+              <span data-en={link.en}>{link.zh}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <InquiryCard
+        eyebrowZh="MATERIALS"
+        eyebrowEn="MATERIALS"
+        titleZh="拿不准选哪种材质？发场地和用途过来"
+        titleEn="Not sure which material suits your site?"
+        descZh="告诉我们场地是否靠海、有没有遮蔽、主要放室内还是户外，以及想要的观感，我们会给出材质与配置建议。"
+        descEn="Tell us whether the site is coastal or sheltered, how exposed it is and the look you want; we will suggest materials and configuration."
+        secondaryLabelZh="查看场景方案"
+        secondaryLabelEn="Solutions by setting"
+        secondaryHref="/solutions/"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .material-links {
+    display: grid;
+    gap: 0;
+  }
+  .material-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 2px;
+    border-top: 1px solid var(--line, #e3e1dc);
+    font-size: 17px;
+  }
+  .material-links .material-link:last-child {
+    border-bottom: 1px solid var(--line, #e3e1dc);
+  }
+</style>

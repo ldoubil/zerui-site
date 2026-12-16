@@ -39,6 +39,7 @@ const PAGE_TYPES = [
   { test: /^\/faq\/$/, expect: ['FAQPage'] },
   { test: /^\/guides\/$/, expect: ['WebPage', 'FAQPage'] },
   { test: /^\/guides\/price\/$/, expect: ['WebPage', 'FAQPage'] },
+  { test: /^\/guides\/material\/$/, expect: ['WebPage', 'FAQPage'] },
   { test: /^\/solutions\/$/, expect: ['CollectionPage', 'FAQPage'] },
   { test: /^\/solutions\/(homestay|camping|villa|commercial)\/$/, expect: ['WebPage', 'FAQPage'] },
   { test: /^\/custom\/oem\/$/, expect: ['WebPage', 'FAQPage'] },
