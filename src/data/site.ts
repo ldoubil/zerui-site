@@ -12,6 +12,8 @@ export const SITE = {
   email: 'zeruioutdoor@gmail.com',
   /** 百度搜索资源平台「HTML 标签验证」的 content 值；留空则不输出 meta 标签 */
   baiduVerification: 'codeva-1yQPbHJPfL',
+  /** 搜狗资源平台「HTML 标签验证」的 content 值；留空则不输出 meta 标签 */
+  sogouVerification: 'n6U3qp2EDv',
 };
 
 export const navItems = [
