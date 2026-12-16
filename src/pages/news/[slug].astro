@@ -59,9 +59,9 @@ const schema = localized((lang) => [
 <Layout
   path={`/news/${post.slug}/`}
   current="/news/"
-  titleZh={`${post.titleZh}｜ZERUI`}
-  titleEn={`${post.titleEn} | ZERUI`}
-  descZh={post.summaryZh}
+  titleZh={post.metaTitleZh ?? `${post.titleZh}｜ZERUI`}
+  titleEn={post.metaTitleEn ?? `${post.titleEn} | ZERUI`}
+  descZh={post.metaDescZh ?? post.summaryZh}
   descEn={post.metaDescEn ?? post.summaryEn}
   ogType="article"
   ogImage={post.image ?? undefined}

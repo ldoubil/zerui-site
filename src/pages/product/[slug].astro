@@ -25,12 +25,35 @@ const factoryPosts = newsPosts.filter((post) =>
 
 const metaTitlesEn: Record<string, string> = {
   obsidian: 'Obsidian Integrated Outdoor Kitchen Pod with Lift-Up Canopy | ZERUI',
-  lumiere: 'Lumière Courtyard Outdoor Kitchen Pod | ZERUI',
+  lumiere: 'Lumière Courtyard Outdoor Kitchen Pod | ZERUI Outdoor Kitchens',
   'copper-studio': 'Copper Studio Outdoor Kitchen & Entertainment Pod | ZERUI',
   'chef-edition': 'Chef Edition Flagship Outdoor Kitchen Pod | ZERUI',
   'mirror-edition': 'Mirror Edition Architectural Outdoor Kitchen Pod | ZERUI',
 };
 const titleEn = metaTitlesEn[pod.slug] ?? `${pod.nameEn} Outdoor Kitchen Pod | ZERUI`;
+
+const metaTitlesZh: Record<string, string> = {
+  obsidian: '黑曜石户外厨房舱｜深色饰面、抬升顶篷与整机配置｜ZERUI 泽锐',
+  lumiere: '卢米埃尔户外厨房舱｜浅色饰面、周边照明与紧凑烹饪区｜ZERUI 泽锐',
+  'copper-studio': 'Copper Studio 户外厨房舱｜铜色外观与木纹柜门｜ZERUI 泽锐',
+  'chef-edition': '厨师版户外厨房舱｜烤炉与陶瓷炉并排布局｜ZERUI 泽锐户外厨房',
+  'mirror-edition': '镜像版户外厨房舱｜镜面不锈钢外观与现代柜体｜ZERUI 泽锐',
+};
+const titleZh = metaTitlesZh[pod.slug] ?? `${pod.nameZh} 户外厨房舱｜ZERUI 泽锐`;
+
+const META_DESC_ZH: Record<string, string> = {
+  obsidian:
+    '深色饰面的户外厨房舱，带抬升式顶篷、烧烤区、水槽、收纳和冰箱位。整机出厂，适合庭院、露台与经销商展厅，支持按项目调整尺寸、台面与设备配置，欢迎联系获取方案与报价。',
+  lumiere:
+    '浅色饰面厨房舱，带周边照明和紧凑的烹饪区。适合别墅、露台和户外餐饮使用，可按项目定制尺寸、台面与设备，整机出口，欢迎经销商与项目买家联系了解配置与报价。',
+  'copper-studio':
+    '铜色外观配木纹柜门，可作为户外娱乐台使用。图示配置含屏幕、烤炉、水槽和冰箱，也可按场地与使用需求调整布局与设备，支持按项目定制，适合庭院、露台与商业空间。',
+  'chef-edition':
+    '以烹饪为主的布局，图示配置把烤炉和陶瓷炉并排放置，旁边是水槽、操作台和冷藏位，整机在临沂工厂装配出厂，适合高频烹饪与聚会场景，支持尺寸、台面与设备按项目定制。',
+  'mirror-edition':
+    '镜面不锈钢外观配现代柜体。图示配置整合了烧烤、备餐、收纳和冷藏功能，适合追求建筑感与视觉焦点的庭院、露台和展厅项目，支持尺寸、饰面与设备定制，欢迎联系了解配置与报价。',
+};
+const descZh = META_DESC_ZH[pod.slug] ?? pod.leadZh;
 
 const siteOrigin = Astro.site ?? new URL('https://zeruioutdoor.com');
 const imageUrl = new URL(images[pod.image].src, siteOrigin).href;
@@ -80,9 +103,9 @@ const metaDescEn = META_DESC_EN[pod.slug] ?? pod.leadEn;
 <Layout
   path={`/product/${pod.slug}/`}
   current="/products/"
-  titleZh={`${pod.nameZh}｜ZERUI`}
+  titleZh={titleZh}
   titleEn={titleEn}
-  descZh={pod.leadZh}
+  descZh={descZh}
   descEn={metaDescEn}
   ogImage={imageUrl}
   schema={localized((lang) => [

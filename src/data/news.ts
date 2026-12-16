@@ -18,6 +18,10 @@ export interface NewsPost {
   summaryEn: string;
   /** 可选：仅用于 head 的 meta description（正文与列表仍用 summary） */
   metaDescEn?: string;
+  /** 可选：仅用于 head 的 SEO 标题与中文 meta description */
+  metaTitleZh?: string;
+  metaTitleEn?: string;
+  metaDescZh?: string;
   bodyZh: string[];
   bodyEn: string[];
   /** 可选配图：放在 public/ 下的图片路径，如 '/canopy-pod.jpg'；无图则不填 */
@@ -43,6 +47,10 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Factory life',
     titleZh: '院子结冰那天，车间里在装箱',
     titleEn: 'The Day the Yard Froze Over',
+    metaTitleZh: '院子结冰那天，车间里在装箱｜户外厨房工厂日常｜ZERUI 泽锐',
+    metaTitleEn: 'The Day the Yard Froze Over: Packing Pods | ZERUI News',
+    metaDescZh:
+      '这两天降温，院子里的地面结了冰；车间里两台舱开着顶棚在打包，木箱已经立在旁边了。记录 ZERUI 临沂工厂在降温天里的真实打包与出货准备过程，了解户外厨房舱如何包装与保护。',
     summaryZh:
       '这两天降温，院子里的地面结了冰；车间里两台舱开着顶棚在打包，木箱已经立在旁边了。',
     summaryEn:
@@ -84,6 +92,10 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Scene',
     titleZh: '先看院子，再选舱',
     titleEn: 'Look at the Yard Before the Pod',
+    metaTitleZh: '先看院子，再选舱：傍晚看场地的三个要点｜ZERUI 户外厨房',
+    metaTitleEn: 'Look at the Yard Before You Choose the Pod | ZERUI News',
+    metaDescZh:
+      '傍晚的院子最能看出一个位置好不好：光从哪来、风从哪边过、地面排不排水。选舱之前，先在院子里站十分钟，从采光、风向与排水判断场地是否适合安装户外厨房舱，帮助买家选到更适合场地的型号。',
     summaryZh:
       '傍晚的院子最能看出一个位置好不好：光从哪来、风从哪边过、地面排不排水。选舱之前，先在院子里站十分钟。',
     summaryEn:
@@ -126,6 +138,9 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Craft',
     titleZh: '看不见的线路，也走管',
     titleEn: 'Wiring You Cannot See, Still in Conduit',
+    metaTitleZh: '看不见的线路也走管：户外厨房舱电线穿管与保护做法｜ZERUI 泽锐',
+    metaDescZh:
+      '装好柜门和台面之后，舱里的电线基本看不见。看不见，不代表可以随便走——我们的每一根线都穿管，进盒处加护圈。了解 ZERUI 在防水、防潮与线路保护上的工厂做法。',
     summaryZh:
       '装好柜门和台面之后，舱里的电线基本看不见。看不见，不代表可以随便走——我们的每一根线都穿管，进盒处加护圈。',
     summaryEn:
@@ -168,6 +183,9 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Craft',
     titleZh: '为什么我们用不锈钢，不用铝',
     titleEn: 'Why We Use Stainless Steel, Not Aluminium',
+    metaTitleZh: '为什么我们用不锈钢，不用铝？户外厨房材质对比｜ZERUI 泽锐',
+    metaDescZh:
+      '铝更轻、更便宜，也常见——入门级舱体里常见的是夹芯铝板。但一台常年放在户外的厨房舱，要承重、要靠近炉火、还要能修，这几件事上，不锈钢更合适。从承重、耐热与维修角度了解材质差异。',
     summaryZh:
       '铝更轻、更便宜，也常见——入门级舱体里常见的是夹芯铝板。但一台常年放在户外的厨房舱，要承重、要靠近炉火、还要能修，这几件事上，不锈钢更合适。',
     summaryEn:
@@ -206,6 +224,10 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Craft',
     titleZh: '顶棚是靠什么撑起来的',
     titleEn: 'What Holds the Canopy Up',
+    metaTitleZh: '顶棚靠什么撑起来？户外厨房舱电动推杆结构与使用说明｜ZERUI 泽锐',
+    metaTitleEn: 'What Holds the Outdoor Kitchen Canopy Up | ZERUI News',
+    metaDescZh:
+      '顶棚不是靠人推的。撑起它的，是舱内的一根电动推杆——开关一开，慢慢升起，到位停住。介绍 ZERUI 户外厨房舱顶篷的电动升降结构与使用方式，帮助买家了解顶棚开合与维护要点。',
     summaryZh:
       '顶棚不是靠人推的。撑起它的，是舱内的一根电动推杆——开关一开，慢慢升起，到位停住。',
     summaryEn:
@@ -238,6 +260,10 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Product',
     titleZh: '镜面舱的夜晚',
     titleEn: 'The Mirror Pod at Night',
+    metaTitleZh: '镜面户外厨房舱的夜晚：工厂实拍照片与夜间效果｜ZERUI 泽锐',
+    metaTitleEn: 'The Mirror Outdoor Kitchen Pod at Night | ZERUI News',
+    metaDescZh:
+      '镜面款的外壳是抛光不锈钢，白天照人影，晚上照院子。这组照片是前几天晚上在厂里院子里拍的。镜面不锈钢外壳适合别墅、露台与商业空间，支持尺寸与饰面定制，欢迎联系了解定制方案。',
     summaryZh:
       '镜面款的外壳是抛光不锈钢，白天照人影，晚上照院子。这组照片是前几天晚上在厂里院子里拍的。',
     summaryEn:
@@ -275,6 +301,9 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Dealers',
     titleZh: '怎么做户外厨房经销商',
     titleEn: 'How to Become an Outdoor Kitchen Dealer',
+    metaTitleZh: '怎么做户外厨房经销商？展厅样机与订货合作方式｜ZERUI 泽锐',
+    metaDescZh:
+      '想卖户外厨房，先拿一台放展厅。价格按量谈，素材免费给，区域独家可以谈条件——这是我们工厂这边的经销做法。了解 ZERUI 面向海外经销商与进口商的样机、价格梯度与支持方式。',
     summaryZh:
       '想卖户外厨房，先拿一台放展厅。价格按量谈，素材免费给，区域独家可以谈条件——这是我们工厂这边的经销做法。',
     summaryEn:
@@ -317,6 +346,9 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Product',
     titleZh: '一台整机，就是一间完整的户外厨房',
     titleEn: 'One Unit, One Whole Outdoor Kitchen — No Construction on Site',
+    metaTitleZh: '一台整机就是一间完整户外厨房：工厂预制交付｜ZERUI 泽锐',
+    metaDescZh:
+      '不用打地基、砌筑，也不用多工种排队施工：整间厨房在工厂里做成一台整机，水电接通测试后再出厂，到场只需就位接通。适合庭院与露台改造，减少现场施工与多工种协调，欢迎联系了解交付方案。',
     summaryZh:
       '不用打地基、砌筑，也不用多工种排队施工：整间厨房在工厂里做成一台整机，水电接通测试后再出厂，到场只需就位接通。',
     summaryEn:
@@ -355,6 +387,10 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Factory life',
     titleZh: '院子里的烧烤夜',
     titleEn: 'A Barbecue Night in the Yard',
+    metaTitleZh: '院子里的烧烤夜：三台户外厨房舱工厂实拍记录｜ZERUI 泽锐',
+    metaTitleEn: 'A Barbecue Night in the Yard: Factory Video | ZERUI News',
+    metaDescZh:
+      '上周四下班后，我们在公司院子里打开三台厨房舱，烧烤、篝火、星空灯，热热闹闹过了一晚。记录 ZERUI 团队在厂区院子里测试厨房舱、烧烤与夜间照明氛围的真实场景。',
     summaryZh:
       '上周四下班后，我们在公司院子里打开三台厨房舱，烧烤、篝火、星空灯，热热闹闹过了一晚。',
     summaryEn:
@@ -389,6 +425,9 @@ export const newsPosts: NewsPost[] = [
     tagEn: 'Delivery & install',
     titleZh: '一台铜色厨房舱的客户现场安装',
     titleEn: "A Copper Kitchen Pod, Installed at a Customer's Site",
+    metaTitleZh: '一台铜色厨房舱的客户现场安装记录｜整机交付与安装流程｜ZERUI 泽锐',
+    metaDescZh:
+      '上周为客户安装了一台铜色厨房舱：整机运抵、叉车卸货、推送到位、打开顶棚，当天即可使用，全程无需现场施工。从运输到就位，了解 ZERUI 户外厨房舱的交付与安装流程。',
     summaryZh:
       '上周为客户安装了一台铜色厨房舱：整机运抵、叉车卸货、推送到位、打开顶棚，当天即可使用，全程无需现场施工。',
     summaryEn:
