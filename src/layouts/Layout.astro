@@ -58,6 +58,7 @@ const graphFor = (lang: 'zh' | 'en') => ({
     <meta name="dateUpdate" content={dateUpdate} />
     {SITE.baiduVerification && <meta name="baidu-site-verification" content={SITE.baiduVerification} />}
     {SITE.sogouVerification && <meta name="sogou_site_verification" content={SITE.sogouVerification} />}
+    {SITE.toutiaoVerification && <meta name="bytedance-verification-code" content={SITE.toutiaoVerification} />}
     <meta
       name="robots"
       content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'}
