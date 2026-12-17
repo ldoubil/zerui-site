@@ -33,8 +33,8 @@ export function abs(path: string, lang: Lang): string {
 }
 
 const ORG_DESCRIPTION: Bi = {
-  zh: '泽锐（ZERUI Outdoor Kitchens）是位于中国山东临沂的户外厨房制造商与工厂，生产不锈钢户外厨房舱、模块化系统、烧烤炉与柜体，面向全球的定制、OEM 与 ODM 项目供货。',
-  en: 'ZERUI Outdoor Kitchens is an outdoor kitchen manufacturer and factory in Linyi, Shandong, China, producing stainless steel outdoor kitchen pods, modular systems, grills and cabinets for custom, OEM and ODM projects worldwide.',
+  zh: '泽锐（ZERUI Outdoor Kitchens）是位于中国山东临沂的户外厨房厂家与工厂，生产不锈钢户外厨房、模块化系统、烧烤炉与柜体，面向全球的定制、OEM 与 ODM 项目供货。',
+  en: 'ZERUI Outdoor Kitchens is an outdoor kitchen manufacturer and factory in Linyi, Shandong, China, producing stainless steel outdoor kitchens, modular systems, grills and cabinets for custom, OEM and ODM projects worldwide.',
 };
 
 /** 全站统一的 Organization 节点 */
@@ -265,7 +265,7 @@ export function article(
       lang === 'zh' ? post.tagZh : post.tagEn,
       'outdoor kitchen',
       '户外厨房',
-      'stainless steel kitchen pod',
+      'stainless steel outdoor kitchen',
     ].filter(Boolean),
   };
   const body = (lang === 'zh' ? post.bodyZh : post.bodyEn) || [];

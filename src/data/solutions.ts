@@ -87,17 +87,17 @@ export const solutions: Solution[] = [
       { zh: '按图纸定制', en: 'Made to drawings' },
     ],
     image: 'project01',
-    imageAltZh: '夜晚亮灯的 ZERUI 户外厨房舱，位于庭院木围栏旁',
-    imageAltEn: 'A lit ZERUI outdoor kitchen pod beside a timber fence at night',
+    imageAltZh: '夜晚亮灯的 ZERUI 户外厨房，位于庭院木围栏旁',
+    imageAltEn: 'A lit ZERUI outdoor kitchen beside a timber fence at night',
     imageCaptionZh: '带顶篷的整机方案：展开即可遮雨遮阳',
-    imageCaptionEn: 'A complete pod with canopy: opens for rain and sun cover',
+    imageCaptionEn: 'A complete outdoor kitchen with canopy: opens for rain and sun cover',
     introZh: [
       '民宿、农家乐与客栈增加户外餐厨或烧烤区，通常不是为了堆设备，而是给住客一个愿意停留、愿意拍照、愿意二次消费的公共空间。它要同时满足三件事：厨房功能完整、客人不需要培训就会用、保洁与维护足够省心。',
-      '我们通常建议从一套完整的户外厨房舱开始：工厂把柜体、台面、烤炉、水槽、冰箱与照明整合在同一结构里，展开顶篷即可遮雨遮阳；现场只需要硬化基础与水电接入。如果场地通道较窄，或打算分期投入，再考虑模块化或简版。',
+      '我们通常建议从一套完整的户外厨房开始：工厂把柜体、台面、烤炉、水槽、冰箱与照明整合在同一结构里，展开顶篷即可遮雨遮阳；现场只需要硬化基础与水电接入。如果场地通道较窄，或打算分期投入，再考虑模块化或简版。',
     ],
     introEn: [
       'A guesthouse, farm stay or small inn adds an outdoor cooking area to give guests a place to linger, take photos and spend a little more — not to stack up equipment. It has to do three things at once: work as a complete kitchen, be obvious enough for guests to use without a briefing, and stay easy to clean and maintain.',
-      'We usually recommend starting with a complete outdoor kitchen pod: cabinets, worktop, grill, sink, fridge and lighting are built into one structure, and the canopy opens for rain and sun cover. On site you only need a hard base and utility connections. If access is narrow or the investment is phased, look at modular systems or the open-frame Simple model instead.',
+      'We usually recommend starting with a complete outdoor kitchen: cabinets, worktop, grill, sink, fridge and lighting are built into one structure, and the canopy opens for rain and sun cover. On site you only need a hard base and utility connections. If access is narrow or the investment is phased, look at modular systems or the open-frame Simple model instead.',
     ],
     needs: [
       {
@@ -114,7 +114,7 @@ export const solutions: Solution[] = [
         descZh:
           '304 不锈钢柜体与台面耐刮、易清洁；带顶篷的整机在雨天也能继续使用，沿海与潮湿场地按环境增加清洁频率。',
         descEn:
-          '304 stainless steel cabinets and worktops resist scratches and clean down easily. A pod with a canopy stays usable in rain; coastal and humid sites need more frequent cleaning.',
+          '304 stainless steel cabinets and worktops resist scratches and clean down easily. An outdoor kitchen with a canopy stays usable in rain; coastal and humid sites need more frequent cleaning.',
       },
       {
         titleZh: '夜间与氛围',
@@ -135,8 +135,8 @@ export const solutions: Solution[] = [
     ],
     recommends: [
       {
-        titleZh: '二代 / 三代户外厨房舱',
-        titleEn: '2nd / 3rd Generation pod',
+        titleZh: '二代 / 三代户外厨房',
+        titleEn: '2nd / 3rd Generation outdoor kitchen',
         descZh:
           '一体化完整配置，带可展开顶篷，台面、烤炉、水槽、冰箱与照明一次到位，适合作为民宿公共餐厨或烧烤区的主设备。',
         descEn:
@@ -241,11 +241,11 @@ export const solutions: Solution[] = [
         id: 'homestay-form',
         q: {
           zh: '民宿户外厨房选整机还是模块？',
-          en: 'Should a guesthouse choose a complete pod or modules?',
+          en: 'Should a guesthouse choose a complete outdoor kitchen or modules?',
         },
         a: {
           zh: '通道允许、希望一次成型并减少现场施工，选整机；通道窄、需要分期或经常调整位置，选模块化或折叠款。最终按现场尺寸与确认图纸决定。',
-          en: 'Where access allows and you want one finished unit with less site work, choose a complete pod. For narrow access, phased investment or frequent repositioning, choose modular or the Foldable model. The decision follows site dimensions and approved drawings.',
+          en: 'Where access allows and you want one finished unit with less site work, choose a complete outdoor kitchen. For narrow access, phased investment or frequent repositioning, choose modular or the Foldable model. The decision follows site dimensions and approved drawings.',
         },
       },
       {
@@ -313,8 +313,8 @@ export const solutions: Solution[] = [
       { zh: '按现场条件选气源', en: 'Fuel chosen for the site' },
     ],
     image: 'heroNight',
-    imageAltZh: '夜晚庭院中的多台 ZERUI 户外厨房舱与篝火',
-    imageAltEn: 'Several ZERUI outdoor kitchen pods around a fire pit at night',
+    imageAltZh: '夜晚庭院中的多台 ZERUI 户外厨房与篝火',
+    imageAltEn: 'Several ZERUI outdoor kitchens around a fire pit at night',
     imageCaptionZh: '公共烧烤区：多台组合或分期增加点位',
     imageCaptionEn: 'A shared barbecue area: several units or a phased roll-out',
     introZh: [
@@ -340,7 +340,7 @@ export const solutions: Solution[] = [
         descZh:
           '可展开顶篷的整机在雨天仍能操作；已有大棚、廊架或雨棚的场地可选简版，把预算放在设备与台面上。',
         descEn:
-          'A pod with an opening canopy stays usable in rain. Where a large shelter, pergola or roof already exists, the Simple open-frame model keeps budget in equipment and worktop.',
+          'An outdoor kitchen with an opening canopy stays usable in rain. Where a large shelter, pergola or roof already exists, the Simple open-frame model keeps budget in equipment and worktop.',
       },
       {
         titleZh: '气源与用电',
@@ -361,8 +361,8 @@ export const solutions: Solution[] = [
     ],
     recommends: [
       {
-        titleZh: '折叠款户外厨房舱',
-        titleEn: 'Foldable outdoor kitchen pod',
+        titleZh: '折叠款户外厨房',
+        titleEn: 'Foldable outdoor kitchen',
         descZh:
           '收合高度 1.16 m，运输与收纳方便，适合点位需要随季节调整或通道受限的营地；2250 出货含壳体、台面与烤炉。',
         descEn:
@@ -372,8 +372,8 @@ export const solutions: Solution[] = [
         linkEn: 'See the Foldable model',
       },
       {
-        titleZh: '二代带顶篷户外厨房舱',
-        titleEn: '2nd Generation pod with canopy',
+        titleZh: '二代带顶篷户外厨房',
+        titleEn: '2nd Generation outdoor kitchen with canopy',
         descZh:
           '展开即可遮雨遮阳，台面、烤炉、水槽、冰箱与照明一体，适合作为营地主公共厨房或烧烤区。',
         descEn:
@@ -492,7 +492,7 @@ export const solutions: Solution[] = [
           en: 'How do we prevent rust in coastal or damp mountain sites?',
         },
         a: {
-          zh: '舱体与台面使用 304 不锈钢，但并非不生锈；海边盐雾和长期潮湿需要增加清水冲洗与擦干频率，并在图纸中注明防腐要求。',
+          zh: '箱体与台面使用 304 不锈钢，但并非不生锈；海边盐雾和长期潮湿需要增加清水冲洗与擦干频率，并在图纸中注明防腐要求。',
           en: 'The body and worktop use 304 stainless steel, which is not rust-proof. Coastal salt and constant damp need more frequent rinsing and drying, with corrosion requirements noted on the drawings.',
         },
       },
@@ -539,10 +539,10 @@ export const solutions: Solution[] = [
       { zh: '颜色按色板定制', en: 'Colours to sample' },
     ],
     image: 'islands',
-    imageAltZh: '展开顶篷的不锈钢户外厨房舱，配烤炉、水槽与嵌入式冰箱',
-    imageAltEn: 'A stainless steel outdoor kitchen pod with canopy open, grill, sink and built-in fridge',
+    imageAltZh: '展开顶篷的不锈钢户外厨房，配烤炉、水槽与嵌入式冰箱',
+    imageAltEn: 'A stainless steel outdoor kitchen with canopy open, grill, sink and built-in fridge',
     imageCaptionZh: '整机展开状态：操作台、设备与顶篷连成一体',
-    imageCaptionEn: 'A complete pod opened: worktop, equipment and canopy in one unit',
+    imageCaptionEn: 'A complete outdoor kitchen opened: worktop, equipment and canopy in one unit',
     introZh: [
       '别墅与自建房的庭院空间通常更完整，但真正决定好不好用的是三件事：厨房放在庭院哪一侧、展开顶篷后会不会挡路、从室内端菜出来要走几步。我们建议先把场地尺寸与动线画出来，再定宽度、进深与设备位置。',
       '自建房项目还要考虑外立面的统一：拉丝不锈钢本色耐看、易修补，喷涂颜色可以贴近墙面或门窗；台面可选岩板、石英石或不锈钢，分别对应不同的触感、耐候性与清洁习惯。',
@@ -566,7 +566,7 @@ export const solutions: Solution[] = [
         descZh:
           '带顶篷的整机能展开遮雨遮阳；要预留顶篷打开后的净高与回转空间，已有屋檐或廊架的庭院可选简版。',
         descEn:
-          'A pod with a canopy opens for rain and sun cover, so allow clear height and swing space with it open. Courtyards with existing eaves or pergolas can use the Simple model.',
+          'An outdoor kitchen with a canopy opens for rain and sun cover, so allow clear height and swing space with it open. Courtyards with existing eaves or pergolas can use the Simple model.',
       },
       {
         titleZh: '与建筑立面协调',
@@ -587,8 +587,8 @@ export const solutions: Solution[] = [
     ],
     recommends: [
       {
-        titleZh: '二代 / 三代一体化户外厨房舱',
-        titleEn: '2nd / 3rd Generation integrated pod',
+        titleZh: '二代 / 三代一体化户外厨房',
+        titleEn: '2nd / 3rd Generation integrated outdoor kitchen',
         descZh:
           '宽度 2.25–3.50 m，完整配置台面、烤炉、水槽、冰箱与照明，适合作为别墅庭院的主操作区。',
         descEn:
@@ -707,7 +707,7 @@ export const solutions: Solution[] = [
           en: 'Will an outdoor kitchen rust?',
         },
         a: {
-          zh: '舱体与台面使用 304 不锈钢，正常户外使用不易生锈；但海边盐雾、含氯清洁剂会留下水痕甚至点蚀，需要更频繁地用清水冲洗并擦干。',
+          zh: '箱体与台面使用 304 不锈钢，正常户外使用不易生锈；但海边盐雾、含氯清洁剂会留下水痕甚至点蚀，需要更频繁地用清水冲洗并擦干。',
           en: 'The body and worktop use 304 stainless steel, which resists rust in normal outdoor use. Coastal salt and chlorine cleaners can still leave water marks or pitting, so rinse with fresh water and dry more often.',
         },
       },
@@ -761,21 +761,21 @@ export const solutions: Solution[] = [
       'Commercial projects are judged on output efficiency and reliable daily operation: short routes, serviceable equipment and surfaces that stand up to heavy use.',
     badges: [
       { zh: '按出品动线定制', en: 'Layouts built around service' },
-      { zh: '整机 / 模块 / 柜体', en: 'Pods, modular, cabinets' },
+      { zh: '整机 / 模块 / 柜体', en: 'Outdoor Kitchens, modular, cabinets' },
       { zh: '批量项目单独排期', en: 'Batch scheduling per project' },
     ],
     image: 'project02',
-    imageAltZh: '靠墙安装的不锈钢户外厨房舱，顶篷展开，配烤炉、水槽与冰箱',
-    imageAltEn: 'A stainless steel outdoor kitchen pod against a wall with canopy open, grill, sink and fridge',
+    imageAltZh: '靠墙安装的不锈钢户外厨房，顶篷展开，配烤炉、水槽与冰箱',
+    imageAltEn: 'A stainless steel outdoor kitchen against a wall with canopy open, grill, sink and fridge',
     imageCaptionZh: '展开后的操作面：清洗、备餐、烹饪与冷藏在一排内完成',
     imageCaptionEn: 'Opened worktop: washing, prep, cooking and cold storage in one run',
     introZh: [
       '餐饮外摆、景区餐饮点、商业街区与文旅项目，使用强度通常高于家庭庭院：连续出品、多人轮换操作、清洁频率高，还要面对日常天气和活动档期。结构和设备的选型要从出品动线倒推，而不是先选外观。',
-      '我们提供整机式户外厨房舱、模块化系统与不锈钢柜体定制，可按项目图纸调整尺寸、台面、设备开孔与水电位置；公司关联主体另持有户外厨房、售卖亭、啤酒吧等 5 项外观设计专利，可为商业场景的结构外观提供参考。',
+      '我们提供整机式户外厨房、模块化系统与不锈钢柜体定制，可按项目图纸调整尺寸、台面、设备开孔与水电位置；公司关联主体另持有户外厨房、售卖亭、啤酒吧等 5 项外观设计专利，可为商业场景的结构外观提供参考。',
     ],
     introEn: [
       'Restaurant terraces, scenic-area food points, commercial streets and hospitality projects usually run harder than a home garden: continuous service, shifting operators, frequent cleaning, weather and event schedules. Structure and equipment should be chosen backwards from the service flow, not from appearance first.',
-      'We supply complete outdoor kitchen pods, modular systems and custom stainless cabinets, with dimensions, worktops, equipment cut-outs and utility positions adjusted to project drawings. The affiliated company also holds five design patents covering an outdoor kitchen, beer bar and kiosks, which can inform the look of commercial structures.',
+      'We supply complete outdoor kitchens, modular systems and custom stainless cabinets, with dimensions, worktops, equipment cut-outs and utility positions adjusted to project drawings. The affiliated company also holds five design patents covering an outdoor kitchen, beer bar and kiosks, which can inform the look of commercial structures.',
     ],
     needs: [
       {
@@ -824,8 +824,8 @@ export const solutions: Solution[] = [
         linkEn: 'See modular systems',
       },
       {
-        titleZh: '二代 / 三代户外厨房舱',
-        titleEn: '2nd / 3rd Generation pod',
+        titleZh: '二代 / 三代户外厨房',
+        titleEn: '2nd / 3rd Generation outdoor kitchen',
         descZh:
           '一体化结构，展开顶篷可遮雨，适合作为外摆档口、景区餐饮点或活动场地的主操作区。',
         descEn:

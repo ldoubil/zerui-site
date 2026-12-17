@@ -12,24 +12,24 @@ const modelPrice = (cny: number) => pricePair(cny);
 <Layout
   path="/products/"
   current="/products/"
-  titleZh="户外厨房舱九款型号与基础价格｜2代·3代·折叠款·简版｜ZERUI 泽锐"
-  titleEn="Outdoor Kitchen Pods: Nine Models & Base Prices | ZERUI"
-  descZh="ZERUI 泽锐九款户外厨房舱：2代、3代各三款尺寸，折叠款两款，简版一款。每款按基础配置标价，设备、台面与升级项可在线配置，适合庭院、经销商与工程项目。"
-  descEn="Nine ZERUI outdoor kitchen pod models: three 2nd-gen, three 3rd-gen, two foldable and one simple — base prices and online configuration."
+  titleZh="户外厨房｜不锈钢户外厨房九款型号与基础价格｜泽锐"
+  titleEn="Outdoor Kitchens | Nine Stainless Steel Models & Base Prices | ZERUI"
+  descZh="ZERUI 泽锐九款不锈钢户外厨房：2代、3代各三款尺寸，折叠款两款，简版一款。每款按基础配置标价，设备、台面与升级项可在线配置，适合庭院、经销商与工程项目。"
+  descEn="Nine ZERUI stainless steel outdoor kitchens: three 2nd-gen, three 3rd-gen, two foldable and one simple — base prices and online configuration."
   ogImage="/images/catalogue/family-6.webp"
   schema={localized((lang) => [
     collectionPage(lang, {
       path: '/products/',
-      name: { zh: '户外厨房舱九款型号', en: 'Nine Outdoor Kitchen Pod Models' },
+      name: { zh: '不锈钢户外厨房九款型号', en: 'Nine Stainless Steel Outdoor Kitchens' },
       description: {
-        zh: '四大系列、九款标准型号：2代三款、3代三款、折叠款两款、简版一款，基础配置标价，可在线配置。',
-        en: 'Four families and nine standard models — three 2nd generation, three 3rd generation, two foldable and one simple — priced as base builds and configurable online.',
+        zh: '四大系列、九款不锈钢户外厨房标准型号：2代三款、3代三款、折叠款两款、简版一款，基础配置标价，可在线配置。',
+        en: 'Four families and nine stainless steel outdoor kitchen models — three 2nd generation, three 3rd generation, two foldable and one simple — priced as base builds and configurable online.',
       },
       items: rangeFamilies.flatMap((family) =>
         family.models.map((model) => ({
           name: {
-            zh: `${family.nameZh} ${model.model} ${model.styleZh}户外厨房舱`,
-            en: `${family.nameEn} ${model.model} ${model.styleEn} Outdoor Kitchen Pod`,
+            zh: `${family.nameZh} ${model.model} ${model.styleZh}户外厨房`,
+            en: `${family.nameEn} ${model.model} ${model.styleEn} Outdoor Kitchen`,
           },
           path: `/products/catalogue/#${family.id}`,
         }))
@@ -46,14 +46,14 @@ const modelPrice = (cny: number) => pricePair(cny);
       <div class="prod-hero-copy">
         <p class="eyebrow" data-en="PRODUCT RANGE · 2026">产品系列 · 2026</p>
         <h1>
-          <span data-en="Four families.">四大系列。</span><br />
+          <span data-en="Stainless steel outdoor kitchens.">不锈钢户外厨房。</span><br />
           <span class="brass" data-en="Nine models.">九款型号。</span>
         </h1>
         <p
           class="lede"
-          data-en="Nine standard models, each priced as a complete base build. Equipment, worktops and upgrades can be configured online with live pricing."
+          data-en="Nine stainless steel outdoor kitchens, each priced as a complete base build. Equipment, worktops and upgrades can be configured online with live pricing."
         >
-          九款标准型号，按整机基础配置标价；设备、台面与升级项都可在线选配，价格实时计算。
+          九款不锈钢户外厨房，按整机基础配置标价；设备、台面与升级项都可在线选配，价格实时计算。
         </p>
         <nav class="prod-subnav" aria-label="Product sections">
           <a class="on" href="/products/" data-en="Overview">概览</a>
@@ -67,8 +67,8 @@ const modelPrice = (cny: number) => pricePair(cny);
       <figure class="prod-hero-media">
         <img
           {...imgProps('/images/catalogue/family-6.webp', '(max-width: 900px) 92vw, 620px')}
-          alt="泽锐三代户外厨房舱，顶篷升起"
-          data-alt-en="ZERUI 3rd generation outdoor kitchen pod with canopy raised"
+          alt="泽锐三代不锈钢户外厨房，顶篷升起"
+          data-alt-en="ZERUI 3rd generation stainless steel outdoor kitchen with canopy raised"
           loading="eager"
           decoding="async"
         />
@@ -118,8 +118,8 @@ const modelPrice = (cny: number) => pricePair(cny);
                     <div class="fam-media">
                       <img
                         {...imgProps(family.image, '(max-width: 760px) 92vw, 360px')}
-                        alt={`${family.nameZh} ${model.model} 户外厨房舱`}
-                        data-alt-en={`${family.nameEn} ${model.model} outdoor kitchen pod`}
+                        alt={`${family.nameZh} ${model.model} 不锈钢户外厨房`}
+                        data-alt-en={`${family.nameEn} ${model.model} stainless steel outdoor kitchen`}
                         loading="lazy"
                         decoding="async"
                       />
