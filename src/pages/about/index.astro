@@ -534,13 +534,6 @@ const contactNotes = [
           </dl>
           <div class="contact-map">
             <iframe
-              class="map-cn"
-              src="https://api.map.baidu.com/marker?location=35.011659,118.434533&title=%E6%B3%BD%E9%94%90%20ZERUI%20%E6%88%B7%E5%A4%96%E5%8E%A8%E6%88%BF&content=%E5%B1%B1%E4%B8%9C%E7%9C%81%E4%B8%B4%E6%B2%82%E5%B8%82%E6%B2%B3%E4%B8%9C%E5%8C%BA%E8%8A%9D%E9%BA%BB%E5%A2%A9%E8%A1%97%E9%81%93%E7%8F%A0%E6%B5%B7%E8%B7%AF&output=html&src=webapp.zeruioutdoor"
-              title="泽锐 ZERUI 户外厨房工厂位置 · 百度地图"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen></iframe>
-            <iframe
               class="map-en"
               src="https://maps.google.com/maps?q=35.011659,118.434533&hl=en&z=15&output=embed"
               title="ZERUI Outdoor Kitchens factory location · Google Maps"
@@ -865,11 +858,11 @@ const contactNotes = [
     border: 0;
   }
 
-  :global(html[lang='zh-CN']) .map-en {
-    display: none;
+  :global(html[lang='zh-CN']) .contact-location {
+    grid-template-columns: 1fr;
   }
 
-  :global(html[lang='en']) .map-cn {
+  :global(html[lang='zh-CN']) .contact-map {
     display: none;
   }
 
