@@ -421,9 +421,9 @@ export const audiences = [
     descEn: 'Teams that need products built to drawings, adjustable in size, and able to interface with other site trades.',
   },
   {
-    titleZh: '庭院与住宅业主',
-    titleEn: 'Homeowners',
-    descZh: '希望一次做对、少返工，能长期在户外使用的厨房。',
-    descEn: 'Owners who want it done right the first time and a kitchen that holds up outdoors for years.',
+    titleZh: '庭院业主与个人卖家',
+    titleEn: 'Homeowners & individual sellers',
+    descZh: '个人自用或小批量转售都可以直接下单，1 台起订，不需要通过经销商，按场地尺寸与配置报价。',
+    descEn: 'Buy for your own yard or a small resale batch — order direct from one unit, no dealer needed, configured to your site.',
   },
 ];

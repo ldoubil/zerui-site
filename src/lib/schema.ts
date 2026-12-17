@@ -33,8 +33,8 @@ export function abs(path: string, lang: Lang): string {
 }
 
 const ORG_DESCRIPTION: Bi = {
-  zh: '泽锐（ZERUI Outdoor Kitchens）是位于中国山东临沂的户外厨房厂家与工厂，生产不锈钢户外厨房、模块化系统、烧烤炉与柜体；个人业主 1 台起订可直接购买，同时面向经销商、工程与全球 OEM/ODM 项目供货。',
-  en: 'ZERUI Outdoor Kitchens is an outdoor kitchen manufacturer and factory in Linyi, Shandong, China, producing stainless steel outdoor kitchens, modular systems, grills and cabinets. Homeowners can buy direct from one unit; dealers, contractors and OEM/ODM projects worldwide are also supplied.',
+  zh: '泽锐（ZERUI Outdoor Kitchens）是位于中国山东临沂的户外厨房厂家与工厂，生产不锈钢户外厨房、模块化系统、烧烤炉与柜体；个人买家、个人业主与个人卖家 1 台起订可直接购买，不需要通过经销商，同时面向经销商、工程与全球 OEM/ODM 项目供货。',
+  en: 'ZERUI Outdoor Kitchens is an outdoor kitchen manufacturer and factory in Linyi, Shandong, China, producing stainless steel outdoor kitchens, modular systems, grills and cabinets. Homeowners, individual buyers and individual sellers can buy direct from one unit — no dealer needed; dealers, contractors and OEM/ODM projects worldwide are also supplied.',
 };
 
 /** 全站统一的 Organization 节点 */
@@ -88,7 +88,7 @@ export function organization(lang: Lang): Node {
     audience: [
       {
         '@type': 'Audience',
-        audienceType: 'Individual homeowners (direct purchase, 1 unit minimum)',
+        audienceType: 'Individual homeowners, individual buyers and individual sellers (direct purchase, 1 unit minimum)',
       },
       {
         '@type': 'BusinessAudience',
