@@ -79,8 +79,8 @@ const deliverySpecs = [
   },
 ];
 
-// 结构化数据：产品页只标 Product + BreadcrumbList。
-// 页面没有展示价格，因此不输出 offers / price；也没有真实评价，不输出 aggregateRating。
+// 结构化数据：产品页标 Service（定制制造服务）+ BreadcrumbList。
+// 页面没有展示价格也没有公开评价，不用 Product，避免 Google 商品摘要报缺少 offers/review/aggregateRating。
 const specs = [...pod.specs, ...deliverySpecs].map((spec) => ({
   label: { zh: spec.labelZh, en: spec.labelEn },
   value: { zh: spec.valueZh, en: spec.valueEn },
@@ -114,7 +114,6 @@ const metaDescEn = META_DESC_EN[pod.slug] ?? pod.leadEn;
       name: { zh: `${pod.nameZh} 户外厨房舱`, en: `${pod.nameEn} Outdoor Kitchen Pod` },
       description: { zh: pod.leadZh, en: pod.leadEn },
       images: [imageUrl],
-      sku: `ZERUI-${pod.slug.toUpperCase()}`,
       specs,
     }),
     breadcrumb(lang, [

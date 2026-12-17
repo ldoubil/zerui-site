@@ -23,12 +23,12 @@ const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://zeruioutdoor.com';
 const ONLINE = process.argv.includes('--online');
 
-const PRIMARY_CONTENT = ['Product', 'Article', 'NewsArticle', 'CollectionPage', 'WebPage', 'AboutPage'];
+const PRIMARY_CONTENT = ['Product', 'Service', 'Article', 'NewsArticle', 'CollectionPage', 'WebPage', 'AboutPage'];
 
 /** 页面类型 → 期望的节点类型（校验同时充当全站标注映射表） */
 const PAGE_TYPES = [
   { test: /^\/$/, expect: ['FAQPage'] },
-  { test: /^\/product\/[^/]+\/$/, expect: ['Product'] },
+  { test: /^\/product\/[^/]+\/$/, expect: ['Service'] },
   { test: /^\/products\/$/, expect: ['CollectionPage'] },
   { test: /^\/products\/(islands|modular|grills|cabinets)\/$/, expect: ['CollectionPage'] },
   { test: /^\/products\/catalogue\/$/, expect: ['CollectionPage'] },
