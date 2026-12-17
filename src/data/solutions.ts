@@ -128,9 +128,9 @@ export const solutions: Solution[] = [
         titleZh: '好维护、好交接',
         titleEn: 'Easy to maintain and hand over',
         descZh:
-          '按装箱单清点、按使用说明维护；保修 1 年并提供备件，易损件与清洁方式在交付时确认，减少旺季停用。',
+          '按装箱单清点、按使用说明维护；易损件与清洁方式在交付时确认，常用备件可按订单记录补发，减少旺季停用。',
         descEn:
-          'Counted against the packing list and maintained from the instructions. A 1-year warranty and spare parts are provided, with wear items and cleaning agreed at handover to limit downtime.',
+          'Counted against the packing list and maintained from the instructions. Wear items and cleaning are agreed at handover, and common spare parts can be reissued against the order record to limit downtime.',
       },
     ],
     recommends: [
@@ -909,9 +909,9 @@ export const solutions: Solution[] = [
         titleZh: '维护',
         titleEn: 'Maintenance',
         descZh:
-          '日常清洁并定期检查紧固件、密封件与推杆；保修 1 年并提供备件，具体条款按订单确认。',
+          '日常清洁并定期检查紧固件、密封件与推杆；常用备件可按订单记录补发。',
         descEn:
-          'Clean routinely and check fasteners, seals and actuators; a 1-year warranty and spare parts are provided, with terms confirmed per order.',
+          'Clean routinely and check fasteners, seals and actuators; common spare parts can be reissued against the order record.',
       },
     ],
     faq: [

@@ -121,14 +121,6 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
           en: 'Prepare a level, hard base, access for moving and lifting, and water, drainage, power and gas brought to the agreed points. Units weigh about 530–1000 kg by model and need a forklift or crane; where access is short, switch to modular delivery.',
         },
       },
-      {
-        id: 'domestic-warranty',
-        q: { zh: '国内项目的保修和备件怎么处理？', en: 'How do warranty and spare parts work for domestic projects?' },
-        a: {
-          zh: '保修 1 年并提供备件，具体条款按订单确认。铰链、滑轨、把手等常用件可按订单记录补发；使用与清洁说明在交付时一并提供。',
-          en: 'A 1-year warranty with spare parts is provided, with terms confirmed per order. Common parts such as hinges, runners and handles can be reissued against the order record; use and care instructions are provided at handover.',
-        },
-      },
     ],
   },
   {
@@ -307,11 +299,6 @@ export const faqLinks: Record<string, { href: string; zh: string; en: string }> 
     href: '/resources/installation/',
     zh: '相关页面：安装前准备',
     en: 'Related: installation preparation',
-  },
-  'domestic-warranty': {
-    href: '/about/#contact',
-    zh: '相关页面：联系我们',
-    en: 'Related: contact us',
   },
   'minimum-order': { href: '/custom/#dealer', zh: '相关页面：经销商计划', en: 'Related: dealer program' },
   'lead-time': { href: '/resources/shipping/', zh: '相关页面：包装与运输', en: 'Related: packing & shipping' },
