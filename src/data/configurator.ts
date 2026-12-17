@@ -251,6 +251,12 @@ export const CFG = {
           "state": "available",
           "status": "available-range",
         },
+        {
+          "name": "星空顶",
+          "priceCNY": 1300,
+          "state": "available",
+          "status": "available",
+        },
       ],
     },
     {
@@ -798,6 +804,12 @@ export const CFG = {
           "state": "available",
           "status": "available-range",
         },
+        {
+          "name": "星空顶",
+          "priceCNY": 1300,
+          "state": "available",
+          "status": "available",
+        },
       ],
     },
     {
@@ -1242,6 +1254,12 @@ export const CFG = {
           "priceCNY": 2000,
           "state": "available",
           "status": "available-range",
+        },
+        {
+          "name": "星空顶",
+          "priceCNY": 1300,
+          "state": "available",
+          "status": "available",
         },
       ],
     },
