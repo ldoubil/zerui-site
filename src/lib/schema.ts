@@ -62,6 +62,11 @@ export function organization(lang: Lang): Node {
       addressRegion: 'Shandong',
       addressCountry: 'CN',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 35.011659,
+      longitude: 118.434533,
+    },
     sameAs: [
       'https://www.instagram.com/zeruioutdoor/',
       'https://www.threads.net/@zeruioutdoor',
