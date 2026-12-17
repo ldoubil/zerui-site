@@ -83,7 +83,7 @@ export const solutions: Solution[] = [
       'A guesthouse outdoor kitchen has to be easy for guests and easy to manage: simple to operate, durable through peak season, and still sound after a quiet winter.',
     badges: [
       { zh: '1 台起订', en: '1 unit minimum' },
-      { zh: '标准配置约 20 天', en: 'About 20 days standard' },
+      { zh: '标准配置约 30 天', en: 'About 30 days standard' },
       { zh: '按图纸定制', en: 'Made to drawings' },
     ],
     image: 'project01',
@@ -277,8 +277,8 @@ export const solutions: Solution[] = [
           en: 'What do price and lead time look like for a guesthouse kitchen?',
         },
         a: {
-          zh: '基础配置人民币两万元起，按系列、宽度与设备选配变化；标准配置生产约 20 天，1 件起订。运费与安装按项目地点和现场条件单独核算，以书面报价为准。',
-          en: 'Base configurations start from CNY 20,000 and vary with series, width and equipment. Standard production takes about 20 days with a one-unit minimum. Freight and installation are quoted separately for the site, with the written quotation prevailing.',
+          zh: '基础配置人民币两万元起，按系列、宽度与设备选配变化；标准配置生产约 30 天，1 件起订。运费与安装按项目地点和现场条件单独核算，以书面报价为准。',
+          en: 'Base configurations start from CNY 20,000 and vary with series, width and equipment. Standard production takes about 30 days with a one-unit minimum. Freight and installation are quoted separately for the site, with the written quotation prevailing.',
         },
       },
     ],
@@ -503,8 +503,8 @@ export const solutions: Solution[] = [
           en: 'Can we start with a single unit?',
         },
         a: {
-          zh: '可以，1 件起订，标准配置生产约 20 天；后续可按同一规格补货，或增加模块与点位。',
-          en: 'Yes. The minimum is one unit and standard production takes about 20 days; you can reorder the same specification later or add modules and further points.',
+          zh: '可以，1 件起订，标准配置生产约 30 天；后续可按同一规格补货，或增加模块与点位。',
+          en: 'Yes. The minimum is one unit and standard production takes about 30 days; you can reorder the same specification later or add modules and further points.',
         },
       },
     ],
@@ -729,8 +729,8 @@ export const solutions: Solution[] = [
           en: 'How long is production, and can the colour be customised?',
         },
         a: {
-          zh: '标准配置生产约 20 天，按图纸与色板书面确认后计算；颜色可提供样块，确认后生产，定制项目按改动范围评估排期。',
-          en: 'Standard production takes about 20 days, counted from written approval of drawings and colour samples. Colour swatches are available and production follows approval; custom changes are scheduled by scope.',
+          zh: '标准配置生产约 30 天，按图纸与色板书面确认后计算；颜色可提供样块，确认后生产，定制项目按改动范围评估排期。',
+          en: 'Standard production takes about 30 days, counted from written approval of drawings and colour samples. Colour swatches are available and production follows approval; custom changes are scheduled by scope.',
         },
       },
     ],
@@ -875,9 +875,9 @@ export const solutions: Solution[] = [
         titleZh: '交期与批量',
         titleEn: 'Lead time and batches',
         descZh:
-          '单台与批量项目分别评估排期；标准配置约 20 天，批量按数量与改动范围确认。',
+          '单台与批量项目分别评估排期；标准配置约 30 天，批量按数量与改动范围确认。',
         descEn:
-          'Single units and batches are scheduled separately; standard builds take about 20 days, with batch timing set by quantity and scope.',
+          'Single units and batches are scheduled separately; standard builds take about 30 days, with batch timing set by quantity and scope.',
       },
     ],
     site: [
@@ -955,8 +955,8 @@ export const solutions: Solution[] = [
           en: 'How is lead time calculated for batch orders?',
         },
         a: {
-          zh: '标准配置约 20 天，批量与定制项目按数量、改动范围和排产单独确认；1 件起订，可以先做一台样机再补批量。',
-          en: 'Standard builds take about 20 days; batches and custom projects are confirmed by quantity, scope and production schedule. The minimum is one unit, so a sample can precede a batch.',
+          zh: '标准配置约 30 天，批量与定制项目按数量、改动范围和排产单独确认；1 件起订，可以先做一台样机再补批量。',
+          en: 'Standard builds take about 30 days; batches and custom projects are confirmed by quantity, scope and production schedule. The minimum is one unit, so a sample can precede a batch.',
         },
       },
     ],

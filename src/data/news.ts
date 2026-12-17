@@ -24,7 +24,7 @@ export interface NewsPost {
   metaDescZh?: string;
   bodyZh: string[];
   bodyEn: string[];
-  /** 可选配图：放在 public/ 下的图片路径，如 '/canopy-pod.jpg'；无图则不填 */
+  /** 可选配图：放在 public/ 下的图片路径，如 '/canopy-factory.jpg'；无图则不填 */
   image?: string;
   imageAltZh?: string;
   imageAltEn?: string;
@@ -258,7 +258,7 @@ export const newsPosts: NewsPost[] = [
     ],
   },
   {
-    slug: 'mirror-pod-at-night',
+    slug: 'mirror-outdoor-kitchen-at-night',
     date: '2026-12-03',
     tagZh: '产品',
     tagEn: 'Product',
@@ -319,9 +319,9 @@ export const newsPosts: NewsPost[] = [
       '先拿一台。不用一下订很多，大部分经销商先拿一台放展厅，摆在店里，让客户打开顶棚，试试烤炉和水槽，看看做工。卖得动再批量订。展厅里摆的那台，就是客户收到的那台。',
       '申请之前，先把三件事告诉我们，方便报价：第一，你在哪里卖，国家和城市，是展厅、网店还是工程渠道；第二，打算怎么卖，放店里、在网站上卖，还是做到工程项目里；第三，第一年大概能卖多少。不用精确数字，有个大概范围就能谈价格和区域。',
       '价格怎么定：我们没有公开价目表，价格按数量阶梯走，按市场和量来谈。把你预计的量告诉我们，我们直接给你报阶梯价。展厅样机按经销优惠价走，在报价里一起确认。区域独家可以谈，要对应销量条件，具体按区域大小和预计量来定。',
-      '我们提供什么：产品图、视频、参数表、画册免费提供，你拿去就能上架和宣传。也可以贴你的牌子（OEM）。尺寸、布局和配置可以按你的市场改，开工之前都在图纸上定好。标准生产周期约 20 天，整机装箱，海运发出，附安装说明。',
-      '怎么开始，一共四步：第一，发询盘，告诉我们你的国家和城市、销售方式和预计数量；第二，我们报价，和你谈价格、样机和区域条件；第三，第一台约 20 天后发出，摆进店里或上线开卖；第四，卖得动就按阶梯价补货，量越大价格越低。',
-      '经销商常问的三个问题：做经销最低要订多少？一台就可以，大部分经销商先拿一台样机，确认当地卖得动再批量订。能用自己的牌子吗？可以，OEM 贴牌和定制配置都做，细节在报价时谈。交期多久？下单后约 20 天生产，整机装箱，海运发出。',
+      '我们提供什么：产品图、视频、参数表、画册免费提供，你拿去就能上架和宣传。也可以贴你的牌子（OEM）。尺寸、布局和配置可以按你的市场改，开工之前都在图纸上定好。标准生产周期约 30 天，整机装箱，海运发出，附安装说明。',
+      '怎么开始，一共四步：第一，发询盘，告诉我们你的国家和城市、销售方式和预计数量；第二，我们报价，和你谈价格、样机和区域条件；第三，第一台约 30 天后发出，摆进店里或上线开卖；第四，卖得动就按阶梯价补货，量越大价格越低。',
+      '经销商常问的三个问题：做经销最低要订多少？一台就可以，大部分经销商先拿一台样机，确认当地卖得动再批量订。能用自己的牌子吗？可以，OEM 贴牌和定制配置都做，细节在报价时谈。交期多久？下单后约 30 天生产，整机装箱，海运发出。',
       '想谈经销，通过经销商计划页面把你的国家、城市和销售方式发我们，我们直接回报价。WhatsApp +86 178 5399 3611。',
     ],
     bodyEn: [
@@ -329,9 +329,9 @@ export const newsPosts: NewsPost[] = [
       'Start with one unit. You do not need a large opening order. Most dealers start with one unit for the showroom. Put it on your floor, let customers open the canopy, use the grill and the sink, and see how it is built. When it sells, you order more. That first unit is the same unit your customer receives — what is in the showroom is what arrives.',
       'Three things help us quote you properly. First, where you sell: your country and city, and whether you sell from a showroom, online, or through building projects. Second, how you plan to sell it: on your floor, on your website, or specified into a project. Third, how many you expect to sell in the first year. We do not need exact numbers. A rough range is enough to talk about pricing and territory.',
       'We do not publish a price list. Prices step down with volume, and they are agreed per market and quantity. Tell us the quantities you expect and we will quote the tiers directly. Showroom display units are priced at a dealer discount, confirmed in your quotation. Territory exclusivity is available for dealers who meet agreed conditions, and we discuss it case by case — it depends on the size of the territory and the volume you expect.',
-      'Product photos, videos, spec sheets and catalog files are free to use for your listings and advertising. We can also build the unit under your own brand. Sizes, layouts and equipment can be changed to fit your market, and we agree all of it on drawings before production starts. A standard build takes about 20 days. The unit ships whole in a crate, by sea, with installation guidance included.',
-      'How to start, in four steps. One: send an enquiry — tell us your country and city, how you sell, and the quantities you expect. Two: we quote and agree the terms with you — pricing tiers, display terms and territory. Three: your first unit ships, about 20 days after order; put it in your showroom or list it online. Four: reorder at volume pricing as sales grow.',
-      'Questions dealers ask us. How many do I need to order to become a dealer? One unit — most dealers start with a single showroom unit and move to volume orders once it sells. Can I sell under my own brand? Yes, private label and custom configurations are available, agreed at quotation. How long does delivery take? About 20 days to produce after order, then shipped whole by sea.',
+      'Product photos, videos, spec sheets and catalog files are free to use for your listings and advertising. We can also build the unit under your own brand. Sizes, layouts and equipment can be changed to fit your market, and we agree all of it on drawings before production starts. A standard build takes about 30 days. The unit ships whole in a crate, by sea, with installation guidance included.',
+      'How to start, in four steps. One: send an enquiry — tell us your country and city, how you sell, and the quantities you expect. Two: we quote and agree the terms with you — pricing tiers, display terms and territory. Three: your first unit ships, about 30 days after order; put it in your showroom or list it online. Four: reorder at volume pricing as sales grow.',
+      'Questions dealers ask us. How many do I need to order to become a dealer? One unit — most dealers start with a single showroom unit and move to volume orders once it sells. Can I sell under my own brand? Yes, private label and custom configurations are available, agreed at quotation. How long does delivery take? About 30 days to produce after order, then shipped whole by sea.',
       'If you want to talk about dealing, send us your country, city and how you sell through our dealer program page, and we will reply with a quotation. WhatsApp +86 178 5399 3611.',
     ],
     image: '/news-dealer-guide.jpg',
@@ -362,16 +362,16 @@ export const newsPosts: NewsPost[] = [
     bodyZh: [
       '常见的户外厨房做法是先打地基、砌筑，再由水工、电工依次进场，工期往往要几周。我们的做法是把整间厨房在工厂里做成一台整机，运到场地时已经是成品。',
       '在这一个整体结构里：烧烤台、水槽、灶台、冰箱和储物，全在顶棚之下——顶棚打开做饭，合上罩住设备。水和电在工厂车间里就接通并测试过，所以到现场要做的只是把整机就位、接通接口。',
-      '整机高 2.3 米，宽度从 2.25 米到 3.5 米，有直排、L 型和岛台三种布局。尺寸、台面、设备和表面处理都在生产前用图纸确认；标准生产周期约 20 天，最低一台起订。',
+      '整机高 2.3 米，宽度从 2.25 米到 3.5 米，有直排、L 型和岛台三种布局。尺寸、台面、设备和表面处理都在生产前用图纸确认；标准生产周期约 30 天，最低一台起订。',
       '对经销商来说，这意味着展厅里摆的那台就是交付的产品——样品和货没有差距。对业主和工程项目来说，这意味着一次送货、一次上门安装，而且场地有变化时这间厨房还能整体移走。把你的场地尺寸通过 WhatsApp 发给我们，我们会给你推荐配置。',
     ],
     bodyEn: [
       'A typical outdoor kitchen is built on site: foundations, masonry, then plumbing and electrical trades one after another, often over several weeks. With our outdoor kitchens, the whole kitchen is built as one unit in the factory and arrives finished.',
       'Inside the single structure: a grill station, sink, hob, fridge and storage, under a canopy that opens for cooking and closes over the equipment. Water and power are connected and tested on our factory floor, so on site the work is just positioning the unit and hooking up the connections.',
-      'The unit stands 2.3 m high, with widths from 2.25 m to 3.5 m and straight, L-shaped or island layouts. Size, countertop, equipment and finish are confirmed on drawings before production; a standard build takes about 20 days, and the minimum order is one unit.',
+      'The unit stands 2.3 m high, with widths from 2.25 m to 3.5 m and straight, L-shaped or island layouts. Size, countertop, equipment and finish are confirmed on drawings before production; a standard build takes about 30 days, and the minimum order is one unit.',
       'For dealers, that means the showroom piece is the product — no gap between sample and delivery. For homeowners and projects, it means one delivery, one installation visit, and a kitchen that can be moved if the site changes. Send us your site size on WhatsApp and we will suggest a configuration.',
     ],
-    image: '/canopy-pod.jpg',
+    image: '/canopy-factory.jpg',
     imageAltZh: '带顶棚的户外厨房整机，停放在工厂院内',
     imageAltEn: 'Complete canopy outdoor kitchen standing in the factory yard',
     gallery: [
@@ -385,7 +385,7 @@ export const newsPosts: NewsPost[] = [
     ],
   },
   {
-    slug: 'canopy-pod-factory-video',
+    slug: 'canopy-factory-video',
     date: '2026-11-30',
     tagZh: '工厂日常',
     tagEn: 'Factory life',

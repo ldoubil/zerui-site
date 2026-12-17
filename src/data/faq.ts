@@ -15,16 +15,16 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
         id: 'what-is-a-pod',
         q: { zh: '什么是户外厨房（outdoor kitchen）？', en: 'What is an outdoor kitchen?' },
         a: {
-          zh: '一套在工厂预制完成的户外烹饪与操作单元：柜体、台面与设备整合在同一结构里，到场就位或现场拼装后即可使用。',
-          en: 'A prefabricated outdoor cooking and preparation unit: cabinets, countertop and equipment integrated into one structure, ready to use once lifted into place or assembled on site.',
+          zh: '一套在工厂预制完成的户外烹饪与操作单元：柜体、台面与设备整合在同一结构里，到场就位或现场拼装后即可使用。泽锐在山东临沂自有工厂生产，箱体与柜体采用 304 不锈钢。',
+          en: 'A prefabricated outdoor cooking and preparation unit: cabinets, countertop and equipment integrated into one structure, ready to use once lifted into place or assembled on site. ZERUI builds them in its own factory in Linyi, Shandong, with 304 stainless steel bodies and cabinets.',
         },
       },
       {
         id: 'individual-buyers',
         q: { zh: '个人业主可以直接买吗？还是只做批发？', en: 'Can individual homeowners buy directly, or is it trade only?' },
         a: {
-          zh: '可以。我们有自己的工厂，但不是只做批发：个人庭院、自建房与别墅业主可以直接下单，1 台起订，按场地尺寸、设备与配置报价，整机出厂发运；经销商、工程与 OEM 客户也同样欢迎。',
-          en: 'Yes. We own our factory, but we are not trade-only: homeowners can order directly, from one unit, quoted by size, equipment and configuration and shipped as a complete unit. Dealers, contractors and OEM buyers are equally welcome.',
+          zh: '可以。我们在山东临沂有自有工厂，但不是只做批发：个人庭院、自建房与别墅业主可以直接下单，1 台起订，箱体与柜体采用 304 不锈钢，按场地尺寸、设备与配置报价，整机出厂发运；经销商、工程与 OEM 客户也同样欢迎。',
+          en: 'Yes. We own our factory in Linyi, Shandong, and we are not trade-only: homeowners can order directly, from one unit, in 304 stainless steel, quoted by size, equipment and configuration and shipped as a complete unit. Dealers, contractors and OEM buyers are equally welcome.',
         },
       },
       {
@@ -39,8 +39,8 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
         id: 'lead-time',
         q: { zh: '标准生产交货周期是多少？', en: 'What is the standard production lead time?' },
         a: {
-          zh: '标准配置约 20 天，从图纸与色板书面确认后开始计算。运输时间另计，旺季与改动较多的项目会提前说明。',
-          en: 'Around 20 days for a standard configuration, counted from written approval of drawings and colour samples. Shipping is additional; peak periods and heavily revised projects are flagged in advance.',
+          zh: '临沂工厂排产，标准配置约 30 天，从图纸与色板书面确认后开始计算。运输时间另计，旺季与改动较多的项目会提前说明。',
+          en: 'Built in our Linyi factory, standard production takes about 30 days, counted from written approval of drawings and colour samples. Shipping is additional; peak periods and heavily revised projects are flagged in advance.',
         },
       },
       {
@@ -93,8 +93,8 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
         id: 'domestic-projects',
         q: { zh: '你们接国内项目吗？可以做哪些场景？', en: 'Do you supply projects in China?' },
         a: {
-          zh: '接。国内项目与海外订单在同一工厂生产，可按民宿、露营地、别墅庭院、餐饮外摆等场景配置，1 件起订，标准配置约 20 天。尺寸、颜色、设备与水电位置按图纸确认。',
-          en: 'Yes. Domestic projects are built in the same factory as export orders, configured for homestays, campsites, villa gardens, restaurant terraces and similar settings. One-unit minimum; standard production about 20 days. Dimensions, colour, equipment and utility positions follow approved drawings.',
+          zh: '接。国内项目与海外订单在同一工厂生产，可按民宿、露营地、别墅庭院、餐饮外摆等场景配置，1 件起订，标准配置约 30 天。尺寸、颜色、设备与水电位置按图纸确认。',
+          en: 'Yes. Domestic projects are built in the same factory as export orders, configured for homestays, campsites, villa gardens, restaurant terraces and similar settings. One-unit minimum; standard production about 30 days. Dimensions, colour, equipment and utility positions follow approved drawings.',
         },
       },
       {
@@ -261,8 +261,8 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
         id: 'after-sales',
         q: { zh: '售后怎么联系？', en: 'How do I reach after-sales?' },
         a: {
-          zh: '通过 WhatsApp、电话或邮箱联系我们，说明订单信息、问题位置与照片。我们会先判断属于安装、使用还是产品问题，再给出处理方式。',
-          en: 'Contact us by WhatsApp, phone or email with the order details, the location of the issue and photos. We first establish whether it relates to installation, use or the product, then propose a remedy.',
+          zh: '通过 WhatsApp、电话 +86 178 5399 3611 或邮箱 zeruioutdoor@gmail.com 联系我们，说明订单信息、问题位置与照片。我们会先判断属于安装、使用还是产品问题，再给出处理方式。',
+          en: 'Contact us by WhatsApp or phone on +86 178 5399 3611, or by email at zeruioutdoor@gmail.com, with the order details, the location of the issue and photos. We first establish whether it relates to installation, use or the product, then propose a remedy.',
         },
       },
       {

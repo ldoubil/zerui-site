@@ -7,7 +7,7 @@
  *   public/news-*.jpg                 新闻封面/插图（原图 900–1600px，最大 ~456KB）
  *   public/images/catalogue/family-*.webp  产品系列图（统一 1600px 宽）
  *   public/videos/poster-*.webp       新闻视频封面（720px 竖图）
- *   public/canopy-pod.jpg 等          新闻插图
+ *   public/canopy-factory.jpg 等      新闻插图
  *
  * 产物：
  *   public/images/news/<name>-<w>.webp     news 变体 360 / 720 / 1080
@@ -37,7 +37,7 @@ const GROUPS = [
   {
     dir: PUBLIC,
     sub: 'images/news',
-    match: /^(?!news-)(canopy-pod|stainless-steel-sheets)\.jpg$/,
+    match: /^(?!news-)(canopy-factory|stainless-steel-sheets)\.jpg$/,
     widths: [360, 720, 1080],
     recompress: { width: 1080, quality: 74 },
   },

@@ -102,13 +102,13 @@
       "1080": "/images/news/news-winter-packing-workshop-1080.webp"
     }
   },
-  "/canopy-pod.jpg": {
+  "/canopy-factory.jpg": {
     "w": 1080,
     "h": 1350,
     "variants": {
-      "360": "/images/news/canopy-pod-360.webp",
-      "720": "/images/news/canopy-pod-720.webp",
-      "1080": "/images/news/canopy-pod-1080.webp"
+      "360": "/images/news/canopy-factory-360.webp",
+      "720": "/images/news/canopy-factory-720.webp",
+      "1080": "/images/news/canopy-factory-1080.webp"
     }
   },
   "/stainless-steel-sheets.jpg": {

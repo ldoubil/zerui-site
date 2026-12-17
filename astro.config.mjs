@@ -25,6 +25,11 @@ export default defineConfig({
     '/zh/product/copper-studio/': '/zh/products/',
     '/zh/product/chef-edition/': '/zh/products/',
     '/zh/product/mirror-edition/': '/zh/products/',
+    // 旧新闻 slug 含 pod，已改名
+    '/news/mirror-pod-at-night/': '/news/mirror-outdoor-kitchen-at-night/',
+    '/news/canopy-pod-factory-video/': '/news/canopy-factory-video/',
+    '/zh/news/mirror-pod-at-night/': '/zh/news/mirror-outdoor-kitchen-at-night/',
+    '/zh/news/canopy-pod-factory-video/': '/zh/news/canopy-factory-video/',
   },
   build: {
     format: 'directory',
