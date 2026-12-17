@@ -158,7 +158,7 @@ export function breadcrumb(lang: Lang, trail: { name: Bi; path?: string }[]): No
 /** 通用页面节点：WebPage / AboutPage 等 */
 export function webPage(
   lang: Lang,
-  opts: { path: string; name: Bi; description?: Bi; type?: string }
+  opts: { path: string; name: Bi; description?: Bi; type?: string; images?: string[] }
 ): Node {
   const url = abs(opts.path, lang);
   return {
@@ -167,6 +167,11 @@ export function webPage(
     url,
     name: pick(opts.name, lang),
     ...(opts.description ? { description: pick(opts.description, lang) } : {}),
+    ...(opts.images && opts.images.length
+      ? {
+          image: opts.images.map((src) => (/^https?:\/\//.test(src) ? src : `${ORIGIN}${src}`)),
+        }
+      : {}),
     inLanguage: inLanguage(lang),
     isPartOf: { '@id': WEBSITE_ID },
     publisher: { '@id': ORGANIZATION_ID },
@@ -207,6 +212,7 @@ export function collectionPage(
     name: Bi;
     description?: Bi;
     items?: { name: Bi; path: string }[];
+    images?: string[];
   }
 ): Node {
   const page = webPage(lang, { ...opts, type: 'CollectionPage' });

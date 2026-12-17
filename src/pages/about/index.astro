@@ -40,6 +40,34 @@ const factoryImages = [
     altZh: '临沂工厂车间入口',
     altEn: 'Entrance to the Linyi factory workshop',
   },
+  {
+    image: images.factorySheets,
+    captionZh: '304 不锈钢板材',
+    captionEn: '304 stainless steel sheets',
+    altZh: '临沂工厂车间内堆放的 304 不锈钢板材，用于户外厨房箱体与柜体',
+    altEn: '304 stainless steel sheets stacked in the Linyi workshop for outdoor kitchen bodies and cabinets',
+  },
+  {
+    image: images.factoryProfiles,
+    captionZh: '型材与框架加工',
+    captionEn: 'Profiles and frame fabrication',
+    altZh: '车间内待加工的不锈钢型材与框架材料',
+    altEn: 'Stainless steel profiles and frame materials waiting for fabrication in the workshop',
+  },
+  {
+    image: images.factoryPanels,
+    captionZh: '柜体面板装配',
+    captionEn: 'Cabinet panel assembly',
+    altZh: '工人在车间内搬运与装配户外厨房柜体面板',
+    altEn: 'Workers moving and assembling outdoor kitchen cabinet panels on the workshop floor',
+  },
+  {
+    image: images.factoryWorkshop,
+    captionZh: '车间内的整机',
+    captionEn: 'Finished units in the workshop',
+    altZh: '临沂工厂车间内排列待检的户外厨房整机',
+    altEn: 'Outdoor kitchens lined up for inspection inside the Linyi factory workshop',
+  },
 ];
 
 const factoryVideos = [
@@ -105,6 +133,7 @@ const contactNotes = [
         zh: '泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂：临沂工厂、制造流程、质检、外观设计专利与联系方式。',
         en: 'ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China: factory, production process, quality control, design patent and contact details.',
       },
+      images: factoryImages.map((item) => item.image.src),
     }),
     breadcrumb(lang, [
       { name: { zh: '首页', en: 'Home' }, path: '/' },

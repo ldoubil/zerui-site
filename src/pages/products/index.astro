@@ -7,6 +7,81 @@ import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 import '../../styles/product-tools.css';
 
 const modelPrice = (cny: number) => pricePair(cny);
+
+const productGallery = [
+  {
+    src: '/images/products/outdoor-kitchen-black-canopy-open.webp',
+    w: 1600,
+    h: 2133,
+    captionZh: '黑色不锈钢户外厨房整机，顶篷打开，置于临沂工厂院内',
+    captionEn: 'Black stainless steel outdoor kitchen with canopy open in the Linyi factory yard',
+    altZh: '黑色不锈钢户外厨房整机，顶篷升起，内部含烤炉、台面与收纳柜',
+    altEn: 'Black stainless steel outdoor kitchen with the canopy raised, showing grill, worktop and storage cabinets',
+  },
+  {
+    src: '/images/products/outdoor-kitchen-showroom-terrace.webp',
+    w: 1600,
+    h: 736,
+    captionZh: '临沂展厅与庭院实景：灯光下的户外厨房与户外餐桌',
+    captionEn: 'Linyi showroom terrace: outdoor kitchen lit at dusk with outdoor dining tables',
+    altZh: '夜间亮灯的户外厨房整机，顶篷打开，前方摆放户外餐桌椅',
+    altEn: 'Outdoor kitchen lit at night with canopy open and outdoor dining tables in front',
+  },
+  {
+    src: '/images/products/outdoor-kitchen-copper-tv-grill.webp',
+    w: 1600,
+    h: 736,
+    captionZh: '铜色不锈钢户外厨房：顶篷内嵌电视位、烤炉、水槽与音响',
+    captionEn: 'Copper stainless steel outdoor kitchen with TV, grill, sink and speakers under the canopy',
+    altZh: '铜色户外厨房整机，顶篷打开，内部装有烤炉、水槽、电视与音响',
+    altEn: 'Copper-coloured outdoor kitchen with canopy open, fitted with grill, sink, TV and speakers',
+  },
+  {
+    src: '/images/products/outdoor-kitchen-copper-interior-tv.webp',
+    w: 1600,
+    h: 736,
+    captionZh: '铜色款内部细节：电视、烤炉、音响与操作台面',
+    captionEn: 'Copper model interior: TV, grill, speakers and worktop',
+    altZh: '铜色户外厨房内部近景，可见电视屏幕、嵌入式烤炉与音响',
+    altEn: 'Close-up inside the copper outdoor kitchen showing the TV screen, built-in grill and speakers',
+  },
+  {
+    src: '/images/products/outdoor-kitchen-sink-grill-coffee.webp',
+    w: 1600,
+    h: 736,
+    captionZh: '水槽、烤炉与咖啡机位：台面与设备可按配置选装',
+    captionEn: 'Sink, grill and coffee station: worktop and equipment configured to order',
+    altZh: '户外厨房台面近景，包含不锈钢水槽、嵌入式烤炉与咖啡机',
+    altEn: 'Outdoor kitchen worktop close-up with stainless sink, built-in grill and coffee machine',
+  },
+  {
+    src: '/images/products/outdoor-kitchen-grill-sink-induction.webp',
+    w: 1600,
+    h: 736,
+    captionZh: '烤炉打开状态：烤网、水槽与电磁炉区',
+    captionEn: 'Grill open: cooking grates, sink and induction zone',
+    altZh: '嵌入式烤炉打开近景，旁边是不锈钢水槽与电磁炉',
+    altEn: 'Built-in grill open with cooking grates, next to a stainless sink and induction hob',
+  },
+  {
+    src: '/images/products/outdoor-kitchen-dark-garden.webp',
+    w: 1600,
+    h: 1200,
+    captionZh: '深灰色不锈钢户外厨房，庭院安装效果，带顶篷与照明',
+    captionEn: 'Dark grey stainless steel outdoor kitchen installed in a garden, with canopy and lighting',
+    altZh: '庭院中的深灰色不锈钢户外厨房，顶篷打开，内部亮灯，配烤炉、水槽与冰箱',
+    altEn: 'Dark grey stainless steel outdoor kitchen in a garden with the canopy open, lit interior, grill, sink and fridge',
+  },
+  {
+    src: '/images/products/outdoor-kitchen-showroom-lineup.webp',
+    w: 1600,
+    h: 2133,
+    captionZh: '临沂展厅内的多款户外厨房整机，顶篷打开并排展示',
+    captionEn: 'Several outdoor kitchen units lined up in the Linyi showroom with canopies open',
+    altZh: '展厅内并排摆放的多台不锈钢户外厨房整机，顶篷打开，展示不同尺寸与配置',
+    altEn: 'Multiple stainless steel outdoor kitchens lined up in the showroom with canopies open, showing different sizes and configurations',
+  },
+];
 ---
 
 <Layout
@@ -25,6 +100,7 @@ const modelPrice = (cny: number) => pricePair(cny);
         zh: '四大系列、九款不锈钢户外厨房标准型号：2代三款、3代三款、折叠款两款、简版一款，基础配置标价，可在线配置。',
         en: 'Four families and nine stainless steel outdoor kitchen models — three 2nd generation, three 3rd generation, two foldable and one simple — priced as base builds and configurable online.',
       },
+      images: productGallery.map((item) => item.src),
       items: rangeFamilies.flatMap((family) =>
         family.models.map((model) => ({
           name: {
@@ -153,10 +229,42 @@ const modelPrice = (cny: number) => pricePair(cny);
     </div>
   </section>
 
-  <section class="prod-section">
+  <section class="prod-section" id="gallery">
     <div class="wrap">
       <header class="prod-head">
         <span class="prod-no">02</span>
+        <h2 data-en="Product photos">产品实拍</h2>
+        <p
+          data-en="Real photos from our Linyi factory and showroom: complete stainless steel outdoor kitchens with canopy, grill, sink, worktop, storage and lighting."
+        >
+          临沂工厂与展厅实拍：不锈钢户外厨房整机，顶篷、烤炉、水槽、台面、收纳与照明一次看清。
+        </p>
+      </header>
+      <div class="gallery-grid">
+        {
+          productGallery.map((item) => (
+            <figure class="gallery-item">
+              <img
+                src={item.src}
+                width={item.w}
+                height={item.h}
+                alt={item.altZh}
+                data-alt-en={item.altEn}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption data-en={item.captionEn}>{item.captionZh}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-section">
+    <div class="wrap">
+      <header class="prod-head">
+        <span class="prod-no">03</span>
         <h2 data-en="Go deeper">继续了解</h2>
       </header>
 
@@ -207,3 +315,38 @@ const modelPrice = (cny: number) => pricePair(cny);
     </div>
   </section>
 </Layout>
+
+<style>
+  .gallery-grid {
+    columns: 2;
+    column-gap: 18px;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin: 0 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0d1117;
+  }
+
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gallery-item figcaption {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .gallery-grid {
+      columns: 1;
+    }
+  }
+</style>

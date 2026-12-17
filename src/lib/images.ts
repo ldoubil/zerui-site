@@ -10,6 +10,10 @@ import productCabinets from '../assets/images/product-cabinets.jpg';
 import factoryLine from '../assets/images/factory-line.jpg';
 import factoryWeld from '../assets/images/factory-weld.jpg';
 import factoryPack from '../assets/images/factory-pack.jpg';
+import factorySheets from '../assets/images/factory-sheets.jpg';
+import factoryProfiles from '../assets/images/factory-profiles.jpg';
+import factoryPanels from '../assets/images/factory-panels.jpg';
+import factoryWorkshop from '../assets/images/factory-workshop.jpg';
 import aboutBand from '../assets/images/about-band.jpg';
 import project01 from '../assets/images/project-01.jpg';
 import project02 from '../assets/images/project-02.jpg';
@@ -23,6 +27,10 @@ export const images = {
   factoryLine,
   factoryWeld,
   factoryPack,
+  factorySheets,
+  factoryProfiles,
+  factoryPanels,
+  factoryWorkshop,
   aboutBand,
   project01,
   project02,
