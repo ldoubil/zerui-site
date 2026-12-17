@@ -14,6 +14,17 @@ export default defineConfig({
     '/projects/': '/custom/#dealer',
     '/dealer-program/': '/custom/#dealer',
     '/zh/projects/': '/zh/custom/#dealer',
+    // 五款成品型号页已下线，旧地址 301 到九款型号商品列表
+    '/product/obsidian/': '/products/',
+    '/product/lumiere/': '/products/',
+    '/product/copper-studio/': '/products/',
+    '/product/chef-edition/': '/products/',
+    '/product/mirror-edition/': '/products/',
+    '/zh/product/obsidian/': '/zh/products/',
+    '/zh/product/lumiere/': '/zh/products/',
+    '/zh/product/copper-studio/': '/zh/products/',
+    '/zh/product/chef-edition/': '/zh/products/',
+    '/zh/product/mirror-edition/': '/zh/products/',
   },
   build: {
     format: 'directory',

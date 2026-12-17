@@ -5,6 +5,8 @@
  */
 export type RangeModel = {
   model: string;
+  styleZh: string;
+  styleEn: string;
   size: string;
   /** 整机宽度 / 深度 / 高度（米），用于尺寸对比与装柜计算 */
   w: number;
@@ -53,9 +55,9 @@ export const rangeFamilies: RangeFamily[] = [
       'Closed roof doubles as the transport position'
     ],
     models: [
-      { model: '2250', size: '2.25 × 0.96 × 2.30 m', w: 2.25, d: 0.96, h: 2.3, weight: 670, carton: '2.33 × 1.04 × 2.54 m', gross: 780, priceCNY: 27000 },
-      { model: '2850', size: '2.85 × 0.96 × 2.30 m', w: 2.85, d: 0.96, h: 2.3, weight: 820, carton: '2.93 × 1.04 × 2.50 m', gross: 980, priceCNY: 30000 },
-      { model: '3500', size: '3.50 × 0.96 × 2.30 m', w: 3.5, d: 0.96, h: 2.3, weight: 1000, carton: '3.58 × 1.04 × 2.50 m', gross: 1170, priceCNY: 36000 }
+      { model: '2250', styleZh: '缩小款', styleEn: 'Compact', size: '2.25 × 0.96 × 2.30 m', w: 2.25, d: 0.96, h: 2.3, weight: 670, carton: '2.33 × 1.04 × 2.54 m', gross: 780, priceCNY: 27000 },
+      { model: '2850', styleZh: '标准款', styleEn: 'Standard', size: '2.85 × 0.96 × 2.30 m', w: 2.85, d: 0.96, h: 2.3, weight: 820, carton: '2.93 × 1.04 × 2.50 m', gross: 980, priceCNY: 30000 },
+      { model: '3500', styleZh: '旗舰款', styleEn: 'Flagship', size: '3.50 × 0.96 × 2.30 m', w: 3.5, d: 0.96, h: 2.3, weight: 1000, carton: '3.58 × 1.04 × 2.50 m', gross: 1170, priceCNY: 36000 }
     ]
   },
   {
@@ -77,9 +79,9 @@ export const rangeFamilies: RangeFamily[] = [
       '2850 and 3500 add wall units and induction'
     ],
     models: [
-      { model: '2250', size: '2.25 × 0.73 × 2.28 m', w: 2.25, d: 0.73, h: 2.28, weight: 650, carton: '2.33 × 0.78 × 2.46 m', gross: 760, priceCNY: 28000 },
-      { model: '2850', size: '2.85 × 0.73 × 2.28 m', w: 2.85, d: 0.73, h: 2.28, weight: 800, carton: '2.93 × 0.78 × 2.46 m', gross: 900, priceCNY: 31000 },
-      { model: '3500', size: '3.50 × 0.73 × 2.28 m', w: 3.5, d: 0.73, h: 2.28, weight: 900, carton: '3.58 × 0.78 × 2.46 m', gross: 1030, priceCNY: 37000 }
+      { model: '2250', styleZh: '缩小款', styleEn: 'Compact', size: '2.25 × 0.73 × 2.28 m', w: 2.25, d: 0.73, h: 2.28, weight: 650, carton: '2.33 × 0.78 × 2.46 m', gross: 760, priceCNY: 28000 },
+      { model: '2850', styleZh: '标准款', styleEn: 'Standard', size: '2.85 × 0.73 × 2.28 m', w: 2.85, d: 0.73, h: 2.28, weight: 800, carton: '2.93 × 0.78 × 2.46 m', gross: 900, priceCNY: 31000 },
+      { model: '3500', styleZh: '旗舰款', styleEn: 'Flagship', size: '3.50 × 0.73 × 2.28 m', w: 3.5, d: 0.73, h: 2.28, weight: 900, carton: '3.58 × 0.78 × 2.46 m', gross: 1030, priceCNY: 37000 }
     ]
   },
   {
@@ -101,8 +103,8 @@ export const rangeFamilies: RangeFamily[] = [
       '2850 adds sink, induction, fridge and audio'
     ],
     models: [
-      { model: '2250', size: '2.24 × 0.73 × 1.16 m', w: 2.24, d: 0.73, h: 1.16, weight: 530, carton: '2.28 × 0.77 × 1.25 m', gross: 600, priceCNY: 20000 },
-      { model: '2850', size: '2.85 × 0.73 × 1.16 m', w: 2.85, d: 0.73, h: 1.16, weight: 700, carton: '2.90 × 0.77 × 1.25 m', gross: 780, priceCNY: 25000 }
+      { model: '2250', styleZh: '缩小款', styleEn: 'Compact', size: '2.24 × 0.73 × 1.16 m', w: 2.24, d: 0.73, h: 1.16, weight: 530, carton: '2.28 × 0.77 × 1.25 m', gross: 600, priceCNY: 20000 },
+      { model: '2850', styleZh: '标准款', styleEn: 'Standard', size: '2.85 × 0.73 × 1.16 m', w: 2.85, d: 0.73, h: 1.16, weight: 700, carton: '2.90 × 0.77 × 1.25 m', gross: 780, priceCNY: 25000 }
     ]
   },
   {
@@ -124,7 +126,7 @@ export const rangeFamilies: RangeFamily[] = [
       'No hood, wall units or audio'
     ],
     models: [
-      { model: '2850', size: '2.85 × 0.91 × 2.37 m', w: 2.85, d: 0.91, h: 2.37, weight: 600, carton: '2.93 × 1.12 × 2.47 m', gross: 700, priceCNY: 25000 }
+      { model: '2850', styleZh: '露台款', styleEn: 'Terrace', size: '2.85 × 0.91 × 2.37 m', w: 2.85, d: 0.91, h: 2.37, weight: 600, carton: '2.93 × 1.12 × 2.47 m', gross: 700, priceCNY: 25000 }
     ]
   }
 ];

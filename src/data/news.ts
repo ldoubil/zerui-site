@@ -252,7 +252,7 @@ export const newsPosts: NewsPost[] = [
     imageAltZh: '顶棚电动推杆特写，就是它把顶棚撑起来',
     imageAltEn: 'Close-up of the electric lift strut that raises the canopy',
     related: [
-      { href: '/product/copper-studio/', zh: 'Copper Studio 铜色厨房舱', en: 'The Copper Studio pod' },
+      { href: '/products/', zh: '九款户外厨房舱', en: 'The nine outdoor kitchen pods' },
       { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
       { href: '/custom/', zh: '定制与 OEM', en: 'Custom & OEM' },
     ],
@@ -293,7 +293,7 @@ export const newsPosts: NewsPost[] = [
       { src: '/news-barbecue-fire.jpg', altZh: '镜面舱旁边的篝火，镜面外壳映着火光', altEn: 'Bonfire beside the mirror pod, firelight reflected in its shell' },
     ],
     related: [
-      { href: '/product/mirror-edition/', zh: 'Mirror Edition 镜面厨房舱', en: 'The Mirror Edition pod' },
+      { href: '/products/', zh: '九款户外厨房舱', en: 'The nine outdoor kitchen pods' },
       { href: '/products/', zh: '产品系列', en: 'The product range' },
       { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
     ],
@@ -379,7 +379,7 @@ export const newsPosts: NewsPost[] = [
       { src: '/news-obsidian-front.jpg', altZh: '黑色厨房舱正面，停放在厂门口', altEn: 'Front view of the black kitchen pod at the factory gate' },
     ],
     related: [
-      { href: '/product/obsidian/', zh: 'Obsidian 户外厨房舱', en: 'The Obsidian kitchen pod' },
+      { href: '/products/', zh: '九款户外厨房舱', en: 'The nine outdoor kitchen pods' },
       { href: '/resources/installation/', zh: '安装前准备', en: 'Installation preparation' },
       { href: '/custom/', zh: '定制与 OEM', en: 'Custom & OEM' },
     ],
@@ -458,7 +458,7 @@ export const newsPosts: NewsPost[] = [
       { src: '/news-copper-lift.jpg', altZh: '顶棚的电动推杆特写，就是它把顶棚撑起来', altEn: 'Close-up of the electric lift strut that raises the canopy' },
     ],
     related: [
-      { href: '/product/copper-studio/', zh: 'Copper Studio 铜色厨房舱', en: 'The Copper Studio pod' },
+      { href: '/products/', zh: '九款户外厨房舱', en: 'The nine outdoor kitchen pods' },
       { href: '/resources/installation/', zh: '安装前准备', en: 'Installation preparation' },
       { href: '/resources/shipping/', zh: '包装与运输', en: 'Packing & shipping' },
     ],

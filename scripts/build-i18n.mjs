@@ -55,16 +55,11 @@ const EN_TITLES = {
   '/resources/shipping/': 'Outdoor Kitchen Export Packing & Shipping | ZERUI',
   '/resources/installation/': 'Outdoor Kitchen Installation Preparation Checklist | ZERUI',
   '/custom/oem/': 'Custom Outdoor Kitchen OEM & Private Label | ZERUI',
-  '/product/obsidian/': 'Obsidian Outdoor Kitchen Pod with Lift-Up Canopy | ZERUI',
-  '/product/lumiere/': 'Lumière Courtyard Outdoor Kitchen Pod | ZERUI Outdoor Kitchens',
   '/products/catalogue/': 'Outdoor Kitchen Full Catalogue 2026 | ZERUI Outdoor Kitchens',
   '/products/compare/': 'Outdoor Kitchen Size Comparison | ZERUI Outdoor Kitchens',
   '/products/configuration/': 'Outdoor Kitchen Configuration Differences | ZERUI Outdoor Kitchens',
   '/products/configurator/': 'Outdoor Kitchen Configurator | ZERUI Outdoor Kitchens',
   '/products/loading/': 'Outdoor Kitchen Container Loading | ZERUI Outdoor Kitchens',
-  '/product/copper-studio/': 'Copper Studio Outdoor Kitchen & Entertainment Pod | ZERUI',
-  '/product/chef-edition/': 'Chef Edition Flagship Outdoor Kitchen Pod | ZERUI',
-  '/product/mirror-edition/': 'Mirror Edition Architectural Outdoor Kitchen Pod | ZERUI',
 };
 
 const SOURCE_FILES = {
@@ -109,11 +104,6 @@ const SOURCE_FILES = {
   '/products/grills/': 'src/pages/products/[category].astro',
   '/products/islands/': 'src/pages/products/[category].astro',
   '/products/modular/': 'src/pages/products/[category].astro',
-  '/product/obsidian/': 'src/pages/product/[slug].astro',
-  '/product/lumiere/': 'src/pages/product/[slug].astro',
-  '/product/copper-studio/': 'src/pages/product/[slug].astro',
-  '/product/chef-edition/': 'src/pages/product/[slug].astro',
-  '/product/mirror-edition/': 'src/pages/product/[slug].astro',
 };
 
 const ASSET_PREFIXES = [
@@ -404,7 +394,6 @@ function writeStub(fromRoute, target) {
 }
 
 const SHARED_FILES = [
-  'src/data/pods.ts',
   'src/data/faq.ts',
   'src/data/site.ts',
   'src/layouts/Layout.astro',
@@ -422,7 +411,6 @@ const DATA_DEPS = {
   news: ['src/data/news.ts'],
   range: ['src/data/range.ts'],
   config: ['src/data/config.ts', 'src/data/configurator.ts', 'src/data/configurator-i18n.ts'],
-  pods: ['src/data/pods.ts'],
   faq: ['src/data/faq.ts'],
   site: ['src/data/site.ts'],
   solutions: ['src/data/solutions.ts'],
@@ -435,7 +423,6 @@ function depsFor(route) {
     ...DATA_DEPS.site,
   ];
   if (route.startsWith('/news')) files.push(...DATA_DEPS.news);
-  if (route.startsWith('/product/')) files.push(...DATA_DEPS.pods, ...DATA_DEPS.range);
   if (route.startsWith('/products')) files.push(...DATA_DEPS.range);
   if (route === '/' || route === '/faq/' || route === '/solutions/') files.push(...DATA_DEPS.faq);
   if (route.startsWith('/solutions')) files.push(...DATA_DEPS.solutions);
@@ -848,19 +835,6 @@ for (const page of pages) {
     .map((src) => (/^https?:\/\//.test(src) ? src : abs(src)));
   images.set(page.route, [...new Set([ogImage, ...inlineImages])].filter(Boolean).slice(0, 24));
 
-  // 每个产品页生成一份英文规格表 PDF
-  if (page.route.startsWith('/product/')) {
-    const slug = page.route.split('/')[2];
-    const h1 = (en.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || slug;
-    const title = decodeEntities(h1.replace(/<[^>]+>/g, ''))
-      .replace(/\s+/g, ' ')
-      .trim();
-    writeSpecSheet(
-      path.join(DIST, 'specs', `${slug}-outdoor-kitchen-spec-sheet.pdf`),
-      title,
-      specRowsFromHtml(en.html)
-    );
-  }
 }
 
 // 占位内容页（thin content）暂不进 sitemap：案例页待真实素材补齐后再收录

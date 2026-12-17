@@ -8,6 +8,5 @@
  *
  * 例：
  *   '/news/website-live/': 'bottom',
- *   '/product/copper-studio/': 40,
  */
 export const OG_FOCUS = {};

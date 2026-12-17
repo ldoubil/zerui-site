@@ -1,41 +1,39 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { rangeFamilies } from '../../data/range';
-import { pods, podFamilies } from '../../data/pods';
-import { categories } from '../../data/site';
-import { images } from '../../lib/images';
 import { imgProps } from '../../lib/image-src';
 import { pricePair, FX_NOTE_ZH, FX_NOTE_EN } from '../../lib/price';
 import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 import '../../styles/product-tools.css';
 
-const famPrice = (family: { fromCNY: number }) => pricePair(family.fromCNY);
-const podsOf = (familyId: string) =>
-  (podFamilies[familyId] ?? []).map((slug) => pods.find((pod) => pod.slug === slug)).filter(Boolean);
+const modelPrice = (cny: number) => pricePair(cny);
 ---
 
 <Layout
   path="/products/"
   current="/products/"
-  titleZh="户外厨房舱与预制户外厨房｜四大系列九款型号｜ZERUI 泽锐"
-  titleEn="Outdoor Kitchen Pods & Prefab Kitchens | ZERUI"
-  descZh="ZERUI 泽锐户外厨房舱与预制户外厨房：四大系列、九款工厂型号，采用不锈钢结构，集成烹饪台、水槽、收纳与可升降顶篷，适合庭院、展厅与商业项目，支持按项目定制。"
-  descEn="Outdoor kitchen pods and prefab outdoor kitchens: four families and nine factory models in stainless steel, with lift-up canopies and integrated cooking."
+  titleZh="户外厨房舱九款型号与基础价格｜2代·3代·折叠款·简版｜ZERUI 泽锐"
+  titleEn="Outdoor Kitchen Pods: Nine Models & Base Prices | ZERUI"
+  descZh="ZERUI 泽锐九款户外厨房舱：2代、3代各三款尺寸，折叠款两款，简版一款。每款按基础配置标价，设备、台面与升级项可在线配置，适合庭院、经销商与工程项目。"
+  descEn="Nine ZERUI outdoor kitchen pod models: three 2nd-gen, three 3rd-gen, two foldable and one simple — base prices and online configuration."
   ogImage="/images/catalogue/family-6.webp"
   schema={localized((lang) => [
-    // 概览页只给出系列入口；「起价」是系列起步价，不对应单一型号，因此不标 offers / price
     collectionPage(lang, {
       path: '/products/',
-      name: { zh: '户外厨房舱系列', en: 'Outdoor Kitchen Pod Range' },
+      name: { zh: '户外厨房舱九款型号', en: 'Nine Outdoor Kitchen Pod Models' },
       description: {
-        zh: '四大系列、九款工厂型号：二代、三代、折叠款与简版，覆盖 2.24–3.50 m 宽度。',
-        en: 'Four families and nine factory models — 2nd generation, 3rd generation, foldable and simple — from 2.24 to 3.50 m wide.',
+        zh: '四大系列、九款标准型号：2代三款、3代三款、折叠款两款、简版一款，基础配置标价，可在线配置。',
+        en: 'Four families and nine standard models — three 2nd generation, three 3rd generation, two foldable and one simple — priced as base builds and configurable online.',
       },
-      items: rangeFamilies.map((family) => ({
-        name: { zh: `${family.nameZh}户外厨房舱`, en: `${family.nameEn} Outdoor Kitchen Pod` },
-        path: `/products/catalogue/#${family.id}`,
-      })),
+      items: rangeFamilies.flatMap((family) =>
+        family.models.map((model) => ({
+          name: {
+            zh: `${family.nameZh} ${model.model} ${model.styleZh}户外厨房舱`,
+            en: `${family.nameEn} ${model.model} ${model.styleEn} Outdoor Kitchen Pod`,
+          },
+          path: `/products/catalogue/#${family.id}`,
+        }))
+      ),
     }),
     breadcrumb(lang, [
       { name: { zh: '首页', en: 'Home' }, path: '/' },
@@ -51,8 +49,11 @@ const podsOf = (familyId: string) =>
           <span data-en="Four families.">四大系列。</span><br />
           <span class="brass" data-en="Nine models.">九款型号。</span>
         </h1>
-        <p class="lede" data-en="Pick a family. Configuration, size and container loading each have their own page.">
-          先选系列。配置差异、尺寸对比与装柜方案，各自单独一页。
+        <p
+          class="lede"
+          data-en="Nine standard models, each priced as a complete base build. Equipment, worktops and upgrades can be configured online with live pricing."
+        >
+          九款标准型号，按整机基础配置标价；设备、台面与升级项都可在线选配，价格实时计算。
         </p>
         <nav class="prod-subnav" aria-label="Product sections">
           <a class="on" href="/products/" data-en="Overview">概览</a>
@@ -75,135 +76,87 @@ const podsOf = (familyId: string) =>
     </div>
   </section>
 
-  <section class="prod-section">
+  <section class="prod-section" id="models">
     <div class="wrap">
       <header class="prod-head">
         <span class="prod-no">01</span>
-        <h2 data-en="Choose a family">先选系列</h2>
+        <h2 data-en="All nine models">九款型号</h2>
+        <p
+          data-en="2nd generation: 3 sizes · 3rd generation: 3 sizes · Foldable: 2 sizes · Simple: 1 size. Base price shown; configure equipment and upgrades online."
+        >
+          2代 3 个尺寸 · 3代 3 个尺寸 · 折叠款 2 个 · 简版 1 个。标价为基础配置整机价，设备与升级项可在线配置。
+        </p>
       </header>
 
-      <div class="fam-grid">
-        {
-          rangeFamilies.map((f) => (
-            <article class="fam" data-family={f.id}>
-              <div class="fam-media">
-                <img
-                  {...imgProps(f.image, '(max-width: 760px) 92vw, 560px')}
-                  alt={`${f.nameZh}户外厨房`}
-                  data-alt-en={`ZERUI ${f.nameEn} outdoor kitchen`}
-                  loading="lazy"
-                  decoding="async"
-                />
+      {
+        rangeFamilies.map((family) => (
+          <div class="prod-family" id={family.id}>
+            <div class="prod-family-head">
+              <div>
+                <span class="eyebrow" data-en={`FAMILY ${family.no}`}>系列 {family.no}</span>
+                <h3 data-en={family.nameEn}>{family.nameZh}</h3>
+                <p data-en={family.tagEn}>{family.tagZh}</p>
               </div>
-              <div class="fam-body">
-                <div class="fam-row">
-                  <span>FAMILY {f.no}</span>
-                  <span data-en={`${f.models.length} models`}>{f.models.length} 款</span>
-                </div>
-                <h3 data-en={f.nameEn}>{f.nameZh}</h3>
-                <p class="fam-tag" data-en={f.tagEn}>{f.tagZh}</p>
-                {podsOf(f.id).length > 0 && (
-                  <ul class="fam-pods">
-                    <li class="fam-pods-label" data-en="Model pages">型号页</li>
-                    {podsOf(f.id).map((pod) => (
-                      <li>
-                        <a
-                          class="fam-pod-link"
-                          href={`/product/${pod!.slug}/`}
-                          data-en={`${pod!.nameEn} outdoor kitchen pod`}
-                        >
-                          {pod!.nameZh} 户外厨房舱
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div class="fam-foot">
-                  <span class="fam-price" data-en={`${famPrice(f).en} from`}>
-                    {famPrice(f).zh}
-                    <small>起</small>
-                  </span>
-                  <a class="fam-pick" href={`/products/configurator/?family=${f.id}`} data-en="Configure →">
-                    在线配置 →
+              <a
+                class="section-link"
+                href={`/products/catalogue/#${family.id}`}
+                data-en="Full specs →"
+              >
+                完整参数 →
+              </a>
+            </div>
+
+            <div class="fam-grid model-grid">
+              {family.models.map((model) => {
+                const price = modelPrice(model.priceCNY);
+                return (
+                  <a
+                    class="fam model-card"
+                    href={`/products/configurator/?family=${family.id}&model=${family.id}-${model.model}`}
+                    aria-label={`${family.nameZh} ${model.model} ${model.styleZh} · 在线配置`}
+                  >
+                    <div class="fam-media">
+                      <img
+                        {...imgProps(family.image, '(max-width: 760px) 92vw, 360px')}
+                        alt={`${family.nameZh} ${model.model} 户外厨房舱`}
+                        data-alt-en={`${family.nameEn} ${model.model} outdoor kitchen pod`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="fam-body">
+                      <div class="fam-row">
+                        <span>{family.nameZh} {model.model}</span>
+                        <span data-en={model.styleEn}>{model.styleZh}</span>
+                      </div>
+                      <h3 data-en={`${family.nameEn} ${model.model}`}>
+                        {family.nameZh} {model.model}
+                      </h3>
+                      <p class="fam-tag">{model.size}</p>
+                      <div class="fam-foot">
+                        <span class="fam-price" data-en={`${price.en} from`}>
+                          {price.zh}
+                          <small>起</small>
+                        </span>
+                        <span class="fam-pick" data-en="Configure →">在线配置 →</span>
+                      </div>
+                    </div>
                   </a>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
+                );
+              })}
+            </div>
+          </div>
+        ))
+      }
 
       <p class="price-note" data-en={FX_NOTE_EN}>{FX_NOTE_ZH}</p>
     </div>
   </section>
 
-  <section class="prod-section" id="pods">
-    <div class="wrap">
-      <header class="prod-head">
-        <span class="prod-no">02</span>
-        <h2 data-en="Signature pods">成品型号</h2>
-        <p data-en="Five built configurations, each sized on a family above and documented on its own page.">
-          五款按系列尺寸做出来的整机配置，各自有独立型号页。
-        </p>
-      </header>
-
-      <div class="pod-grid prod-pods">
-        {
-          pods.map((pod) => (
-            <a class="pod-card" href={`/product/${pod.slug}/`}>
-              <div class="pod-media">
-                <Image
-                  src={images[pod.image as keyof typeof images]}
-                  alt={pod.altZh}
-                  data-alt-en={pod.altEn}
-                  widths={[480, 800, 1200]}
-                  sizes="(max-width: 760px) 92vw, 33vw"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="pod-copy">
-                <span class="eyebrow" data-en={pod.seriesEn}>{pod.seriesZh}</span>
-                <h3 class="pod-name" data-en={`${pod.nameEn} outdoor kitchen pod`}>
-                  {pod.nameZh} 户外厨房舱
-                </h3>
-                <span class="pod-link" data-en="View model page ↗">查看型号页 ↗</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="prod-section" id="categories">
-    <div class="wrap">
-      <header class="prod-head">
-        <span class="prod-no">03</span>
-        <h2 data-en="By product type">按品类看</h2>
-        <p data-en="Same factory, four ways to buy: a complete island, flat-pack modules, the grill alone, or cabinets only.">
-          同一个工厂，四种买法：整机岛台、模块化散件、单配烤炉、只做柜体。
-        </p>
-      </header>
-
-      <nav class="prod-cats" aria-label="Product categories">
-        {
-          categories.map((category) => (
-            <a class="prod-cat" href={`/products/${category.slug}/`}>
-              <span class="prod-cat-no">{category.no}</span>
-              <span class="prod-cat-name" data-en={category.titleEn}>{category.titleZh}</span>
-              <span class="prod-cat-go" aria-hidden="true">→</span>
-            </a>
-          ))
-        }
-      </nav>
-    </div>
-  </section>
-
   <section class="prod-section">
     <div class="wrap">
       <header class="prod-head">
-        <span class="prod-no">04</span>
+        <span class="prod-no">02</span>
         <h2 data-en="Go deeper">继续了解</h2>
       </header>
 

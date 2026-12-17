@@ -111,6 +111,50 @@
     gap: 16px;
   }
 
+  /* 九款型号商品列表 */
+  .model-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .model-card {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .prod-family + .prod-family {
+    margin-top: 44px;
+  }
+
+  .prod-family-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .prod-family-head h3 {
+    margin: 6px 0 0;
+    font-family: var(--font-disp);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .prod-family-head p {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .prod-family-head .section-link {
+    font-size: 12px;
+    color: var(--brass);
+  }
+
   .fam {
     position: relative;
     display: flex;

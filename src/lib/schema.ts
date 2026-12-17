@@ -10,7 +10,6 @@
  */
 import { SITE } from '../data/site';
 import { enPath, zhPath } from './routes.mjs';
-import { cnyToUsd } from './price';
 
 export type Lang = 'zh' | 'en';
 export type Bi = { zh: string; en: string };
@@ -284,57 +283,6 @@ export function article(
     node.image = [...new Set(postImages)].map((src) =>
       /^https?:\/\//.test(src) ? src : `${ORIGIN}${src}`
     );
-  }
-  return node;
-}
-
-/**
- * 产品详情页 Product。
- * 页面展示参考起价（pods.ts 的 priceCNY，与目录页同源），因此按 Product + Offer 标注；
- * 中文页用 CNY，英文页按统一汇率折算 USD，与页面可见价格一致。
- */
-export function productNode(
-  lang: Lang,
-  opts: {
-    path: string;
-    name: Bi;
-    description: Bi;
-    images: string[];
-    sku: string;
-    priceCNY: number;
-    specs?: { label: Bi; value: Bi }[];
-  }
-): Node {
-  const url = abs(opts.path, lang);
-  const isZh = lang === 'zh';
-  const node: Node = {
-    '@type': 'Product',
-    '@id': `${url}#product`,
-    url,
-    name: pick(opts.name, lang),
-    description: pick(opts.description, lang),
-    image: opts.images,
-    sku: opts.sku,
-    brand: { '@type': 'Brand', name: 'ZERUI' },
-    manufacturer: { '@id': ORGANIZATION_ID },
-    material: '304 stainless steel',
-    inLanguage: inLanguage(lang),
-    isPartOf: { '@id': WEBSITE_ID },
-    offers: {
-      '@type': 'Offer',
-      url,
-      price: isZh ? opts.priceCNY : cnyToUsd(opts.priceCNY),
-      priceCurrency: isZh ? 'CNY' : 'USD',
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-    },
-  };
-  if (opts.specs?.length) {
-    node.additionalProperty = opts.specs.map((spec) => ({
-      '@type': 'PropertyValue',
-      name: pick(spec.label, lang),
-      value: pick(spec.value, lang),
-    }));
   }
   return node;
 }

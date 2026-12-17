@@ -5,8 +5,6 @@ import MediaBand from '../../components/MediaBand.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { images } from '../../lib/images';
 import { categories } from '../../data/site';
-import { Image } from 'astro:assets';
-import { pods, podCategories } from '../../data/pods';
 import { breadcrumb, collectionPage, localized } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -18,9 +16,6 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 const otherCategories = categories.filter((c) => c.slug !== item.slug);
-const relatedPods = (podCategories[item.slug] ?? [])
-  .map((slug) => pods.find((pod) => pod.slug === slug))
-  .filter((pod): pod is (typeof pods)[number] => Boolean(pod));
 
 // 只用于 head 的 meta description，避免为压长度而改动正文 intro
 const META_DESC_EN = {
@@ -232,44 +227,6 @@ const head = HEAD[item.slug] ?? {
           ))
         }
       </nav>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow" data-en="MODEL PAGES">型号页</p>
-          <h2 class="section-title" data-en="Built examples in this form.">这一品类的成品型号。</h2>
-        </div>
-        <a class="section-link" href="/products/#pods" data-en="All model pages">全部型号页</a>
-      </div>
-      <div class="pod-grid pod-grid--related">
-        {
-          relatedPods.map((pod) => (
-            <a class="pod-card" href={`/product/${pod.slug}/`}>
-              <div class="pod-media">
-                <Image
-                  src={images[pod.image as keyof typeof images]}
-                  alt={pod.altZh}
-                  data-alt-en={pod.altEn}
-                  widths={[480, 800, 1200]}
-                  sizes="(max-width: 760px) 92vw, 33vw"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="pod-copy">
-                <span class="eyebrow" data-en={pod.seriesEn}>{pod.seriesZh}</span>
-                <h3 class="pod-name" data-en={`${pod.nameEn} outdoor kitchen pod`}>
-                  {pod.nameZh} 户外厨房舱
-                </h3>
-                <span class="pod-link" data-en="View model page ↗">查看型号页 ↗</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
     </div>
   </section>
 

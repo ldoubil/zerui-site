@@ -30,7 +30,6 @@ const AUXILIARY_TYPES = ['VideoObject'];
 /** 页面类型 → 期望的节点类型（校验同时充当全站标注映射表） */
 const PAGE_TYPES = [
   { test: /^\/$/, expect: ['FAQPage'] },
-  { test: /^\/product\/[^/]+\/$/, expect: ['Product'] },
   { test: /^\/products\/$/, expect: ['CollectionPage'] },
   { test: /^\/products\/(islands|modular|grills|cabinets)\/$/, expect: ['CollectionPage'] },
   { test: /^\/products\/catalogue\/$/, expect: ['CollectionPage'] },
@@ -306,9 +305,6 @@ for (const page of pages) {
     for (const image of product.image || []) {
       if (!isAbsolute(image)) fail(label, `Product「${product.name}」image 不是绝对地址`);
     }
-  }
-  if (base.startsWith('/product/') && !prices.length) {
-    fail(label, '产品详情页已展示参考起价，Product 必须带 offers.price');
   }
   if (prices.length === 0 && /(?:USD|\$)\s?\d[\d,]*/.test(text)) {
     notes.push(`${label} 页面出现价格但未标 Product.offers（如为动态/系列起价可忽略）`);
