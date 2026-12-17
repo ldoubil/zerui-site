@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import InquiryCard from '../../components/InquiryCard.astro';
 import { newsPosts } from '../../data/news';
 import { imgProps } from '../../lib/image-src';
-import { article, breadcrumb, localized } from '../../lib/schema';
+import { article, breadcrumb, localized, videoObject } from '../../lib/schema';
 
 export function getStaticPaths() {
   return newsPosts.map((post) => ({
@@ -48,6 +48,22 @@ const others = newsPosts
 // author / publisher 指向全站 Organization 节点。
 const schema = localized((lang) => [
   article(lang, post),
+  ...(post.video
+    ? [
+        videoObject(lang, {
+          path: `/news/${post.slug}/`,
+          id: 'video',
+          name: { zh: post.videoAltZh || post.titleZh, en: post.videoAltEn || post.titleEn },
+          description: { zh: post.summaryZh, en: post.summaryEn },
+          contentUrl: post.video,
+          thumbnailUrl: post.videoPoster || post.image || '',
+          uploadDate: `${post.date}T00:00:00+08:00`,
+          duration: post.videoDuration,
+          width: 720,
+          height: 1280,
+        }),
+      ]
+    : []),
   breadcrumb(lang, [
     { name: { zh: '首页', en: 'Home' }, path: '/' },
     { name: { zh: '公司动态', en: 'News' }, path: '/news/' },

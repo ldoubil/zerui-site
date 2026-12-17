@@ -339,6 +339,41 @@ export function productNode(
   return node;
 }
 
+/** 页面内嵌视频：VideoObject（字段与页面上的 <video> 同源） */
+export function videoObject(
+  lang: Lang,
+  opts: {
+    path: string;
+    id: string;
+    name: Bi;
+    description?: Bi;
+    contentUrl: string;
+    thumbnailUrl: string;
+    uploadDate: string;
+    duration?: string;
+    width?: number;
+    height?: number;
+  }
+): Node {
+  const url = abs(opts.path, lang);
+  const absolute = (src: string) => (/^https?:\/\//.test(src) ? src : `${ORIGIN}${src}`);
+  return {
+    '@type': 'VideoObject',
+    '@id': `${url}#${opts.id}`,
+    name: pick(opts.name, lang),
+    ...(opts.description ? { description: pick(opts.description, lang) } : {}),
+    contentUrl: absolute(opts.contentUrl),
+    thumbnailUrl: absolute(opts.thumbnailUrl),
+    uploadDate: opts.uploadDate,
+    ...(opts.duration ? { duration: opts.duration } : {}),
+    ...(opts.width ? { width: opts.width } : {}),
+    ...(opts.height ? { height: opts.height } : {}),
+    inLanguage: inLanguage(lang),
+    isPartOf: { '@id': WEBSITE_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
 /** 一次性产出中英两套节点，供 Layout 的 schema 属性使用 */
 export function localized(build: (lang: Lang) => Node[]): { zh: Node[]; en: Node[] } {
   return { zh: build('zh'), en: build('en') };

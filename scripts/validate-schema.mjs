@@ -24,6 +24,8 @@ const ORIGIN = 'https://zeruioutdoor.com';
 const ONLINE = process.argv.includes('--online');
 
 const PRIMARY_CONTENT = ['Product', 'Article', 'NewsArticle', 'CollectionPage', 'WebPage', 'AboutPage'];
+// 允许同页出现多个的辅助类型（如关于页的三段工厂视频）
+const AUXILIARY_TYPES = ['VideoObject'];
 
 /** 页面类型 → 期望的节点类型（校验同时充当全站标注映射表） */
 const PAGE_TYPES = [
@@ -207,7 +209,7 @@ for (const page of pages) {
   }
 
   const types = graph.map((node) => node['@type']);
-  const dupes = types.filter((type, index) => types.indexOf(type) !== index);
+  const dupes = types.filter((type, index) => !AUXILIARY_TYPES.includes(type) && types.indexOf(type) !== index);
   if (dupes.length) fail(label, `同一类型出现多次：${[...new Set(dupes)].join(', ')}`);
 
   // ---- 2. 主类型 ----
@@ -218,7 +220,7 @@ for (const page of pages) {
       if (!types.includes(type)) fail(label, `缺少期望的类型 ${type}`);
     }
     for (const type of types) {
-      if (['Organization', 'WebSite', 'BreadcrumbList', ...expected].includes(type)) continue;
+      if (['Organization', 'WebSite', 'BreadcrumbList', ...AUXILIARY_TYPES, ...expected].includes(type)) continue;
       fail(label, `出现了未在映射中声明的类型 ${type}`);
     }
   }
@@ -310,6 +312,27 @@ for (const page of pages) {
   }
   if (prices.length === 0 && /(?:USD|\$)\s?\d[\d,]*/.test(text)) {
     notes.push(`${label} 页面出现价格但未标 Product.offers（如为动态/系列起价可忽略）`);
+  }
+
+  // ---- 4b. VideoObject ----
+  for (const video of graph.filter((node) => node['@type'] === 'VideoObject')) {
+    for (const key of ['name', 'thumbnailUrl', 'uploadDate', 'contentUrl']) {
+      if (!video[key]) fail(label, `VideoObject 缺少 ${key}`);
+    }
+    if (video.contentUrl) {
+      if (!isAbsolute(video.contentUrl)) fail(label, 'VideoObject.contentUrl 不是绝对地址');
+      const vf = localFile(video.contentUrl);
+      if (!vf || !fs.existsSync(vf)) fail(label, `VideoObject 视频文件不存在：${video.contentUrl}`);
+    }
+    if (video.thumbnailUrl) {
+      if (!isAbsolute(video.thumbnailUrl)) fail(label, 'VideoObject.thumbnailUrl 不是绝对地址');
+      const tf = localFile(video.thumbnailUrl);
+      if (!tf || !fs.existsSync(tf)) fail(label, `VideoObject 缩略图不存在：${video.thumbnailUrl}`);
+    }
+    if (video.duration && !/^PT(\d+M)?\d+S$/.test(video.duration)) {
+      fail(label, `VideoObject.duration 格式不对：${video.duration}`);
+    }
+    if (!/<video[\s>]/i.test(page.html)) fail(label, 'VideoObject 在页面上找不到 <video> 元素');
   }
 
   // ---- 5. FAQ ----

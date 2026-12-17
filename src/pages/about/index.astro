@@ -7,7 +7,7 @@ import InquiryCard from '../../components/InquiryCard.astro';
 import { images } from '../../lib/images';
 import patentCertificate from '../../assets/images/patent-certificate.webp';
 import { principles, audiences, SITE } from '../../data/site';
-import { breadcrumb, localized, webPage } from '../../lib/schema';
+import { breadcrumb, localized, videoObject, webPage } from '../../lib/schema';
 
 const waHref = `https://wa.me/${SITE.waNumber}`;
 
@@ -48,18 +48,21 @@ const factoryVideos = [
     poster: '/videos/poster-packing.webp',
     captionZh: '缠膜与木箱包装',
     captionEn: 'Wrapping and timber crating',
+    duration: 'PT10S',
   },
   {
     src: '/videos/loading.mp4',
     poster: '/videos/poster-loading.webp',
     captionZh: '工厂装柜',
     captionEn: 'Container loading at the factory',
+    duration: 'PT1M9S',
   },
   {
     src: '/videos/showroom.mp4',
     poster: '/videos/poster-showroom.webp',
     captionZh: '临沂展厅整列',
     captionEn: 'The showroom line-up at Linyi',
+    duration: 'PT22S',
   },
 ];
 
@@ -107,6 +110,23 @@ const contactNotes = [
       { name: { zh: '首页', en: 'Home' }, path: '/' },
       { name: { zh: '关于泽锐', en: 'About' } },
     ]),
+    ...factoryVideos.map((item, index) =>
+      videoObject(lang, {
+        path: '/about/',
+        id: `factory-video-${index + 1}`,
+        name: { zh: item.captionZh, en: item.captionEn },
+        description: {
+          zh: `${item.captionZh}——泽锐临沂工厂实拍`,
+          en: `${item.captionEn} — filmed at the ZERUI factory in Linyi`,
+        },
+        contentUrl: item.src,
+        thumbnailUrl: item.poster,
+        uploadDate: '2026-12-04T00:00:00+08:00',
+        duration: item.duration,
+        width: 720,
+        height: 1280,
+      })
+    ),
   ])}
 >
   <PageHero

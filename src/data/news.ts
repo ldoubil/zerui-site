@@ -33,6 +33,8 @@ export interface NewsPost {
   videoPoster?: string;
   videoAltZh?: string;
   videoAltEn?: string;
+  /** 视频时长（ISO 8601，如 PT5S），用于 VideoObject.duration */
+  videoDuration?: string;
   /** 文末图集（可选）：正文之后、「相关页面」之前展示 */
   gallery?: { src: string; altZh: string; altEn: string }[];
   /** 文末「相关页面」内链：产品页会反向链回引用它的动态 */
@@ -125,6 +127,7 @@ export const newsPosts: NewsPost[] = [
     videoPoster: '/videos/poster-yard.webp',
     videoAltZh: '傍晚的院子，光从顶棚下斜进来',
     videoAltEn: 'The yard at dusk, with light slanting in under the canopy',
+    videoDuration: 'PT5S',
     related: [
       { href: '/products/', zh: '产品系列', en: 'Product range' },
       { href: '/resources/installation', zh: '安装与基础', en: 'Installation & base' },
@@ -170,6 +173,7 @@ export const newsPosts: NewsPost[] = [
     videoPoster: '/videos/poster-wiring.webp',
     videoAltZh: '舱体背板背面，所有内部线路穿红色阻燃管并固定',
     videoAltEn: 'The back panel of a pod, with all internal wiring run in red flame-retardant conduit',
+    videoDuration: 'PT4S',
     related: [
       { href: '/products/configuration', zh: '配置与电路', en: 'Configuration & electrics' },
       { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
