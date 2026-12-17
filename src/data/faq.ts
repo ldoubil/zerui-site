@@ -20,11 +20,19 @@ export const faqGroups: { id: string; title: { zh: string; en: string }; items: 
         },
       },
       {
+        id: 'individual-buyers',
+        q: { zh: '个人业主可以直接买吗？还是只做批发？', en: 'Can individual homeowners buy directly, or is it trade only?' },
+        a: {
+          zh: '可以。我们有自己的工厂，但不是只做批发：个人庭院、自建房与别墅业主可以直接下单，1 台起订，按场地尺寸、设备与配置报价，整机出厂发运；经销商、工程与 OEM 客户也同样欢迎。',
+          en: 'Yes. We own our factory, but we are not trade-only: homeowners can order directly, from one unit, quoted by size, equipment and configuration and shipped as a complete unit. Dealers, contractors and OEM buyers are equally welcome.',
+        },
+      },
+      {
         id: 'minimum-order',
         q: { zh: '最小订购数量是多少？', en: 'What is the minimum order quantity?' },
         a: {
-          zh: '1 件起。单件项目与批量项目都会单独评估，经销商可以从展厅单元开始。',
-          en: 'One unit. Single-unit and batch projects are assessed individually, and dealers can start with a showroom unit.',
+          zh: '1 件起订，个人业主也可以直接购买，不需要通过经销商；单件项目与批量项目都会单独评估，经销商可以从展厅单元开始。',
+          en: 'One unit minimum. Homeowners can buy direct — no dealer needed. Single-unit and batch projects are assessed individually, and dealers can start with a showroom unit.',
         },
       },
       {

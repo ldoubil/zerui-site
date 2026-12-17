@@ -62,6 +62,7 @@ const catalogueSchema = (lang: Lang) => {
             priceCurrency: isZh ? 'CNY' : 'USD',
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
+            eligibleCustomerType: 'Individual, Business',
           },
         },
       };
@@ -96,8 +97,8 @@ const catalogueSchema = (lang: Lang) => {
   current="/products/"
   titleZh="ZERUI 户外厨房完整目录 2026｜尺寸、重量、配置与装柜数"
   titleEn="Outdoor Kitchen Full Catalogue 2026 | ZERUI Outdoor Kitchens"
-  descZh="ZERUI 泽锐 2026 完整产品目录：四大系列、九款户外厨房的尺寸、重量、装柜数量与配置差异一览，方便经销商、承包商和进口商选型、比较并规划集装箱装载方案。"
-  descEn="The complete ZERUI 2026 catalogue: dimensions, weights, container counts and configurations for four families and nine models."
+  descZh="ZERUI 泽锐 2026 完整产品目录：四大系列、九款不锈钢户外厨房的尺寸、重量、装柜数量与配置差异一览，个人业主 1 台起订也可直接购买，也方便经销商、承包商和进口商选型与规划装柜。"
+  descEn="ZERUI 2026 catalogue: dimensions, weights, container counts and configurations for nine stainless steel outdoor kitchens. Buy direct from one unit."
   ogImage="/images/catalogue/family-1.webp"
   schema={localized((lang) => [
     catalogueSchema(lang),
