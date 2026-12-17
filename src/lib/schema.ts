@@ -10,6 +10,7 @@
  */
 import { SITE } from '../data/site';
 import { enPath, zhPath } from './routes.mjs';
+import { cnyToUsd } from './price';
 
 export type Lang = 'zh' | 'en';
 export type Bi = { zh: string; en: string };
@@ -288,10 +289,9 @@ export function article(
 }
 
 /**
- * 产品详情页结构化数据。
- * 产品按单定制、页面不展示价格，也没有公开评价；Google 的 Product 富媒体结果要求
- * 必须给出 offers / review / aggregateRating，否则会报「应指定 offers、review 或
- * aggregateRating」。因此产品详情页改用 Service（定制制造服务）标注，不再触发商品摘要错误。
+ * 产品详情页 Product。
+ * 页面展示参考起价（pods.ts 的 priceCNY，与目录页同源），因此按 Product + Offer 标注；
+ * 中文页用 CNY，英文页按统一汇率折算 USD，与页面可见价格一致。
  */
 export function productNode(
   lang: Lang,
@@ -300,23 +300,34 @@ export function productNode(
     name: Bi;
     description: Bi;
     images: string[];
+    sku: string;
+    priceCNY: number;
     specs?: { label: Bi; value: Bi }[];
   }
 ): Node {
   const url = abs(opts.path, lang);
+  const isZh = lang === 'zh';
   const node: Node = {
-    '@type': 'Service',
-    '@id': `${url}#service`,
+    '@type': 'Product',
+    '@id': `${url}#product`,
     url,
     name: pick(opts.name, lang),
     description: pick(opts.description, lang),
     image: opts.images,
-    serviceType: 'Custom outdoor kitchen pod manufacturing',
+    sku: opts.sku,
     brand: { '@type': 'Brand', name: 'ZERUI' },
-    provider: { '@id': ORGANIZATION_ID },
-    areaServed: 'Worldwide',
+    manufacturer: { '@id': ORGANIZATION_ID },
+    material: '304 stainless steel',
     inLanguage: inLanguage(lang),
     isPartOf: { '@id': WEBSITE_ID },
+    offers: {
+      '@type': 'Offer',
+      url,
+      price: isZh ? opts.priceCNY : cnyToUsd(opts.priceCNY),
+      priceCurrency: isZh ? 'CNY' : 'USD',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+    },
   };
   if (opts.specs?.length) {
     node.additionalProperty = opts.specs.map((spec) => ({

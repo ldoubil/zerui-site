@@ -2678,6 +2678,13 @@ html[data-lang="en"] .spec-table--wide .model-zh {
   color: var(--brass);
 }
 
+.pd-price {
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .pd-note {
   margin-top: 24px;
   font-size: 12px;

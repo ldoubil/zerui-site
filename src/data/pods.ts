@@ -10,6 +10,8 @@ export type Pod = {
   fullEn: string;
   seriesZh: string;
   seriesEn: string;
+  /** 参考起价（人民币），与 src/data/range.ts 的目录价同源：三代系列起价 28000、2850 为 31000、3500 为 37000 */
+  priceCNY: number;
   nameZh: string;
   nameEn: string;
   image: string;
@@ -33,6 +35,7 @@ export const pods: Pod[] = [
     fullEn: 'Obsidian integrated outdoor kitchen pod',
     seriesZh: '可定制',
     seriesEn: 'Made to order',
+    priceCNY: 28000,
     nameZh: '黑曜石',
     nameEn: 'Obsidian',
     image: 'islands',
@@ -115,6 +118,7 @@ export const pods: Pod[] = [
     fullEn: 'Lumière integrated outdoor kitchen pod',
     seriesZh: '可定制',
     seriesEn: 'Made to order',
+    priceCNY: 31000,
     nameZh: '卢米埃尔',
     nameEn: 'Lumière',
     image: 'project01',
@@ -213,6 +217,7 @@ export const pods: Pod[] = [
     fullEn: 'Copper Studio integrated outdoor kitchen pod',
     seriesZh: '可定制',
     seriesEn: 'Made to order',
+    priceCNY: 28000,
     nameZh: 'Copper Studio',
     nameEn: 'Copper Studio',
     image: 'cabinets',
@@ -309,6 +314,7 @@ export const pods: Pod[] = [
     fullEn: 'Chef Edition integrated outdoor kitchen pod',
     seriesZh: '可定制',
     seriesEn: 'Made to order',
+    priceCNY: 37000,
     nameZh: '厨师版',
     nameEn: 'Chef Edition',
     image: 'grills',
@@ -405,6 +411,7 @@ export const pods: Pod[] = [
     fullEn: 'Mirror Edition integrated outdoor kitchen pod',
     seriesZh: '可定制',
     seriesEn: 'Made to order',
+    priceCNY: 28000,
     nameZh: '镜像版',
     nameEn: 'Mirror Edition',
     image: 'project02',
