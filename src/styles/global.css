@@ -52,6 +52,8 @@
   --line-strong: rgba(20, 24, 32, 0.20);
   /* 强调色（深一档古铜，保证浅底对比度） */
   --brass: #a87834;
+  /* 深底（hero 照片）上用的浅古铜 */
+  --brass-light: #d8ab66;
   /* 字体：品牌字体只含 latin 子集，中文按下面的顺序回退 */
   --font-cjk: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
@@ -2238,6 +2240,11 @@ html[data-lang="zh"] {
   grid-row: span 2;
 }
 
+/* 最后一张卡跨 2 列，补齐 4×2 网格（主卡 2×2 + 两张 1×1 + 一张 2×1） */
+.bento-grid .showcase-card:last-child {
+  grid-column: span 2;
+}
+
 /* Bento 模式下卡片填满格子，图自适应撑满 */
 .bento-grid .showcase-card {
   height: 100%;
@@ -3365,10 +3372,16 @@ body.nav-open .site-header,
 /* 滚动态（含移动端菜单展开）：胶囊换成实底，正文不再从头部透出 */
 .site-header.is-scrolled .header-inner,
 body.nav-open .site-header .header-inner {
-  background:
-    linear-gradient(120deg, rgba(10, 13, 18, 0.92), rgba(10, 13, 18, 0.86)),
-    rgba(10, 13, 18, 0.82);
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+}
+
+/* 未滚动时 overlay 头（压在深色 hero 照片上）：保持透明，白字才看得清 */
+.site-header--overlay:not(.is-scrolled) .header-inner {
+  background: transparent;
   border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .lang-btn,
@@ -3402,7 +3415,13 @@ body.nav-open .site-header .header-inner {
 .hero-copy .btn-line {
   border-color: rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.08);
-  color: var(--ink);
+  color: #fff;
+}
+
+.hero-copy .btn-line:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
 
 /* hero → frosted architecture shot */
@@ -3436,7 +3455,7 @@ html[data-lang="en"] .hero-copy h1 {
   backdrop-filter: blur(30px) saturate(150%);
   box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
   padding: 24px;
-  color: var(--ink);
+  color: #fff;
 }
 
 .hero-spec-top {
@@ -4453,7 +4472,8 @@ html[data-lang="zh"] .hero-h1-sub {
     grid-auto-rows: 240px;
   }
 
-  .bento-grid .showcase-card--hero {
+  .bento-grid .showcase-card--hero,
+  .bento-grid .showcase-card:last-child {
     grid-column: span 1;
     grid-row: span 1;
   }
