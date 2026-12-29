@@ -26,11 +26,23 @@ const { avif, webp } = await getHeroSources();
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
+      <p class="hero-eyebrow">
+        <span>ZERUI</span>
+        <i aria-hidden="true"></i>
+        <span data-en="Linyi, Shandong · Since 2019">山东临沂 · 始于 2019</span>
+      </p>
+
       <h1 id="hero-title" class="hero-title-solo">
-        <span class="hero-h1-main" data-en="Outdoor Kitchen">户外厨房</span>{
-          ' '
-        }<span class="hero-h1-sub" data-en="Manufacturer &amp; Custom Stainless Steel">厂家 · 不锈钢定制</span>
+        <span class="hero-h1-main" data-en="Outdoor Kitchen">户外厨房</span>
+        <span class="hero-h1-sub" data-en="Manufacturer &amp; Custom Stainless Steel">厂家 · 不锈钢定制</span>
       </h1>
+
+      <p
+        class="hero-lede"
+        data-en="From 2.24 m to 3.50 m. Every stainless steel outdoor kitchen is built to your drawing and shipped direct from our own factory in Linyi."
+      >
+        从 2.24 米到 3.50 米，每台不锈钢户外厨房按图纸定制，临沂自有工厂直供。
+      </p>
 
       <div class="cta-row">
         <a
@@ -43,34 +55,30 @@ const { avif, webp } = await getHeroSources();
         >
         <a class="btn btn-line" href="/products/" data-en="View the range">浏览全系产品</a>
       </div>
+    </div>
+  </div>
 
-      <div class="hero-spec" aria-label="Factory benchmark">
-        <div class="hero-spec-top">
-          <span>Factory Benchmark</span>
-          <span>LINYI · SHANDONG</span>
-        </div>
-        <div class="hero-spec-grid">
-          <div class="hero-spec-cell">
-            <b>2.24–3.50 m</b>
-            <span data-en="Widths">整机宽度</span>
-          </div>
-          <div class="hero-spec-cell">
-            <b>530–1,000 kg</b>
-            <span data-en="Unit Weight">单机重量</span>
-          </div>
-          <div class="hero-spec-cell">
-            <b>1 Unit</b>
-            <span data-en="Minimum Order · Homeowners Welcome">起订量 · 个人可买</span>
-          </div>
-          <div class="hero-spec-cell">
-            <b>30 Days</b>
-            <span data-en="Production Cycle">生产周期</span>
-          </div>
-        </div>
-        <div class="hero-spec-foot">
-          <span>WhatsApp · +86 178 5399 3611</span>
-          <i>★</i>
-        </div>
+  <div class="hero-strip">
+    <div class="wrap hero-strip-grid">
+      <div class="hero-strip-cell">
+        <b>2.24–3.50 m</b>
+        <span data-en="Widths">整机宽度</span>
+      </div>
+      <div class="hero-strip-cell">
+        <b>530–1,000 kg</b>
+        <span data-en="Unit Weight">单机重量</span>
+      </div>
+      <div class="hero-strip-cell">
+        <b>1 Unit</b>
+        <span data-en="Minimum Order">起订量 · 个人可买</span>
+      </div>
+      <div class="hero-strip-cell">
+        <b>30 Days</b>
+        <span data-en="Production Cycle">生产周期</span>
+      </div>
+      <div class="hero-strip-cell hero-strip-wa">
+        <b>+86 178 5399 3611</b>
+        <span data-en="WhatsApp · Direct">WhatsApp 直连</span>
       </div>
     </div>
   </div>

@@ -134,31 +134,29 @@ const coreFaq = faqGroups[0].items;
           <a class="section-link" href="/products/" data-en="See the collection">查看商品列表</a>
         </div>
       </div>
-      <div class="showcase-grid">
-        {
-          showcase.map((item) => (
-            <a class="showcase-card" href={item.href}>
-              <div class="showcase-media">
-                <img
-                  {...imgProps(item.image, '(max-width: 760px) 92vw, 560px')}
-                  alt={item.alt}
-                  data-alt-en={item.altEn}
-                  loading="lazy"
-                  decoding="async"
-                />
+      <div class="bento-grid">
+        {showcase.map((item, i) => (
+          <a class:list={['showcase-card', 'reveal', i === 0 && 'showcase-card--hero']} href={item.href}>
+            <div class="showcase-media">
+              <img
+                {...imgProps(item.image, '(max-width: 760px) 92vw, 560px')}
+                alt={item.alt}
+                data-alt-en={item.altEn}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="showcase-cap">
+              <span class="showcase-no">{item.no}</span>
+              <div class="showcase-cap-body">
+                <h3 data-en={item.en}>{item.zh}</h3>
+                <p class="showcase-sub" data-en={`${item.models} models · ${item.tagEn}`}>
+                  {item.models} 款 · {item.tagZh}
+                </p>
               </div>
-              <div class="showcase-cap">
-                <span class="showcase-no">{item.no}</span>
-                <div class="showcase-cap-body">
-                  <h3 data-en={item.en}>{item.zh}</h3>
-                  <p class="showcase-sub" data-en={`${item.models} models · ${item.tagEn}`}>
-                    {item.models} 款 · {item.tagZh}
-                  </p>
-                </div>
-              </div>
-            </a>
-          ))
-        }
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>

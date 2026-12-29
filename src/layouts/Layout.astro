@@ -6,6 +6,7 @@ import QuoteDialog from '../components/QuoteDialog.astro';
 import { SITE } from '../data/site';
 import { enPath, zhPath } from '../lib/i18n';
 import { organization, webSite } from '../lib/schema';
+import { ClientRouter } from 'astro:transitions';
 
 const {
   titleZh,
@@ -63,7 +64,7 @@ const graphFor = (lang: 'zh' | 'en') => ({
       name="robots"
       content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'}
     />
-    <meta name="theme-color" content="#0A0D12" />
+    <meta name="theme-color" content="#07080a" />
 
     <link
       rel="preload"
@@ -74,6 +75,9 @@ const graphFor = (lang: 'zh' | 'en') => ({
     />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/outfit-latin.woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title="ZERUI News" href="/rss.xml" />
+
+    {/* 页面过渡动画（View Transitions）：导航淡入，无需额外 JS */}
+    <ClientRouter transition:animate="slide" />
 
     <link rel="canonical" href={canonical} />
     {
@@ -290,6 +294,7 @@ const graphFor = (lang: 'zh' | 'en') => ({
 
     <script>
       import '../scripts/main.js';
+      import '../scripts/reveal.js';
     </script>
   </body>
 </html>
