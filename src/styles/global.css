@@ -5366,3 +5366,80 @@ body.nav-open .site-header,
 .news-rows--compact .news-row-title {
   font-size: 19px;
 }
+
+/* ============================================================
+   浅色极简补丁 6：内页页头（PageHero）、锚点导航、工厂图网格
+   ============================================================ */
+
+.page-hero {
+  padding: 96px 0 56px;
+  border-bottom: 0;
+}
+
+.page-hero .eyebrow {
+  margin-bottom: 18px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #8a5f26;
+}
+
+.page-title {
+  font-size: clamp(38px, 4.8vw, 68px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.page-lede {
+  margin-top: 20px;
+  max-width: 58ch;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.company-nav {
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.company-nav a {
+  padding: 9px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.company-nav a:hover {
+  border-color: rgba(0, 0, 0, 0.32);
+  color: var(--ink);
+}
+
+.company-nav a.on {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.editorial h2 {
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.editorial p {
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+
+.factory-media {
+  border-radius: 16px;
+}
+
+@media (max-width: 760px) {
+  .page-hero {
+    padding: 64px 0 40px;
+  }
+}
