@@ -5275,3 +5275,94 @@ body.nav-open .site-header,
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   浅色极简补丁 5：公司动态列表（卡片化）
+   ============================================================ */
+
+.news-rows {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  border-top: 0;
+}
+
+.news-row {
+  margin: 0;
+  padding: 24px 26px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.news-row:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.18);
+}
+
+.news-row:hover .news-row-title {
+  color: var(--ink);
+}
+
+.news-date b {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.news-date span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.news-row-title {
+  font-size: clamp(20px, 2.1vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.news-row-summary {
+  font-size: 14.5px;
+  line-height: 1.7;
+  opacity: 1;
+  color: var(--ink-2);
+}
+
+.news-tag {
+  border: 1px solid rgba(138, 95, 38, 0.24);
+  background: rgba(138, 95, 38, 0.07);
+  color: #8a5f26;
+}
+
+.news-dot {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.news-row-media {
+  border: 0;
+  border-radius: 16px;
+}
+
+.news-row-arrow {
+  border-color: rgba(0, 0, 0, 0.14);
+  color: var(--ink);
+}
+
+.news-row:hover .news-row-arrow {
+  border-color: #1d1d1f;
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.news-rows--compact .news-row {
+  padding: 18px 20px;
+}
+
+.news-rows--compact .news-row-title {
+  font-size: 19px;
+}

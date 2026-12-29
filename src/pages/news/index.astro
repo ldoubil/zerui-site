@@ -180,17 +180,16 @@ const schema = localized((lang) => [
 
   .news-count {
     margin: 0;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(244, 241, 234, 0.4);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
   }
 
   .news-count b {
     margin-right: 6px;
-    color: var(--brass);
-    font-weight: 500;
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .news-filters {
@@ -200,27 +199,27 @@ const schema = localized((lang) => [
   }
 
   .news-filter {
-    padding: 7px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: var(--r-pill);
+    padding: 8px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 999px;
     background: transparent;
     color: var(--ink-2);
     font-family: inherit;
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
+    font-size: 13px;
+    letter-spacing: 0;
     cursor: pointer;
     transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
 
   .news-filter:hover {
-    border-color: rgba(226, 184, 125, 0.45);
+    border-color: rgba(0, 0, 0, 0.32);
     color: var(--ink);
   }
 
   .news-filter.is-active {
-    border-color: var(--brass);
-    background: var(--brass);
-    color: #15130f;
+    border-color: #1d1d1f;
+    background: #1d1d1f;
+    color: #ffffff;
   }
 
   @media (max-width: 920px) {
