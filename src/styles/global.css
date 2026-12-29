@@ -5101,3 +5101,99 @@ body.nav-open .site-header,
   --hdr-control: var(--line-strong);
   --logo-filter: none;
 }
+
+/* ============================================================
+   浅色极简补丁 3：通用内容卡片（适合谁 / 可配置 / 流程 / FAQ）
+   ============================================================ */
+
+.principles,
+.steps {
+  gap: 16px;
+  background: transparent;
+  border: 0;
+}
+
+.principle,
+.step {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  padding: 28px 26px 30px;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.principle:hover,
+.step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.18);
+}
+
+.principle h3,
+.step-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.principle p,
+.step-desc {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.step-no {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #8a5f26;
+}
+
+.note {
+  border-left: 2px solid var(--brass);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.page-hero-meta {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  padding: 26px 0;
+}
+
+.faq-q {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.faq-q .idx {
+  color: #8a5f26;
+}
+
+.faq-a {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.section-note {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+/* 页面内的分栏标题（如“先用一件样机验证”） */
+.split--text .section-title {
+  font-size: clamp(30px, 3.4vw, 48px);
+}
