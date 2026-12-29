@@ -1078,3 +1078,134 @@ body.cfg-locked {
     flex: 1;
   }
 }
+
+/* ============================================================
+   浅色极简适配（与全站 V4 设计层一致）
+   ============================================================ */
+
+.cfg-section {
+  padding: 56px 0 120px;
+}
+
+.cfg-step {
+  padding: 44px 0 48px;
+}
+
+.cfg-step-head h2 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.cfg-step-head p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.cfg-family,
+.cfg-model,
+.cfg-choice-btn,
+.cfg-opt {
+  border-radius: 14px;
+}
+
+.cfg-family,
+.cfg-choice-btn {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.cfg-family.is-on {
+  background: rgba(168, 120, 52, 0.1);
+  border-color: var(--brass);
+}
+
+.cfg-model {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.cfg-model.is-on {
+  background: rgba(168, 120, 52, 0.1);
+  border-color: var(--brass);
+}
+
+/* 选中态文字改回深色层级 */
+.cfg-model.is-on .cfg-model-width em,
+.cfg-model.is-on .cfg-model-dims {
+  color: var(--muted);
+}
+
+.cfg-model.is-on .cfg-model-style {
+  color: var(--ink-2);
+}
+
+.cfg-family.is-on .cfg-family-tag {
+  color: #8a5f26;
+}
+
+/* 尺寸示意 / 3D 舞台：浅底 */
+.cfg-dims {
+  background: #ffffff;
+  border-radius: 18px;
+  border-color: rgba(0, 0, 0, 0.1);
+  padding: 20px 20px 10px;
+}
+
+.cfg-dim-figure {
+  background: var(--bg-2);
+  border-color: rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.cfg-dim-body {
+  fill: rgba(0, 0, 0, 0.05);
+  stroke: var(--ink-2);
+}
+
+/* 侧栏汇总卡 */
+.cfg-summary {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.cfg-summary .cfg-step-head h2 {
+  font-size: 20px;
+}
+
+/* 移动端底部条：白底 */
+.cfg-sticky {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* 配置单弹层 */
+.cfg-modal {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.cfg-modal-panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 40px 110px -40px rgba(0, 0, 0, 0.35);
+}
+
+/* 主按钮用黑色胶囊（与全站一致） */
+.cfg-choice-btn.is-on {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.cfg-choice-btn.is-on em {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.cfg-page .prod-subnav a.on {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
