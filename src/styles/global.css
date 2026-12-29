@@ -44,9 +44,9 @@
   --bg-3: #e7e4da;
   --surface: #ffffff;
   /* 文字 */
-  --ink: #1b1e26;
-  --ink-2: #3d4451;
-  --muted: #6b7280;
+  --ink: #14171f;
+  --ink-2: #3f4756;
+  --muted: #5b6472;
   /* 描边 */
   --line: rgba(20, 24, 32, 0.10);
   --line-strong: rgba(20, 24, 32, 0.20);
@@ -606,20 +606,20 @@ html[data-lang="en"] .hero-copy h1 {
 }
 
 h1 {
-  font-size: clamp(42px, 6vw, 88px);
-  line-height: 1.04;
-  font-weight: 300;
-  letter-spacing: -0.035em;
+  font-size: clamp(42px, 6vw, 80px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-weight: 300;
+  font-weight: 600;
 }
 
 .lede {
-  max-width: 46ch;
-  font-size: 16px;
-  line-height: 1.85;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.7;
   color: var(--ink-2);
 }
 
@@ -761,7 +761,7 @@ h2 {
 }
 
 .section {
-  padding: 88px 0;
+  padding: 72px 0;
 }
 
 .section--tight {
@@ -809,7 +809,7 @@ h2 {
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 44px;
+  margin-bottom: 32px;
 }
 
 .section-title {
