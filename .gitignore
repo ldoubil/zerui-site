@@ -9,3 +9,6 @@ debug.log
 node_modules/
 dist/
 .astro/
+
+# 本地临时上传
+.uploads/
