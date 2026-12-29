@@ -5197,3 +5197,81 @@ body.nav-open .site-header,
 .split--text .section-title {
   font-size: clamp(30px, 3.4vw, 48px);
 }
+
+/* ============================================================
+   浅色极简补丁 4：采购指南 / 指南正文（卡片化，解决文字墙）
+   ============================================================ */
+
+.guide-read {
+  max-width: 1120px;
+}
+
+.guide-read-intro {
+  max-width: 62ch;
+  margin: 0 0 48px;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.guide-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 0;
+}
+
+.guide-section {
+  padding: 28px 26px 30px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.guide-section:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.18);
+}
+
+.guide-section-no {
+  margin: 0 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.guide-section-no span:first-child {
+  color: #8a5f26;
+}
+
+.guide-section-title {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 1.9vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.guide-section-desc {
+  max-width: none;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.guide-section-desc + .guide-section-desc {
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .guide-sections {
+    grid-template-columns: 1fr;
+  }
+}
