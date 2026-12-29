@@ -5005,3 +5005,90 @@ html[data-lang="en"] .hero-h1-main {
 .footer-bottom a:hover {
   color: var(--ink);
 }
+
+/* ============================================================
+   浅色化补丁 2：表单区与滚动顶栏
+   ============================================================ */
+
+/* 滚动后顶栏：接近实底，避免正文透出 */
+.site-header.is-scrolled,
+body.nav-open .site-header,
+.site-header--overlay.is-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* 咨询卡：浅灰底 + 白输入框 */
+.inq-eyebrow {
+  color: #8a5f26;
+}
+
+.inq-eyebrow::before {
+  background: #8a5f26;
+}
+
+.inq-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.inq-field > span {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.inq-field input,
+.inq-field textarea {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.inq-field input::placeholder,
+.inq-field textarea::placeholder {
+  color: #86868b;
+  opacity: 1;
+}
+
+.inq-field input:focus,
+.inq-field textarea:focus {
+  background: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.inq-submit {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.inq-submit:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.inq-status {
+  background: #ffffff;
+  border-left-color: var(--brass);
+  color: var(--ink);
+}
+
+.inq-note,
+.inq-consent {
+  color: var(--muted);
+}
+
+.inq-secondary {
+  color: #8a5f26;
+}
+
+.inq-secondary:hover {
+  color: #6d4a1d;
+}
+
+.inq-contact a:hover {
+  color: #8a5f26;
+}
