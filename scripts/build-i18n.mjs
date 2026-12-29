@@ -43,7 +43,6 @@ const EN_TITLES = {
   '/news/complete-outdoor-kitchen-one-unit/': 'One Unit, One Whole Outdoor Kitchen | ZERUI News',
   '/news/how-to-become-outdoor-kitchen-dealer/': 'How to Become an Outdoor Kitchen Dealer | ZERUI News',
   '/privacy/': 'Privacy Policy & Inquiry Data Notice | ZERUI Outdoor Kitchens',
-  '/search/': 'Search Outdoor Kitchens, Guides & Resources | ZERUI',
   '/products/': 'Outdoor Kitchens | Nine Stainless Steel Models & Base Prices | ZERUI',
   '/products/cabinets/': 'Stainless Steel Outdoor Kitchen Cabinets | ZERUI',
   '/products/grills/': 'Outdoor Grill Manufacturer: Built-In & Freestanding | ZERUI',
@@ -87,7 +86,6 @@ const SOURCE_FILES = {
   '/news/complete-outdoor-kitchen-one-unit/': 'src/pages/news/[slug].astro',
   '/news/how-to-become-outdoor-kitchen-dealer/': 'src/pages/news/[slug].astro',
   '/privacy/': 'src/pages/privacy/index.astro',
-  '/search/': 'src/pages/search/index.astro',
   '/products/': 'src/pages/products/index.astro',
   '/products/catalogue/': 'src/pages/products/catalogue/index.astro',
   '/products/compare/': 'src/pages/products/compare/index.astro',
@@ -809,7 +807,7 @@ for (const page of pages) {
   writePage(en.enRoute, en.html);
   writePage(zh.zhRoute, zh.html);
 
-  if (!redirectRoutes.has(page.route) && page.route !== '/search/') {
+  if (!redirectRoutes.has(page.route)) {
     const enEntry = searchEntry(en.html, en.enRoute);
     const zhEntry = searchEntry(zh.html, zh.zhRoute);
     if (enEntry) searchIndex.en.push(enEntry);
@@ -849,7 +847,7 @@ fs.writeFileSync(path.join(DIST, 'zh', 'search-index.json'), JSON.stringify(sear
     ['Products', /^\/(products|product)\//],
     ['Guides & resources', /^\/(guides|resources|faq)\//],
     ['News', /^\/news\//],
-    ['Custom, dealers & company', /^\/(custom|about|case-studies|contact|search)\//],
+    ['Custom, dealers & company', /^\/(custom|about|case-studies|contact)\//],
   ];
   const lines = [
     '# ZERUI Outdoor Kitchens',

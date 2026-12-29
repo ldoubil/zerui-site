@@ -45,7 +45,6 @@ const PAGE_TYPES = [
   { test: /^\/solutions\/(homestay|camping|villa|commercial)\/$/, expect: ['WebPage', 'FAQPage'] },
   { test: /^\/custom\/oem\/$/, expect: ['WebPage', 'FAQPage'] },
   { test: /^\/about\/$/, expect: ['AboutPage'] },
-  { test: /^\/search\/$/, expect: ['SearchResultsPage'] },
   { test: /^\/resources\/installation\/$/, expect: ['WebPage', 'HowTo'] },
   { test: /^\/(custom|case-studies|resources\/compliance|resources\/shipping|privacy)\/$/, expect: ['WebPage'] },
   { test: /^\/resources\/$/, expect: ['CollectionPage'] },

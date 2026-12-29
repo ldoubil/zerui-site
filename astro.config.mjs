@@ -14,6 +14,9 @@ export default defineConfig({
     '/projects/': '/custom/#dealer',
     '/dealer-program/': '/custom/#dealer',
     '/zh/projects/': '/zh/custom/#dealer',
+    // 搜索改为顶栏内联搜索，旧搜索页地址回到首页
+    '/search/': '/',
+    '/zh/search/': '/zh/',
     // 五款成品型号页已下线，旧地址 301 到九款型号商品列表
     '/product/obsidian/': '/products/',
     '/product/lumiere/': '/products/',

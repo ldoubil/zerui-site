@@ -41,12 +41,22 @@ const { current, overlay = false, langHref = '/' } = Astro.props;
     </nav>
 
     <div class="header-actions">
-      <a class="search-btn" href="/search/" aria-label="搜索" data-aria-en="Search">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"></circle>
-          <path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-        </svg>
-      </a>
+      <div class="header-search" id="header-search">
+        <button
+          class="search-btn"
+          id="search-toggle"
+          type="button"
+          aria-label="搜索"
+          data-aria-en="Search"
+          aria-expanded="false"
+          aria-controls="search-panel"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"></circle>
+            <path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
       <a
         class="lang-btn"
         id="lang-toggle"
@@ -93,4 +103,47 @@ const { current, overlay = false, langHref = '/' } = Astro.props;
     </div>
   </div>
 </header>
+<div class="search-panel" id="search-panel" hidden>
+  <form class="search-field" id="search-form" role="search">
+    <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle>
+      <path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+    </svg>
+    <input
+      class="search-field-input"
+      id="search-input"
+      type="search"
+      name="q"
+      placeholder="搜索产品、指南与资源…"
+      data-ph-en="Search products, guides & resources…"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="search-list"
+      aria-autocomplete="list"
+    />
+    <button
+      class="search-field-close"
+      id="search-close"
+      type="button"
+      aria-label="关闭搜索"
+      data-aria-en="Close search"
+    >
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="m3.5 3.5 9 9m0-9-9 9"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </form>
+
+  <div class="search-body" id="search-body"></div>
+  <p class="search-note" id="search-note" role="status" aria-live="polite"></p>
+  <p class="search-foot" id="search-foot"></p>
+</div>
 <div class="nav-scrim" id="nav-scrim" hidden></div>
