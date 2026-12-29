@@ -3760,12 +3760,12 @@ select:focus {
 }
 
 select option {
-  background: #0f131a;
-  color: #f8fafc;
+  background: var(--surface);
+  color: var(--ink);
 }
 
 select option:checked {
-  background: #1c222c;
+  background: var(--bg-3);
   color: var(--brass);
 }
 
@@ -3783,13 +3783,13 @@ select option:checked {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0d12;
+  background: var(--bg-2);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--brass), var(--brass));
+  background: var(--brass);
   border-radius: var(--r-pill);
-  border: 3px solid #0a0d12;
+  border: 3px solid var(--bg-2);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -3797,7 +3797,7 @@ select option:checked {
 }
 
 ::-webkit-scrollbar-corner {
-  background: #0a0d12;
+  background: var(--bg-2);
 }
 
 .cfg-wrap::-webkit-scrollbar,
