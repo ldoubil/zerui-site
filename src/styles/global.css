@@ -5454,3 +5454,17 @@ body.nav-open .site-header,
 .site-header--overlay.is-scrolled {
   --hdr-accent: #8a5f26;
 }
+
+/* ============================================================
+   浅色极简补丁 8：中文首页 Hero 标题不折行
+   ============================================================ */
+
+html[data-lang="zh"] .hero-photo .hero-copy {
+  width: min(1200px, 100%);
+}
+
+/* 四个汉字按 12vw 放大也只会占约 45vw，永远不会顶到容器两侧；不再出现「户外厨 / 房」三加一折行 */
+html[data-lang="zh"] .hero-h1-main {
+  white-space: nowrap;
+  font-size: clamp(44px, 12vw, 176px);
+}
