@@ -5092,3 +5092,12 @@ body.nav-open .site-header,
 .inq-contact a:hover {
   color: #8a5f26;
 }
+
+/* 内页顶栏（非 overlay）：浅底深字 + 深色 Logo */
+.site-header:not(.site-header--overlay) {
+  --hdr-fg: var(--ink);
+  --hdr-fg-soft: var(--ink-2);
+  --hdr-fg-muted: var(--muted);
+  --hdr-control: var(--line-strong);
+  --logo-filter: none;
+}
