@@ -144,33 +144,29 @@
     });
   }
 
-  /* 悬浮导航：离开 Hero（内页一开始滚动）后变实底 */
-  var siteHeader = document.getElementById('site-header');
-  if (siteHeader) {
-    var overlayHeader = siteHeader.classList.contains('site-header--overlay');
-    var hero = overlayHeader ? document.querySelector('.hero') : null;
-    var ticking = false;
+  /* 悬浮导航：一开始滚动就切到实底（白底深字），避免白字压在照片亮部上看不清。
+     View Transitions 切换页面后顶栏会被替换，这里每次都重新取节点。 */
+  var headerTicking = false;
 
-    var updateHeader = function () {
-      ticking = false;
-      var threshold = hero
-        ? Math.max(hero.offsetHeight - siteHeader.offsetHeight - 12, 80)
-        : 8;
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > threshold);
-    };
+  var updateHeader = function () {
+    headerTicking = false;
+    var header = document.getElementById('site-header');
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
 
-    window.addEventListener(
-      'scroll',
-      function () {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateHeader);
-      },
-      { passive: true }
-    );
-    window.addEventListener('resize', updateHeader);
-    updateHeader();
-  }
+  window.addEventListener(
+    'scroll',
+    function () {
+      if (headerTicking) return;
+      headerTicking = true;
+      window.requestAnimationFrame(updateHeader);
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', updateHeader);
+  document.addEventListener('astro:page-load', updateHeader);
+  updateHeader();
   /* 悬浮 WhatsApp：进入咨询卡或页脚时让位，避免遮挡 */
   var waFloat = document.querySelector('.wa-float');
   if (waFloat && 'IntersectionObserver' in window) {

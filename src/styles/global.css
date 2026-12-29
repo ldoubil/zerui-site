@@ -191,7 +191,7 @@ img {
 }
 
 .site-header--overlay::before {
-  opacity: 0;
+  opacity: var(--hdr-scrim, 0);
   content: "";
   position: absolute;
   inset: 0;
@@ -5442,4 +5442,15 @@ body.nav-open .site-header,
   .page-hero {
     padding: 64px 0 40px;
   }
+}
+
+/* ============================================================
+   浅色极简补丁 7：滚动顶栏对比度
+   ============================================================ */
+
+/* 滚动态（白底）下当前栏目用更深的古铜，保证小字号可读 */
+.site-header.is-scrolled,
+body.nav-open .site-header,
+.site-header--overlay.is-scrolled {
+  --hdr-accent: #8a5f26;
 }
