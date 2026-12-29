@@ -1,0 +1,103 @@
+---
+/**
+ * Bento 网格卡片（Apple 式拼版）。
+ * props:
+ *   - size: 'tall' | 'wide' | 'std'（控制跨格，默认 std）
+ *   - src / alt: 可选图片
+ *   - eyebrow: 小标签（如 01 / GEN 2）
+ *   - title / desc: 文案
+ *   - href: 可选链接，整卡可点
+ *   - reveal: 是否滚动渐显（默认 true）
+ */
+const {
+  size = 'std',
+  src,
+  alt = '',
+  eyebrow,
+  title,
+  desc,
+  href,
+  reveal = true,
+} = Astro.props;
+
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  class:list={['bento-card', `bento--${size}`, reveal && 'reveal']}
+  href={href}
+>
+  {src && (
+    <div class="bento-media">
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    </div>
+  )}
+  <div class="bento-body">
+    {eyebrow && <span class="bento-eyebrow">{eyebrow}</span>}
+    {title && <h3 class="bento-title">{title}</h3>}
+    {desc && <p class="bento-desc">{desc}</p>}
+    <slot />
+  </div>
+</Tag>
+
+<style>
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(27, 30, 38, 0.04);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+
+  a.bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -24px rgba(27, 30, 38, 0.28);
+  }
+
+  .bento-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+
+  .bento--tall .bento-media {
+    aspect-ratio: 3 / 4;
+  }
+
+  .bento-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bento-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px 22px;
+  }
+
+  .bento-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--brass);
+  }
+
+  .bento-title {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .bento-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+</style>

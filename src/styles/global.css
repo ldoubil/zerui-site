@@ -2224,7 +2224,31 @@ html[data-lang="zh"] {
   color: var(--ink-2);
 }
 
-/* ---------------- 首页商品陈列 ---------------- */
+/* ---------------- 首页商品陈列（Bento 拼版） ---------------- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 220px;
+  gap: 20px;
+}
+
+/* 第一张卡（二代）跨 2 列 2 行，做主视觉 */
+.bento-grid .showcase-card--hero {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Bento 模式下卡片填满格子，图自适应撑满 */
+.bento-grid .showcase-card {
+  height: 100%;
+}
+
+.bento-grid .showcase-media {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
 .showcase-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4405,5 +4429,56 @@ html[data-lang="zh"] .hero-h1-sub {
 
   .search-form {
     flex-direction: row;
+  }
+}
+
+/* ============================================================
+   Bento 网格响应式
+   ============================================================ */
+@media (max-width: 960px) {
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 200px;
+  }
+
+  .bento-grid .showcase-card--hero {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+  }
+
+  .bento-grid .showcase-card--hero {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+/* ============================================================
+   滚动渐显（配合 src/scripts/reveal.js）
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 禁用动画偏好时直接显示 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
