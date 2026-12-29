@@ -4413,17 +4413,17 @@ html[data-lang="zh"] .hero-h1-sub {
    ============================================================ */
 
 :root {
-  --bg: #060708;
-  --bg-2: #0a0b0d;
-  --bg-3: #0f1114;
-  --surface: #0e1013;
-  --ink: #f5f5f7;
-  --ink-2: #a1a1a6;
+  --bg: #ffffff;
+  --bg-2: #f5f5f7;
+  --bg-3: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #424245;
   --muted: #6e6e73;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.2);
-  --brass: #c9a15f;
-  --brass-light: #e7c28c;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.2);
+  --brass: #a87834;
+  --brass-light: #c9974f;
   --r-sm: 12px;
   --r-md: 20px;
   --r-lg: 28px;
@@ -4454,9 +4454,20 @@ h4 {
 .site-header.is-scrolled,
 body.nav-open .site-header,
 .site-header--overlay.is-scrolled {
-  background: rgba(6, 7, 8, 0.72);
+  --hdr-fg: var(--ink);
+  --hdr-fg-soft: var(--ink-2);
+  --hdr-fg-muted: var(--muted);
+  --hdr-control: var(--line);
+  --logo-filter: none;
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.site-header.is-scrolled .header-inner,
+body.nav-open .site-header .header-inner {
+  background: transparent;
+  border-color: transparent;
 }
 
 .header-inner {
@@ -4563,19 +4574,19 @@ html[data-lang="en"] .hero-h1-main {
 }
 
 .btn-solid {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #060708;
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
 }
 
 .btn-solid:hover {
-  background: #d6d6d9;
-  border-color: #d6d6d9;
-  color: #060708;
+  background: #000000;
+  border-color: #000000;
+  color: #ffffff;
 }
 
 .btn-line {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: var(--line-strong);
   background: transparent;
   color: var(--ink);
 }
@@ -4587,15 +4598,15 @@ html[data-lang="en"] .hero-h1-main {
 }
 
 .btn-light {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #060708;
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
 }
 
 .btn-light:hover {
-  background: #d6d6d9;
-  border-color: #d6d6d9;
-  color: #060708;
+  background: #000000;
+  border-color: #000000;
+  color: #ffffff;
 }
 
 .hero-copy .btn-solid {
@@ -4891,4 +4902,106 @@ html[data-lang="en"] .hero-h1-main {
     transform: none;
     transition: none;
   }
+}
+
+/* ============================================================
+   浅色化补丁：把原深色硬编码表面改为浅底深字
+   ============================================================ */
+
+/* 浅灰强调区块（原 section--dark） */
+.section--dark {
+  background: var(--bg-2);
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.section--dark .section-title,
+.section--dark h2,
+.section--dark .section-link {
+  color: var(--ink);
+}
+
+.section--dark .section-note,
+.section--dark .lede,
+.section--dark p {
+  color: var(--ink-2);
+}
+
+.section--dark .section-kicker {
+  color: var(--muted);
+}
+
+.section--dark .section-kicker span:first-child {
+  color: var(--brass);
+}
+
+.section--dark .check-list {
+  border-top-color: var(--line);
+}
+
+.section--dark .check-list li {
+  border-bottom-color: var(--line);
+  color: var(--ink-2);
+}
+
+.section--dark .check-mark {
+  color: var(--brass);
+}
+
+.section--dark .figure-block .media {
+  border-color: var(--line);
+}
+
+.section--dark .figure-block figcaption,
+.section--dark .step-desc {
+  color: var(--muted);
+}
+
+.section--dark .step {
+  background: var(--surface);
+}
+
+/* 页脚：浅底深字 */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--ink-2);
+}
+
+.footer-top {
+  border-bottom-color: var(--line);
+}
+
+.site-footer .brand-logo {
+  filter: none;
+}
+
+.site-footer .brand-cn {
+  border-left-color: var(--line-strong);
+  color: var(--ink-2);
+}
+
+.footer-tagline {
+  color: var(--ink-2);
+}
+
+.footer-factory {
+  color: var(--muted);
+}
+
+.footer-col li {
+  color: var(--ink-2);
+}
+
+.footer-col a:hover {
+  color: var(--ink);
+}
+
+.footer-bottom {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+
+.footer-bottom a:hover {
+  color: var(--ink);
 }
