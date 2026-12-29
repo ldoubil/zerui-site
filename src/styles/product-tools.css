@@ -1766,3 +1766,166 @@ table.cfg {
     line-height: 1.7;
     color: var(--muted);
   }
+
+/* ============================================================
+   浅色极简适配（商品列表 / 产品工具页，与全站 V4 一致）
+   ============================================================ */
+
+.prod-hero {
+  padding: 88px 0 64px;
+}
+
+.prod-hero h1 {
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.prod-hero .lede {
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.prod-hero-media {
+  border-radius: 24px;
+  border: 0;
+  background: var(--bg-2);
+}
+
+.prod-subnav a {
+  border-radius: 999px;
+  border-color: rgba(0, 0, 0, 0.14);
+  background: transparent;
+  font-size: 13px;
+}
+
+.prod-subnav a.on {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.prod-section {
+  padding: 96px 0;
+}
+
+.prod-head {
+  margin-bottom: 40px;
+}
+
+.prod-head h2 {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.prod-head p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.prod-family + .prod-family {
+  margin-top: 64px;
+}
+
+.prod-family-head {
+  padding-bottom: 0;
+  margin-bottom: 22px;
+  border-bottom: 0;
+}
+
+.prod-family-head h3 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.prod-family-head p {
+  font-size: 14px;
+}
+
+/* 型号卡片：白底圆角、去滤镜 */
+.fam {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  backdrop-filter: none;
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.fam:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.22);
+}
+
+.fam-media {
+  border-radius: 22px 22px 0 0;
+  background: var(--bg-2);
+}
+
+.fam-media img {
+  filter: none;
+}
+
+.fam-body {
+  padding: 18px 20px 20px;
+}
+
+.fam-body h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fam-tag {
+  font-size: 13px;
+}
+
+.fam-foot {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 14px;
+}
+
+.fam-price {
+  font-size: 13px;
+}
+
+.fam-pick {
+  color: #1d1d1f;
+  font-weight: 500;
+}
+
+.fam-pick:hover {
+  color: var(--brass);
+}
+
+.price-note {
+  font-size: 13px;
+}
+
+/* 工具页底部 CTA 带 */
+.cta-band {
+  border-radius: 24px;
+  padding: 32px 36px;
+}
+
+.cta-band h3 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.cta-band p {
+  font-size: 14px;
+}
+
+/* 工具入口卡（尺寸对比 / 装柜 / 配置矩阵） */
+.tool {
+  border-radius: 20px;
+}
