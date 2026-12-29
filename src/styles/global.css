@@ -38,20 +38,20 @@
 }
 
 :root {
-  /* 背景与层级 */
-  --bg: #0a0d12;
-  --bg-2: #0f131a;
-  --bg-3: #141922;
-  --surface: #11161d;
+  /* 背景与层级（浅色极简：暖白为主，层级靠极浅灰区分） */
+  --bg: #faf9f6;
+  --bg-2: #f1efe9;
+  --bg-3: #e7e4da;
+  --surface: #ffffff;
   /* 文字 */
-  --ink: #f8fafc;
-  --ink-2: #cbd5e1;
-  --muted: #94a0b0;
+  --ink: #1b1e26;
+  --ink-2: #3d4451;
+  --muted: #6b7280;
   /* 描边 */
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  /* 强调色 */
-  --brass: #e2b87d;
+  --line: rgba(20, 24, 32, 0.10);
+  --line-strong: rgba(20, 24, 32, 0.20);
+  /* 强调色（深一档古铜，保证浅底对比度） */
+  --brass: #a87834;
   /* 字体：品牌字体只含 latin 子集，中文按下面的顺序回退 */
   --font-cjk: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
@@ -87,7 +87,7 @@ html {
 }
 
 body {
-  background: radial-gradient(1100px 520px at 76% -8%, rgba(226, 184, 125, 0.07), transparent 62%),
+  background: radial-gradient(1100px 520px at 76% -8%, rgba(168, 120, 52, 0.05), transparent 62%),
     var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -156,11 +156,11 @@ img {
   --hdr-bg: transparent;
   --hdr-border: transparent;
   --hdr-fg: var(--ink);
-  --hdr-fg-soft: rgba(248, 250, 252, 0.86);
+  --hdr-fg-soft: var(--ink-2);
   --hdr-fg-muted: var(--muted);
   --hdr-accent: var(--brass);
-  --hdr-control: rgba(255, 255, 255, 0.2);
-  --logo-filter: brightness(0) invert(1);
+  --hdr-control: var(--line);
+  --logo-filter: none;
   padding: 16px 0;
   background: transparent;
   backdrop-filter: none;
@@ -224,11 +224,10 @@ body.nav-open .site-header--overlay {
   height: 64px;
   padding: 0 22px;
   border-radius: var(--r-md);
-  background: linear-gradient(120deg, rgba(10, 13, 18, 0.62), rgba(10, 13, 18, 0.42)),
-    rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(26px) saturate(160%);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 12px 32px -20px rgba(27, 30, 38, 0.25);
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
   display: flex;
   align-items: center;
@@ -766,13 +765,13 @@ h2 {
 }
 
 .section + .section {
-  border-top-color: rgba(255, 255, 255, 0.08);
   border-top: 1px solid var(--line);
 }
 
+/* 浅色主题下，“dark”版块退为暖灰强调底，文字仍用深色层级 */
 .section--dark {
-  background: var(--surface);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
   color: var(--ink);
 }
 
@@ -782,18 +781,18 @@ h2 {
 
 .section--dark .section-title,
 .section--dark h2 {
-  color: var(--bg);
+  color: var(--ink);
 }
 
 .section--dark .section-note,
 .section--dark .lede,
 .section--dark p {
-  color: rgba(245, 242, 234, 0.68);
+  color: var(--ink-2);
 }
 
 .section--dark .section-link {
-  color: var(--bg);
-  border-color: rgba(245, 242, 234, 0.3);
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .section--dark .section-link:hover {
