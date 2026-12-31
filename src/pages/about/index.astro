@@ -128,10 +128,10 @@ const contactNotes = [
     webPage(lang, {
       path: '/about/',
       type: 'AboutPage',
-      name: { zh: '关于泽锐：工厂、做法与联系', en: 'About ZERUI: factory, approach and contact' },
+      name: { zh: '关于泽锐：品牌故事、工厂、做法与联系', en: 'About ZERUI: our story, factory, approach and contact' },
       description: {
-        zh: '泽锐 zerui 是一家专注不锈钢户外厨房的制造工厂：临沂工厂、制造流程、质检、外观设计专利与联系方式。',
-        en: 'ZERUI is a stainless steel outdoor kitchen manufacturer in Linyi, China: factory, production process, quality control, design patent and contact details.',
+        zh: '泽锐 zerui 的品牌故事与制造工厂：为什么创立这个品牌、临沂工厂、制造流程、质检、外观设计专利与联系方式。',
+        en: 'The ZERUI story and factory in Linyi, China: why the brand exists, the factory, production process, quality control, design patent and contact details.',
       },
       images: factoryImages.map((item) => item.image.src),
     }),
@@ -167,7 +167,8 @@ const contactNotes = [
     ledeEn="A factory that only builds stainless steel outdoor kitchens: our approach, the Linyi workshop and how to reach us."
   >
     <nav class="company-nav" aria-label="About sections">
-      <a class="on" href="#about" data-en="About">关于</a>
+      <a class="on" href="#story" data-en="Story">故事</a>
+      <a href="#about" data-en="About">关于</a>
       <a href="#factory" data-en="Factory">工厂</a>
       <a href="#patent" data-en="Patent">专利</a>
       <a href="#contact" data-en="Contact">联系</a>
@@ -183,6 +184,57 @@ const contactNotes = [
       captionZh="泽锐 zerui · 不锈钢户外厨房"
       captionEn="ZERUI · stainless steel outdoor kitchens"
     />
+
+    <div class="section" id="story">
+      <div class="wrap">
+        <div class="split split--text">
+          <div class="split-copy">
+            <p class="eyebrow" data-en="OUR STORY">品牌故事</p>
+            <h2 class="section-title" data-en="Why ZERUI exists">
+              为什么会有泽锐
+            </h2>
+          </div>
+          <div class="split-copy">
+            <p
+              class="lede"
+              data-en="In 2019 we opened a workshop in Linyi. The work was metal fabrication: cutting, bending and welding to other people’s drawings. It was honest work, but the parts left as soon as they were finished — we never knew where they ended up, whose garden they sat in, or how they held up."
+            >
+              2019 年，我们在临沂开了这家工厂。最早做的是金属制品加工：替别人下料、折弯、焊接，按图纸交货。活不难，但东西做完就离开了我们——去了哪儿、装在谁家院子里、用了几年，我们并不知道。
+            </p>
+            <p
+              class="lede"
+              data-en="More and more of those orders turned out to be outdoor kitchens. And the more we saw, the clearer the problem became: many “outdoor kitchens” were really indoor cabinets moved outside — thin sheet, open seams, no moisture protection behind the panels. One rainy season and they start to rust, swell and warp. Repairs are worse, because the panels are sealed shut."
+            >
+              后来接的单子里，户外厨房渐渐多了。看得多了，问题也看得清楚：不少所谓的「户外厨房」，其实是把室内柜体的做法直接搬到院子里——板薄、缝不封、背面不防潮，淋过一个雨季就开始起锈、发霉、变形；想修还不好修，因为面板是封死的。
+            </p>
+            <p
+              class="lede"
+              data-en="If cutting, bending, welding and assembly were already in our hands, why not build a kitchen designed for outdoors from the first line? That became ZERUI: stainless steel outdoor kitchens only, starting with the parts nobody photographs — cabinet interiors, back panels, hardware, drainage and ventilation, all specified to live outside. Structure first; finish after."
+            >
+              既然下料、折弯、焊接、装配这些活本来就在自己手里，为什么不干脆自己做一台从设计开始就按户外环境来做的厨房？于是有了泽锐 ZERUI：只做不锈钢户外厨房，先从照片里看不见的地方做起——柜体内部、背板、五金、排水与通风，都按能长期待在户外的标准选材；结构定下来，再谈表面和样子。
+            </p>
+            <p
+              class="lede"
+              data-en="The name comes from two characters: 泽, rain and dew; 锐, the edge and corner of sheet metal. A kitchen that has sat through rain and a few summers should still open clean inside."
+            >
+              名字也来自这两个字：泽，是雨水和露水；锐，是钣金的边和角。一台在院子里淋过几场雨、晒过几个夏天的厨房，打开柜门，里面还应该是干净的。
+            </p>
+            <p
+              class="lede"
+              data-en="Today ZERUI runs a 12,000 m² factory in Linyi where design, sheet metal, welding, finishing, assembly and export packing all happen on one site, with five granted design patents. Our customers include dealers, designers and contractors — and homeowners who just want one unit for their own yard, ordered direct from a single piece."
+            >
+              到今天，泽锐在临沂有 12,000 ㎡ 的工厂，设计、钣金、焊接、表面、装配和出口包装都在同一个厂区完成，拿到 5 项外观设计专利。客户里有经销商、设计机构和工程方，也有只想给自家院子配一台的业主——1 台起订，不用经过谁。
+            </p>
+            <p
+              class="lede"
+              data-en="The reason for the brand is simple: things made for the garden should stand up to the garden’s weather."
+            >
+              说到底，做这个品牌的原因很简单：院子里的东西，本来就该经得起院子里的天气。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="section">
       <div class="wrap">
