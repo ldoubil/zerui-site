@@ -55,26 +55,26 @@ export const newsPosts: NewsPost[] = [
     date: '2026-12-24',
     tagZh: '产品',
     tagEn: 'Product',
-    titleZh: '这是镜子嘛嘿嘿🪞 这是我们的镜面款哦，真的非常漂亮',
-    titleEn: 'Is it a mirror? Hehe 🪞 This is our mirror edition, and it’s really beautiful',
-    metaTitleZh: '这是镜子嘛嘿嘿！我们的镜面款户外厨房也太漂亮了🪞｜ZERUI 泽锐',
+    titleZh: '这是镜子嘛嘿嘿，这是我们的镜面款哦，真的非常漂亮',
+    titleEn: 'Is it a mirror? Hehe — this is our mirror edition, and it’s really beautiful',
+    metaTitleZh: '这是镜子嘛嘿嘿！我们的镜面款户外厨房也太漂亮了｜ZERUI 泽锐',
     metaTitleEn: 'Is It a Mirror? Our Mirror Edition Outdoor Kitchen | ZERUI News',
     metaDescZh:
-      '中午路过院子被反光晃了一下，定睛一看：这是镜子嘛嘿嘿🪞 原来是镜面款户外厨房，把棕榈树、屋顶和蓝天全照进去了，真的非常漂亮。',
+      '中午路过院子被反光晃了一下，定睛一看：这是镜子嘛嘿嘿，原来是镜面款户外厨房，把棕榈树、屋顶和蓝天全照进去了，真的非常漂亮。',
     metaDescEn:
       'Walked past the yard and got flashed by the sun — it was our mirror edition outdoor kitchen, reflecting the palm, the roof and the blue sky.',
     summaryZh:
-      '路过院子被闪了一下眼睛，定睛一看：这是镜子嘛嘿嘿🪞 是我们家的镜面款户外厨房，把整个院子都照进去了，真的非常漂亮～',
+      '路过院子被闪了一下眼睛，定睛一看：这是镜子嘛嘿嘿，是我们家的镜面款户外厨房，把整个院子都照进去了，真的非常漂亮～',
     summaryEn:
-      'Walked past the yard, got flashed by the sun and looked twice: is it a mirror? 🪞 It’s our mirror edition outdoor kitchen, reflecting the whole yard — honestly beautiful.',
+      'Walked past the yard, got flashed by the sun and looked twice: is it a mirror? It’s our mirror edition outdoor kitchen, reflecting the whole yard — honestly beautiful.',
     bodyZh: [
-      '中午去院子，被一道反光晃了一下眼睛。定睛一看：这是镜子嘛嘿嘿🪞',
+      '中午去院子，被一道反光晃了一下眼睛。定睛一看：这是镜子嘛嘿嘿。',
       '凑近了才发现，是我们家的镜面款户外厨房。抛光不锈钢的表面，把院子里的棕榈树、屋顶和蓝天全照进去了，连旁边的烧烤炉和灯都清清楚楚。',
       '最神奇的是站在它面前，它把整个院子还给你——树在动，云在动，它也跟着动。怪不得每次路过都忍不住多看两眼。',
       '真的非常漂亮，不是我说，是太阳说的✨',
     ],
     bodyEn: [
-      'Went out to the yard at noon and got flashed by a reflection. Took a second look: is it a mirror? 🪞',
+      'Went out to the yard at noon and got flashed by a reflection. Took a second look: is it a mirror?',
       'Up close it turned out to be our mirror edition outdoor kitchen. The polished stainless surface caught the palm, the roof and the blue sky — even the grill and the lights beside it.',
       'The best part is standing in front of it: it hands the whole yard back to you — the tree moves, the clouds move, and it moves with them. No wonder I can’t walk past without looking twice.',
       'It really is beautiful — don’t take my word for it, the sun says so ✨',
