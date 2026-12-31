@@ -4,7 +4,7 @@
  * ============================================================ */
 
 .cfg-crate-face {
-  fill: rgba(255, 255, 255, 0.03);
+  fill: rgba(0, 0, 0, 0.03);
 }
 
 .cfg-crate-line {
@@ -61,12 +61,13 @@
   top: 8px;
   left: 8px;
   padding: 4px 8px;
-  border: 1px solid rgba(217, 181, 126, 0.35);
-  background: rgba(10, 13, 18, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--r-xs);
+  background: rgba(255, 255, 255, 0.92);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: var(--brass);
+  color: var(--ink-2);
   pointer-events: none;
 }
 
@@ -79,7 +80,7 @@
   line-height: 1.4;
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: rgba(245, 242, 234, 0.45);
+  color: var(--muted);
   pointer-events: none;
 }
 
@@ -91,11 +92,12 @@
   position: absolute;
   transform: translate(-50%, -50%);
   padding: 2px 6px;
-  border: 1px solid rgba(217, 181, 126, 0.28);
-  background: rgba(10, 13, 18, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--r-xs);
+  background: rgba(255, 255, 255, 0.94);
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--brass);
+  color: var(--ink);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -109,25 +111,27 @@
 }
 
 .cfg-crate-views button {
-  padding: 5px 10px;
-  border: 1px solid rgba(220, 215, 201, 0.18);
+  padding: 5px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: var(--r-pill);
   background: transparent;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.1em;
-  color: rgba(245, 242, 234, 0.6);
+  color: var(--ink-2);
   cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
 
 .cfg-crate-views button:hover {
-  border-color: rgba(217, 181, 126, 0.45);
-  color: var(--brass);
+  border-color: rgba(0, 0, 0, 0.36);
+  color: var(--ink);
 }
 
 .cfg-crate-views button.is-on {
-  border-color: rgba(217, 181, 126, 0.6);
-  background: rgba(217, 181, 126, 0.08);
-  color: var(--brass);
+  border-color: #1d1d1f;
+  background: #1d1d1f;
+  color: #ffffff;
 }
 
 @media (max-width: 760px) {

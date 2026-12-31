@@ -81,7 +81,7 @@
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(226, 184, 125, 0.55) #0a0d12;
+  scrollbar-color: rgba(0, 0, 0, 0.28) transparent;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 96px;
 }
@@ -3758,13 +3758,13 @@ select:focus {
 }
 
 select option {
-  background: #0f131a;
-  color: #f8fafc;
+  background: #ffffff;
+  color: #1d1d1f;
 }
 
 select option:checked {
-  background: #1c222c;
-  color: var(--brass);
+  background: #f5f5f7;
+  color: #1d1d1f;
 }
 
 /* 这些模块自带 padding，补回箭头空间 */
@@ -3773,29 +3773,31 @@ select option:checked {
   padding-right: 38px;
 }
 
-/* 自定义滚动条：深色轨道 + 琥珀滑块 */
+/* 自定义滚动条：浅色页面下的中性灰滑块（页面与内部滚动区统一） */
 
 ::-webkit-scrollbar {
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0d12;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--brass), var(--brass));
+  background: rgba(0, 0, 0, 0.22);
   border-radius: var(--r-pill);
-  border: 3px solid #0a0d12;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brass);
+  background: rgba(0, 0, 0, 0.38);
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-corner {
-  background: #0a0d12;
+  background: transparent;
 }
 
 .cfg-wrap::-webkit-scrollbar,
@@ -4098,7 +4100,7 @@ html[data-lang="en"] .hero-photo .hero-copy h1 {
 .news-tag {
   display: inline-block;
   padding: 4px 9px;
-  border: 1px solid rgba(226, 184, 125, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: var(--r-pill);
   color: var(--brass);
   font-size: var(--fs-label);
@@ -4422,8 +4424,9 @@ html[data-lang="zh"] .hero-h1-sub {
   --muted: #6e6e73;
   --line: rgba(0, 0, 0, 0.09);
   --line-strong: rgba(0, 0, 0, 0.2);
-  --brass: #a87834;
-  --brass-light: #c9974f;
+  /* 浅色主题不再用金色点缀：强调色统一为中性墨黑 */
+  --brass: #1d1d1f;
+  --brass-light: #1d1d1f;
   --r-sm: 12px;
   --r-md: 20px;
   --r-lg: 28px;
@@ -5021,11 +5024,11 @@ body.nav-open .site-header,
 
 /* 咨询卡：浅灰底 + 白输入框 */
 .inq-eyebrow {
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .inq-eyebrow::before {
-  background: #8a5f26;
+  background: #1d1d1f;
 }
 
 .inq-card {
@@ -5082,15 +5085,15 @@ body.nav-open .site-header,
 }
 
 .inq-secondary {
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .inq-secondary:hover {
-  color: #6d4a1d;
+  color: #000000;
 }
 
 .inq-contact a:hover {
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 /* 内页顶栏（非 overlay）：浅底深字 + 深色 Logo */
@@ -5148,7 +5151,7 @@ body.nav-open .site-header,
 .step-no {
   font-size: 11px;
   letter-spacing: 0.18em;
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .note {
@@ -5179,7 +5182,7 @@ body.nav-open .site-header,
 }
 
 .faq-q .idx {
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .faq-a {
@@ -5246,7 +5249,7 @@ body.nav-open .site-header,
 }
 
 .guide-section-no span:first-child {
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .guide-section-title {
@@ -5336,7 +5339,7 @@ body.nav-open .site-header,
 .news-tag {
   border: 1px solid rgba(138, 95, 38, 0.24);
   background: rgba(138, 95, 38, 0.07);
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .news-dot {
@@ -5380,7 +5383,7 @@ body.nav-open .site-header,
   margin-bottom: 18px;
   font-size: 12px;
   letter-spacing: 0.18em;
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .page-title {
@@ -5452,7 +5455,7 @@ body.nav-open .site-header,
 .site-header.is-scrolled,
 body.nav-open .site-header,
 .site-header--overlay.is-scrolled {
-  --hdr-accent: #8a5f26;
+  --hdr-accent: #1d1d1f;
 }
 
 /* ============================================================
@@ -5677,7 +5680,7 @@ html[data-lang="zh"] .hero-h1-main {
   padding: 0 1px;
   border-radius: 3px;
   background: rgba(138, 95, 38, 0.16);
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .search-item-meta {
@@ -5693,7 +5696,7 @@ html[data-lang="zh"] .hero-h1-main {
 .search-item-cat {
   flex: none;
   font-weight: 500;
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 .search-item-path {
@@ -5781,4 +5784,32 @@ html[data-lang="zh"] .hero-h1-main {
 
 .footer-search-trigger:hover {
   color: var(--ink);
+}
+
+/* ============================================================
+   浅色极简补丁 10：去掉残留金色与深色控件
+   ============================================================ */
+
+/* 强调色统一为墨黑后，深色 hero 上的顶栏当前项 / 悬浮按钮需要反白 */
+.site-header--overlay {
+  --hdr-accent: rgba(255, 255, 255, 0.92);
+}
+
+.site-header--overlay.is-scrolled,
+.site-header.is-scrolled,
+body.nav-open .site-header {
+  --hdr-accent: var(--ink);
+}
+
+.wa-float {
+  border-color: #1d1d1f;
+  background: #1d1d1f;
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+
+.wa-float:hover {
+  border-color: #000000;
+  background: #000000;
+  color: #ffffff;
 }

@@ -17,9 +17,9 @@
 }
 
 .cfg-page .prod-subnav a.on {
-  background: var(--brass);
-  border-color: var(--brass);
-  color: #0a0d12;
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -107,7 +107,7 @@
 }
 
 .cfg-family.is-on {
-  background: rgba(226, 184, 125, 0.12);
+  background: rgba(0, 0, 0, 0.04);
   border-color: var(--brass);
   color: var(--ink);
 }
@@ -162,7 +162,7 @@
 }
 
 .cfg-model.is-on {
-  background: rgba(226, 184, 125, 0.1);
+  background: rgba(0, 0, 0, 0.04);
   border-color: var(--brass);
   color: var(--ink);
 }
@@ -197,7 +197,7 @@
 }
 
 .cfg-model.is-on .cfg-model-width em {
-  color: rgba(245, 242, 234, 0.6);
+  color: var(--muted);
 }
 
 .cfg-model-style {
@@ -206,7 +206,7 @@
 }
 
 .cfg-model.is-on .cfg-model-style {
-  color: rgba(245, 242, 234, 0.78);
+  color: var(--ink-2);
 }
 
 .cfg-model-dims {
@@ -218,7 +218,7 @@
 }
 
 .cfg-model.is-on .cfg-model-dims {
-  color: rgba(245, 242, 234, 0.55);
+  color: var(--muted);
 }
 
 .cfg-model-price {
@@ -350,31 +350,32 @@
 }
 
 .cfg-dim-roof {
-  stroke: var(--brass);
+  stroke: var(--ink-2);
   stroke-width: 1;
   stroke-dasharray: 5 4;
   fill: none;
 }
 
 .cfg-dim-ext {
-  stroke: var(--brass);
-  stroke-width: 0.6;
-  opacity: 0.5;
+  stroke: var(--ink-2);
+  stroke-width: 0.7;
+  opacity: 0.45;
 }
 
 .cfg-dim-line {
-  stroke: var(--brass);
-  stroke-width: 0.8;
+  stroke: var(--ink-2);
+  stroke-width: 0.9;
 }
 
 .cfg-dim-arrow {
-  fill: var(--brass);
+  fill: var(--ink-2);
 }
 
 .cfg-dim-text {
-  fill: var(--brass);
+  fill: var(--ink);
   font-family: var(--font-mono);
   font-size: 12.5px;
+  font-weight: 500;
 }
 
 .cfg-dim-text.is-sm {
@@ -471,9 +472,9 @@
 }
 
 .cfg-choice-btn.is-on {
-  background: var(--brass);
-  border-color: var(--brass);
-  color: #0a0d12;
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
 }
 
 .cfg-choice-btn b {
@@ -1141,7 +1142,7 @@ body.cfg-locked {
 }
 
 .cfg-family.is-on .cfg-family-tag {
-  color: #8a5f26;
+  color: #1d1d1f;
 }
 
 /* 尺寸示意 / 3D 舞台：浅底 */

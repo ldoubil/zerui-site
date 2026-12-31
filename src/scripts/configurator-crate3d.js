@@ -7,12 +7,12 @@
 import * as THREE from 'three';
 
 const COLORS = {
-  edge: 0xd8d2c4,
-  face: 0xffffff,
-  pallet: 0xb9b3a6,
-  strap: 0xc8a06a,
-  dim: 0xd9b57e,
-  ext: 0xb08a55
+  edge: 0x2c2e33,
+  face: 0x1d1d1f,
+  pallet: 0x86868b,
+  strap: 0x1d1d1f,
+  dim: 0x1d1d1f,
+  ext: 0x86868b
 };
 
 const VIEWS = {
