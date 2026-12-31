@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 export async function initLoading3D(ctx) {
@@ -22,6 +23,8 @@ export async function initLoading3D(ctx) {
   var data = JSON.parse(document.getElementById('load-data').textContent);
   var GAP = 0.04;
   var COLORS = { gen2: 0x5c6068, gen3: 0x7c8fa6, fold: 0x7e9488, simple: 0xa69a8e };
+  // 木箱配色：不同系列用略有差异的木色区分，不再是彩色方块
+  var WOOD_TINTS = { gen2: 0xfff6e6, gen3: 0xffffff, fold: 0xf2e2c8, simple: 0xfbf0de };
   var MAX_OUTSIDE_SHOWN = 8;
   var currentContainer = ctx.currentContainer;
     try {
@@ -30,7 +33,7 @@ export async function initLoading3D(ctx) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.0;
+      renderer.toneMappingExposure = 1.15;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.domElement.style.position = 'absolute';
@@ -56,7 +59,7 @@ export async function initLoading3D(ctx) {
       controls.maxPolarAngle = Math.PI * 0.49;
 
       // 环境光照：真实 HDRI 环境贴图（Poly Haven CC0）+ 平行光/补光/软阴影
-      scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe1e6, 0.35));
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xe6e4e0, 0.65));
       var dir = new THREE.DirectionalLight(0xffffff, 2.3);
       dir.position.set(8, 14, 6);
       dir.castShadow = true;
@@ -66,8 +69,9 @@ export async function initLoading3D(ctx) {
       dir.shadow.radius = 2;
       scene.add(dir);
       scene.add(dir.target);
-      var fill = new THREE.DirectionalLight(0xffffff, 0.45);
-      fill.position.set(-9, 6, -7);
+      var fill = new THREE.DirectionalLight(0xfff6e8, 1.35);
+      fill.position.set(3, 7, 14);
+      scene.add(fill.target);
       scene.add(fill);
 
       try {
@@ -78,7 +82,7 @@ export async function initLoading3D(ctx) {
         var pmrem = new THREE.PMREMGenerator(renderer);
         var envRT = pmrem.fromEquirectangular(envTex);
         scene.environment = envRT.texture;
-        scene.environmentIntensity = 0.75;
+        scene.environmentIntensity = 1.05;
         envTex.dispose();
         pmrem.dispose();
       } catch (envErr) {
@@ -86,7 +90,7 @@ export async function initLoading3D(ctx) {
           var pmrem2 = new THREE.PMREMGenerator(renderer);
           var envRT2 = pmrem2.fromScene(new RoomEnvironment(), 0.04);
           scene.environment = envRT2.texture;
-          scene.environmentIntensity = 0.8;
+          scene.environmentIntensity = 1.1;
           pmrem2.dispose();
         } catch (envErr2) {}
       }
@@ -165,20 +169,112 @@ export async function initLoading3D(ctx) {
       // 几何体与材质按尺寸/系列缓存复用，重建时只摘掉节点，不再销毁
       var geoCache = {};
       var matCache = {};
-      var outsideMatCache = {};
       var shellCache = {};
       var edgeMat = new THREE.LineBasicMaterial({ color: 0x1d1d1f, transparent: true, opacity: 0.35 });
+      var crateFrameMat = new THREE.MeshStandardMaterial({
+        map: plyDiff,
+        roughnessMap: plyArm,
+        color: 0xe8cfa6,
+        roughness: 0.84,
+        metalness: 0,
+        envMapIntensity: 0.7
+      });
+      var crateStrapMat = new THREE.MeshStandardMaterial({
+        color: 0x30343a,
+        metalness: 0.62,
+        roughness: 0.4,
+        envMapIntensity: 0.9
+      });
 
       function clearGroup(g) {
         while (g.children.length) g.children.pop();
       }
 
-      function cachedBox(w, h, d) {
+      // 木条框架：四角立柱 + 上下横档 + 中间竖档，合并成单个几何体降低 draw call
+      function buildFrameGeo(w, h, d) {
+        var tb = 0.028;
+        var post = 0.06;
+        var hx = w / 2;
+        var hy = h / 2;
+        var hz = d / 2;
+        var parts = [];
+        function part(sx, sy, sz, x, y, z) {
+          var g = new THREE.BoxGeometry(sx, sy, sz);
+          g.translate(x, y, z);
+          parts.push(g);
+        }
+        [
+          [1, 1],
+          [1, -1],
+          [-1, 1],
+          [-1, -1]
+        ].forEach(function (c) {
+          part(post, h, post, c[0] * (hx - post / 2), 0, c[1] * (hz - post / 2));
+        });
+        [hy - post / 2, -hy + post / 2].forEach(function (y) {
+          [1, -1].forEach(function (sz) {
+            part(w - post * 2 + 0.002, post, tb, 0, y, sz * (hz - tb / 2));
+          });
+          [1, -1].forEach(function (sx) {
+            part(tb, post, d - post * 2 + 0.002, sx * (hx - tb / 2), y, 0);
+          });
+        });
+        var innerH = h - post * 2;
+        if (w > 1.6) {
+          [-w / 4, w / 4].forEach(function (x) {
+            [1, -1].forEach(function (sz) {
+              part(0.05, innerH, tb, x, 0, sz * (hz - tb / 2));
+            });
+          });
+        } else if (w > 0.9) {
+          [1, -1].forEach(function (sz) {
+            part(0.05, innerH, tb, 0, 0, sz * (hz - tb / 2));
+          });
+        }
+        if (d > 0.65) {
+          [1, -1].forEach(function (sx) {
+            part(tb, innerH, 0.05, sx * (hx - tb / 2), 0, 0);
+          });
+        }
+        var merged = mergeGeometries(parts, false);
+        parts.forEach(function (g) {
+          g.dispose();
+        });
+        return merged;
+      }
+
+      // 钢带：两条环绕正面/背面的深色打包带
+      function buildStrapGeo(w, h, d) {
+        var st = 0.006;
+        var sw = 0.05;
+        var hy = h / 2;
+        var hz = d / 2;
+        var parts = [];
+        [-w * 0.26, w * 0.26].forEach(function (x) {
+          var top = new THREE.BoxGeometry(sw, st, d + 0.012);
+          top.translate(x, hy + st / 2, 0);
+          parts.push(top);
+          [1, -1].forEach(function (sz) {
+            var side = new THREE.BoxGeometry(sw, h + 0.006, st);
+            side.translate(x, 0, sz * (hz + st / 2));
+            parts.push(side);
+          });
+        });
+        var merged = mergeGeometries(parts, false);
+        parts.forEach(function (g) {
+          g.dispose();
+        });
+        return merged;
+      }
+
+      function crateGeo(w, h, d) {
         var key = w + '|' + h + '|' + d;
         if (!geoCache[key]) {
           var r = Math.min(0.012, Math.min(w, h, d) / 4);
           geoCache[key] = {
-            geo: new RoundedBoxGeometry(w, h, d, 2, r)
+            body: new RoundedBoxGeometry(w, h, d, 2, r),
+            frame: buildFrameGeo(w, h, d),
+            strap: buildStrapGeo(w, h, d)
           };
         }
         return geoCache[key];
@@ -187,18 +283,37 @@ export async function initLoading3D(ctx) {
       function unitMaterial(familyId, shade) {
         var key = familyId + '|' + shade;
         if (!matCache[key]) {
-          var color = new THREE.Color(COLORS[familyId] || 0x9aa3b2);
+          var color = new THREE.Color(WOOD_TINTS[familyId] || 0xd8bb8f);
           if (shade) color.multiplyScalar(0.88);
-          matCache[key] = new THREE.MeshPhysicalMaterial({
+          matCache[key] = new THREE.MeshStandardMaterial({
+            map: plyDiff,
+            roughnessMap: plyArm,
             color: color,
-            metalness: 0.35,
-            roughness: 0.42,
-            clearcoat: 0.3,
-            clearcoatRoughness: 0.4,
-            envMapIntensity: 1.1
+            metalness: 0,
+            roughness: 0.82,
+            envMapIntensity: 0.75
           });
         }
         return matCache[key];
+      }
+
+      // 单个木箱：胶合板箱体 + 木条框架 + 钢带；名称铭牌挂在箱体上
+      function makeCrate(w, h, d, familyId, shade) {
+        var geos = crateGeo(w, h, d);
+        var g = new THREE.Group();
+        var body = new THREE.Mesh(geos.body, unitMaterial(familyId, shade));
+        body.castShadow = true;
+        body.receiveShadow = true;
+        g.add(body);
+        var frame = new THREE.Mesh(geos.frame, crateFrameMat);
+        frame.castShadow = true;
+        frame.receiveShadow = true;
+        g.add(frame);
+        var strap = new THREE.Mesh(geos.strap, crateStrapMat);
+        strap.castShadow = true;
+        g.add(strap);
+        g.userData.body = body;
+        return g;
       }
 
       // 箱体顶面的型号铭牌贴图（每个型号缓存一张）
@@ -209,9 +324,9 @@ export async function initLoading3D(ctx) {
         c.width = 512;
         c.height = 128;
         var g = c.getContext('2d');
-        g.fillStyle = '#ffffff';
+        g.fillStyle = '#f9f5ec';
         g.fillRect(0, 0, 512, 128);
-        g.strokeStyle = 'rgba(0,0,0,0.35)';
+        g.strokeStyle = 'rgba(0,0,0,0.42)';
         g.lineWidth = 6;
         g.strokeRect(3, 3, 506, 122);
         g.fillStyle = '#1d1d1f';
@@ -367,6 +482,9 @@ export async function initLoading3D(ctx) {
         // 平行光跟随场景中心，阴影相机覆盖整个柜体与柜外箱
         dir.position.set(centerX + 8, 15, 8);
         dir.target.position.set(centerX, 0, 0);
+        fill.position.set(centerX + 3, 7, 14);
+        fill.target.position.set(centerX, 1, 0);
+        fill.target.updateMatrixWorld();
         dir.target.updateMatrixWorld();
         var sc = dir.shadow.camera;
         var halfX = spanX / 2 + 3;
@@ -535,22 +653,18 @@ export async function initLoading3D(ctx) {
         var now = performance.now();
 
         p.placed.forEach(function (pos, i) {
-          var geos = cachedBox(pos.w, pos.h, pos.d);
-          var mat = unitMaterial(pos.familyId, pos.y > pos.h + 0.01);
-          var mesh = new THREE.Mesh(geos.geo, mat);
-          mesh.position.set(pos.x - container.L / 2, pos.y, pos.z);
-          mesh.userData.targetY = pos.y;
-          mesh.userData.t0 = now + i * 18;
-          mesh.userData.startY = pos.y + 2.4;
-          mesh.position.y = mesh.userData.startY;
-          mesh.castShadow = true;
-          mesh.receiveShadow = true;
+          var crate = makeCrate(pos.w, pos.h, pos.d, pos.familyId, pos.y > pos.h + 0.01);
+          crate.position.set(pos.x - container.L / 2, pos.y, pos.z);
+          crate.userData.targetY = pos.y;
+          crate.userData.t0 = now + i * 18;
+          crate.userData.startY = pos.y + 2.4;
+          crate.position.y = crate.userData.startY;
           var model = modelById[pos.id];
           if (model) {
             var nm = isEn ? (model.labelEn || model.label) : model.label;
-            addNamePlate(mesh, pos.w, pos.d, pos.h, nm);
+            addNamePlate(crate.userData.body, pos.w, pos.d, pos.h, nm);
           }
-          units.add(mesh);
+          units.add(crate);
         });
 
         frame(spanX, container.W + 2, container.H, centerX, 0);
@@ -561,24 +675,11 @@ export async function initLoading3D(ctx) {
       }
 
       function addOutsideBox(m, x, y, z) {
-        var geo = cachedBox(m.w, m.h, m.d);
-        if (!outsideMatCache[m.familyId]) {
-          outsideMatCache[m.familyId] = new THREE.MeshPhysicalMaterial({
-            color: COLORS[m.familyId] || 0x9aa3b2,
-            metalness: 0.32,
-            roughness: 0.45,
-            clearcoat: 0.3,
-            clearcoatRoughness: 0.4,
-            envMapIntensity: 1.1
-          });
-        }
-        var mesh = new THREE.Mesh(geo.geo, outsideMatCache[m.familyId]);
-        mesh.position.set(x, y, z);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        var crate = makeCrate(m.w, m.h, m.d, m.familyId, false);
+        crate.position.set(x, y, z);
         var nm = isEn ? (m.labelEn || m.label) : m.label;
-        addNamePlate(mesh, m.w, m.d, m.h, nm);
-        outsideG.add(mesh);
+        addNamePlate(crate.userData.body, m.w, m.d, m.h, nm);
+        outsideG.add(crate);
       }
 
       ctx.setRebuild(build);
