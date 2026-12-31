@@ -1,14 +1,10 @@
 /* ============================================================
-   泽锐 zerui — WhatsApp 链接与移动端菜单
-   语言由页面 URL 决定（/ 中文，/en/ 英文），不再用 JS 切换正文。
+   泽锐 zerui — WhatsApp 链接、移动端菜单、报价弹窗
+   ClientRouter 切换页面会替换 DOM，所有元素监听都用全局委托
+   或 astro:page-load 重新绑定，避免导航后失效。
    ============================================================ */
 (function () {
   'use strict';
-
-  var html = document.documentElement;
-  var body = document.body;
-  var menuBtn = document.getElementById('menu-btn');
-  var nav = document.getElementById('primary-nav');
 
   var WA_NUMBER = '8617853993611';
 
@@ -51,9 +47,13 @@
     },
   };
 
+  function currentLang() {
+    return document.documentElement.dataset.lang === 'en' ? 'en' : 'zh';
+  }
+
   function waHref(key) {
     var entry = WA_TEXT[key] || WA_TEXT.general;
-    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(entry[lang]);
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(entry[currentLang()]);
   }
 
   function applyWhatsAppLinks() {
@@ -62,98 +62,105 @@
     });
   }
 
-  var lang = html.dataset.lang === 'en' ? 'en' : 'zh';
+  /* ---------------- 移动端菜单（全局委托，导航后仍有效） ---------------- */
 
-  applyWhatsAppLinks();
+  var MENU_LABEL = {
+    open: { zh: '打开菜单', en: 'Open menu' },
+    close: { zh: '关闭菜单', en: 'Close menu' },
+  };
 
-  /* 移动端菜单 */
-  if (menuBtn && nav) {
+  function setMenu(open, restoreFocus) {
+    var body = document.body;
+    var menuBtn = document.getElementById('menu-btn');
     var scrim = document.getElementById('nav-scrim');
-    var MENU_LABEL = {
-      open: { zh: '打开菜单', en: 'Open menu' },
-      close: { zh: '关闭菜单', en: 'Close menu' },
-    };
-
-    var setMenu = function (open, restoreFocus) {
-      body.classList.toggle('nav-open', open);
+    body.classList.toggle('nav-open', open);
+    if (menuBtn) {
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.setAttribute('aria-label', (open ? MENU_LABEL.close : MENU_LABEL.open)[lang]);
-      if (scrim) scrim.hidden = !open;
-      if (!open && restoreFocus) menuBtn.focus();
-    };
-
-    menuBtn.addEventListener('click', function () {
-      setMenu(!body.classList.contains('nav-open'));
-    });
-
-    if (scrim) {
-      scrim.addEventListener('click', function () {
-        setMenu(false, true);
-      });
+      menuBtn.setAttribute('aria-label', (open ? MENU_LABEL.close : MENU_LABEL.open)[currentLang()]);
     }
+    if (scrim) scrim.hidden = !open;
+    if (!open && restoreFocus && menuBtn) menuBtn.focus();
+  }
 
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (link.closest('.nav-foot')) return;
-        setMenu(false);
-      });
-    });
+  function closeMenu() {
+    if (document.body.classList.contains('nav-open')) setMenu(false);
+  }
 
-    document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape') return;
-      if (!body.classList.contains('nav-open')) return;
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+
+    if (target.closest('#menu-btn')) {
+      setMenu(!document.body.classList.contains('nav-open'));
+      return;
+    }
+    if (target.closest('#nav-scrim')) {
       setMenu(false, true);
-    });
+      return;
+    }
+    var navLink = target.closest('#primary-nav a');
+    if (navLink && !navLink.closest('.nav-foot')) {
+      closeMenu();
+    }
+  });
 
-    // 面板贴着实际页头高度，避免 760 断点下与页头重叠
-    var siteHeaderEl = document.getElementById('site-header');
-    var syncHeaderHeight = function () {
-      if (siteHeaderEl) {
-        html.style.setProperty('--hdr-h', siteHeaderEl.offsetHeight + 'px');
-      }
-    };
-    window.addEventListener('resize', syncHeaderHeight, { passive: true });
-    syncHeaderHeight();
-  }
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    if (!document.body.classList.contains('nav-open')) return;
+    setMenu(false, true);
+  });
 
-  /* 获取报价：先弹窗给联系方式，而不是直接跳转 */
-  var quoteDialog = document.getElementById('quote-dialog');
-  if (quoteDialog && typeof quoteDialog.showModal === 'function') {
-    var quoteClose = document.getElementById('quote-close');
+  /* ---------------- 获取报价弹窗（全局委托） ---------------- */
 
-    document.querySelectorAll('[data-wa="quote"]').forEach(function (el) {
-      el.addEventListener('click', function (event) {
-        event.preventDefault();
-        quoteDialog.showModal();
-        body.classList.add('quote-open');
-      });
-    });
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
 
-    if (quoteClose) {
-      quoteClose.addEventListener('click', function () {
-        quoteDialog.close();
-      });
+    var trigger = target.closest('[data-wa="quote"]');
+    if (trigger && !trigger.closest('#quote-dialog')) {
+      var dialog = document.getElementById('quote-dialog');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      if (!dialog.open) dialog.showModal();
+      document.body.classList.add('quote-open');
+      return;
     }
 
-    quoteDialog.addEventListener('click', function (event) {
-      if (event.target === quoteDialog) quoteDialog.close();
-    });
+    if (target.closest('#quote-close')) {
+      var d = document.getElementById('quote-dialog');
+      if (d && d.open) d.close();
+      return;
+    }
 
-    quoteDialog.addEventListener('close', function () {
-      body.classList.remove('quote-open');
-    });
+    var backdrop = document.getElementById('quote-dialog');
+    if (backdrop && event.target === backdrop) backdrop.close();
+  });
+
+  function bindQuoteDialog() {
+    var dialog = document.getElementById('quote-dialog');
+    if (!dialog) {
+      document.body.classList.remove('quote-open');
+      return;
+    }
+    if (dialog.dataset.bound !== '1') {
+      dialog.dataset.bound = '1';
+      dialog.addEventListener('close', function () {
+        document.body.classList.remove('quote-open');
+      });
+    }
+    if (!dialog.open) document.body.classList.remove('quote-open');
   }
 
-  /* 悬浮导航：一开始滚动就切到实底（白底深字），避免白字压在照片亮部上看不清。
-     View Transitions 切换页面后顶栏会被替换，这里每次都重新取节点。 */
+  /* ---------------- 悬浮导航：滚动即切实底 ---------------- */
+
   var headerTicking = false;
 
-  var updateHeader = function () {
+  function updateHeader() {
     headerTicking = false;
     var header = document.getElementById('site-header');
     if (!header) return;
     header.classList.toggle('is-scrolled', window.scrollY > 8);
-  };
+  }
 
   window.addEventListener(
     'scroll',
@@ -164,12 +171,26 @@
     },
     { passive: true }
   );
-  window.addEventListener('resize', updateHeader);
-  document.addEventListener('astro:page-load', updateHeader);
-  updateHeader();
-  /* 悬浮 WhatsApp：进入咨询卡或页脚时让位，避免遮挡 */
-  var waFloat = document.querySelector('.wa-float');
-  if (waFloat && 'IntersectionObserver' in window) {
+
+  function syncHeaderHeight() {
+    var header = document.getElementById('site-header');
+    if (header) {
+      document.documentElement.style.setProperty('--hdr-h', header.offsetHeight + 'px');
+    }
+  }
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
+
+  /* ---------------- 悬浮 WhatsApp：让位咨询卡与页脚 ---------------- */
+
+  var floatObservers = [];
+
+  function bindFloat() {
+    floatObservers.forEach(function (io) {
+      io.disconnect();
+    });
+    floatObservers = [];
+    var waFloat = document.querySelector('.wa-float');
+    if (!waFloat || !('IntersectionObserver' in window)) return;
     var blocked = { inq: false, footer: false };
     var syncFloat = function () {
       waFloat.classList.toggle('is-hidden', blocked.inq || blocked.footer);
@@ -180,10 +201,40 @@
     ].forEach(function (pair) {
       var el = document.querySelector(pair[1]);
       if (!el) return;
-      new IntersectionObserver(function (entries) {
+      var io = new IntersectionObserver(function (entries) {
         blocked[pair[0]] = entries[0].isIntersecting;
         syncFloat();
-      }).observe(el);
+      });
+      io.observe(el);
+      floatObservers.push(io);
     });
+  }
+
+  /* ---------------- 每次页面加载 / View Transitions 切换后重新初始化 ---------------- */
+
+  function onPageLoad() {
+    document.body.classList.remove('quote-open', 'cfg-locked');
+    applyWhatsAppLinks();
+    bindQuoteDialog();
+    bindFloat();
+    syncHeaderHeight();
+    updateHeader();
+  }
+
+  // 开发环境下语言切换只改 data-lang（不跳转），同步更新 WhatsApp 文案
+  if ('MutationObserver' in window) {
+    new MutationObserver(function () {
+      applyWhatsAppLinks();
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-lang'],
+    });
+  }
+
+  document.addEventListener('astro:page-load', onPageLoad);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onPageLoad);
+  } else {
+    onPageLoad();
   }
 })();

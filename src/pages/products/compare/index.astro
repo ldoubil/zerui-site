@@ -160,7 +160,7 @@ const compareData = rangeModels.map((m) => ({
 
 <script type="application/json" id="compare-data" set:html={JSON.stringify(compareData)}></script>
 
-<script is:inline>
+<script is:inline data-astro-rerun>
   (function () {
     var models = JSON.parse(document.getElementById('compare-data').textContent);
     var selA = document.getElementById('cmpA');

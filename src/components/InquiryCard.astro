@@ -147,75 +147,68 @@ const ENDPOINT = 'https://forms.zeruioutdoor.com/api/inquiry';
 </section>
 
 <script>
-  (function () {
-    const form = document.querySelector('.inq-form');
-    if (!form) return;
+  const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-zA-Z]{2,}$/;
+
+  const TEXT = {
+    zh: {
+      sending: '正在提交…',
+      success: '已收到你的询盘，我们会在工作时间用邮件回复。',
+      network: '网络异常，没能提交。请稍后重试，或直接通过 WhatsApp 联系我们。',
+      invalid_name: '请填写姓名。',
+      invalid_email: '邮箱格式不正确。',
+      invalid_country: '请填写国家或地区。',
+      invalid_message: '请描述需求（至少 10 个字）。',
+      invalid_whatsapp: 'WhatsApp 号码过长。',
+      rate_limited: '提交过于频繁，请稍后再试。',
+      send_failed: '邮件发送失败，请稍后重试，或直接用 WhatsApp 联系我们。',
+      not_configured: '表单服务暂不可用，请直接用 WhatsApp 或邮件联系我们。',
+      default: '提交失败，请稍后重试，或直接通过 WhatsApp 联系我们。',
+    },
+    en: {
+      sending: 'Sending…',
+      success: 'Your enquiry has arrived. We will reply by email during working hours.',
+      network: 'Network error — the enquiry was not sent. Please retry, or reach us on WhatsApp.',
+      invalid_name: 'Please enter a name.',
+      invalid_email: 'That email address looks invalid.',
+      invalid_country: 'Please tell us your country or region.',
+      invalid_message: 'Please describe your requirement (at least 10 characters).',
+      invalid_whatsapp: 'The WhatsApp number is too long.',
+      rate_limited: 'Too many submissions. Please try again later.',
+      send_failed: 'We could not send your message. Please retry, or reach us on WhatsApp.',
+      not_configured: 'The form service is not available right now. Please use WhatsApp or email.',
+      default: 'Submission failed. Please try again, or reach us on WhatsApp.',
+    },
+  };
+
+  function lang() {
+    return document.documentElement.dataset.lang === 'en' ? 'en' : 'zh';
+  }
+
+  function t(key) {
+    const table = TEXT[lang()];
+    return table[key] || table.default;
+  }
+
+  function applyPlaceholders() {
+    document.querySelectorAll('.inq-form [data-ph-zh]').forEach(function (el) {
+      el.setAttribute('placeholder', lang() === 'en' ? el.dataset.phEn : el.dataset.phZh);
+    });
+  }
+
+  function initInquiryForm(form) {
+    if (!form || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
 
     const statusEl = form.querySelector('.inq-status');
     const submit = form.querySelector('.inq-submit');
     const startedAt = Date.now();
     let sending = false;
 
-    const TEXT = {
-      zh: {
-        sending: '正在提交…',
-        success: '已收到你的询盘，我们会在工作时间用邮件回复。',
-        network: '网络异常，没能提交。请稍后重试，或直接通过 WhatsApp 联系我们。',
-        invalid_name: '请填写姓名。',
-        invalid_email: '邮箱格式不正确。',
-        invalid_country: '请填写国家或地区。',
-        invalid_message: '请描述需求（至少 10 个字）。',
-        invalid_whatsapp: 'WhatsApp 号码过长。',
-        rate_limited: '提交过于频繁，请稍后再试。',
-        send_failed: '邮件发送失败，请稍后重试，或直接用 WhatsApp 联系我们。',
-        not_configured: '表单服务暂不可用，请直接用 WhatsApp 或邮件联系我们。',
-        default: '提交失败，请稍后重试，或直接通过 WhatsApp 联系我们。',
-      },
-      en: {
-        sending: 'Sending…',
-        success: 'Your enquiry has arrived. We will reply by email during working hours.',
-        network: 'Network error — the enquiry was not sent. Please retry, or reach us on WhatsApp.',
-        invalid_name: 'Please enter a name.',
-        invalid_email: 'That email address looks invalid.',
-        invalid_country: 'Please tell us your country or region.',
-        invalid_message: 'Please describe your requirement (at least 10 characters).',
-        invalid_whatsapp: 'The WhatsApp number is too long.',
-        rate_limited: 'Too many submissions. Please try again later.',
-        send_failed: 'We could not send your message. Please retry, or reach us on WhatsApp.',
-        not_configured: 'The form service is not available right now. Please use WhatsApp or email.',
-        default: 'Submission failed. Please try again, or reach us on WhatsApp.',
-      },
-    };
-
-    const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-zA-Z]{2,}$/;
-
-    function lang() {
-      return document.documentElement.dataset.lang === 'en' ? 'en' : 'zh';
-    }
-
-    function t(key) {
-      const table = TEXT[lang()];
-      return table[key] || table.default;
-    }
-
-    function applyPlaceholders() {
-      form.querySelectorAll('[data-ph-zh]').forEach(function (el) {
-        el.setAttribute('placeholder', lang() === 'en' ? el.dataset.phEn : el.dataset.phZh);
-      });
-    }
-
     function showStatus(state, message) {
+      if (!statusEl) return;
       statusEl.hidden = false;
       statusEl.dataset.state = state;
       statusEl.textContent = message;
-    }
-
-    applyPlaceholders();
-    if ('MutationObserver' in window) {
-      new MutationObserver(applyPlaceholders).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-lang'],
-      });
     }
 
     form.addEventListener('submit', async function (event) {
@@ -252,8 +245,10 @@ const ENDPOINT = 'https://forms.zeruioutdoor.com/api/inquiry';
       }
 
       sending = true;
-      submit.disabled = true;
-      submit.setAttribute('aria-busy', 'true');
+      if (submit) {
+        submit.disabled = true;
+        submit.setAttribute('aria-busy', 'true');
+      }
       showStatus('sending', t('sending'));
 
       try {
@@ -284,9 +279,33 @@ const ENDPOINT = 'https://forms.zeruioutdoor.com/api/inquiry';
         showStatus('error', t('network'));
       } finally {
         sending = false;
-        submit.disabled = false;
-        submit.removeAttribute('aria-busy');
+        if (submit) {
+          submit.disabled = false;
+          submit.removeAttribute('aria-busy');
+        }
       }
     });
-  })();
+  }
+
+  function initInquiryForms() {
+    document.querySelectorAll('.inq-form').forEach(initInquiryForm);
+    applyPlaceholders();
+  }
+
+  // 语言切换（data-lang 变化）时更新占位符
+  if ('MutationObserver' in window && !window.__inqLangObserver) {
+    window.__inqLangObserver = new MutationObserver(applyPlaceholders);
+    window.__inqLangObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-lang'],
+    });
+  }
+
+  // View Transitions 切换页面后重新绑定新表单
+  document.addEventListener('astro:page-load', initInquiryForms);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initInquiryForms);
+  } else {
+    initInquiryForms();
+  }
 </script>

@@ -8,7 +8,13 @@ import { CFG_I18N as I18N } from '../data/configurator-i18n';
 import { cartonSize, mountCrateViewer } from './crate-viewer.js';
 import { formatCNY, formatUSD } from '../lib/price';
 
-(function () {
+function initConfigurator() {
+  // ClientRouter 切换页面后会重新进入，同一页面实例只初始化一次
+  const cfgRoot = document.getElementById('cfgFamilies');
+  if (!cfgRoot || cfgRoot.dataset.ready === '1') return;
+  cfgRoot.dataset.ready = '1';
+  document.body.classList.remove('cfg-locked');
+
   const $ = (id) => document.getElementById(id);
   // 2D 正视/侧视线稿开关：true 时恢复显示，false 时只保留装箱 3D 与详细尺寸表。
   const SHOW_2D_DIMENSIONS = false;
@@ -1012,7 +1018,8 @@ import { formatCNY, formatUSD } from '../lib/price';
     if (e.target === el.modal) closeModal();
   });
   el.download.addEventListener('click', downloadSheet);
-  document.addEventListener('keydown', (e) => {
+  if (window.__cfgKeyHandler) document.removeEventListener('keydown', window.__cfgKeyHandler);
+  window.__cfgKeyHandler = (e) => {
     if (el.modal.hidden) return;
     if (e.key === 'Escape') {
       closeModal();
@@ -1032,7 +1039,8 @@ import { formatCNY, formatUSD } from '../lib/price';
       e.preventDefault();
       first.focus();
     }
-  });
+  };
+  document.addEventListener('keydown', window.__cfgKeyHandler);
 
   function syncLabels() {
     if (el.sheetImg) el.sheetImg.alt = L(ui.sheetTitle);
@@ -1054,4 +1062,12 @@ import { formatCNY, formatUSD } from '../lib/price';
   syncLabels();
   renderAll();
   initCrate3D();
-})();
+}
+
+// View Transitions 切换页面后重新初始化
+document.addEventListener('astro:page-load', initConfigurator);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initConfigurator);
+} else {
+  initConfigurator();
+}

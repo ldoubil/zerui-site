@@ -228,11 +228,14 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
 <script>
   import { cartonSize, mountCrateViewer } from '../../../scripts/crate-viewer.js';
 
-  const models = JSON.parse(document.getElementById('crate-data').textContent);
-  const sel = document.getElementById('crateModel');
-  const root = document.querySelector('.load-crate-main');
+  function initCrateSection() {
+    const root = document.querySelector('.load-crate-main');
+    const sel = document.getElementById('crateModel');
+    const dataEl = document.getElementById('crate-data');
+    if (!root || !sel || !dataEl || root.dataset.ready === '1') return;
+    root.dataset.ready = '1';
 
-  if (sel && root) {
+    const models = JSON.parse(dataEl.textContent);
     const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
     const labels = isEn
       ? { l: 'Crate length', w: 'Crate width', h: 'Crate height', gross: 'Gross weight', title: 'Packing' }
@@ -259,4 +262,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       if (section) section.update();
     });
   }
+
+  initCrateSection();
+  document.addEventListener('astro:page-load', initCrateSection);
 </script>

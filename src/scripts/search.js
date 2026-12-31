@@ -74,6 +74,7 @@
   };
 
   var state = null;
+  var resizeHandler = null;
   var cache = {};
 
   function getLang() {
@@ -419,9 +420,11 @@
       runQuery(s, q);
     });
 
-    window.addEventListener('resize', function () {
+    if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+    resizeHandler = function () {
       if (state === s && s.isOpen) placePanel(s);
-    });
+    };
+    window.addEventListener('resize', resizeHandler);
 
     state = s;
   }
