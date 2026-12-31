@@ -35,6 +35,14 @@ export interface NewsPost {
   videoAltEn?: string;
   /** 视频时长（ISO 8601，如 PT5S），用于 VideoObject.duration */
   videoDuration?: string;
+  /** 可选多段视频：文章顶部以竖屏卡片组展示 */
+  videos?: {
+    src: string;
+    poster?: string;
+    altZh: string;
+    altEn: string;
+    duration?: string;
+  }[];
   /** 文末图集（可选）：正文之后、「相关页面」之前展示 */
   gallery?: { src: string; altZh: string; altEn: string }[];
   /** 文末「相关页面」内链：产品页会反向链回引用它的动态 */
@@ -42,6 +50,68 @@ export interface NewsPost {
 }
 
 export const newsPosts: NewsPost[] = [
+  {
+    slug: 'yard-noon-skewers',
+    date: '2026-12-18',
+    tagZh: '工厂日常',
+    tagEn: 'Factory life',
+    titleZh: '谁懂啊！中午在院子里烤串晒太阳也太治愈了吧🌞',
+    titleEn: 'We grilled skewers in the yard at noon and it was the best kind of break 🌞',
+    metaTitleZh: '中午在院子里烤串晒太阳也太治愈了吧｜户外厨房工厂日常｜ZERUI 泽锐',
+    metaTitleEn: 'Skewers in the Yard at Noon: A Factory Afternoon | ZERUI News',
+    metaDescZh:
+      '中午太阳一出来就坐不住了：桌子搬到院子，切盘草莓、烤点肉串，狗子在脚边转来转去。记录 ZERUI 临沂工厂里一个松弛的午后。',
+    metaDescEn:
+      'The sun came out at noon and nobody could stay inside: table out in the yard, strawberries cut, skewers on, the dog circling our feet. A slow afternoon at the ZERUI factory.',
+    summaryZh:
+      '中午太阳一出来就坐不住了！桌子搬到院子，切盘草莓、烤点肉串，狗子在脚边转来转去，谁懂这种松弛感啊～',
+    summaryEn:
+      'The sun came out at noon and nobody could stay inside. Table out in the yard, strawberries cut, skewers on, the dog circling our feet — that easy afternoon feeling.',
+    bodyZh: [
+      '谁懂啊！中午太阳一出来，屋里根本待不住，直接把桌子搬到院子里，今日份小确幸安排上了～',
+      '先切一盘草莓🍓 红彤彤摆上桌，氛围感一下就来了；肉串是早上就穿好的，油纸上倒点蘸料，看着就很有食欲。',
+      '炉子一点，油滴下去滋滋响，这个声音也太解压了吧！有人翻串，有人先偷吃一串，院里的狗子在脚边转来转去，赶都赶不走，可爱到犯规🐶',
+      '晒着太阳吃串，风也是暖暖的，大家也没聊什么正事，就随便唠唠嗑，时间好像都慢下来了。',
+      '吃完把东西收了收，桌椅还留在院子里，太阳也还在。普通的一个中午，但真的会被这种小日子治愈到✨',
+    ],
+    bodyEn: [
+      'Nobody warned me how good it feels when the sun comes out at noon and you just can’t stay indoors — table straight out into the yard, tiny joy of the day sorted.',
+      'Strawberries first 🍓 a plate of red on the table sets the whole mood; the skewers were threaded in the morning, seasoning poured onto paper, and it already looked like a good lunch.',
+      'Once the grill was lit the fat dripped and sizzled — honestly the most satisfying sound. Someone turned the skewers, someone else sneaked one early, and the yard dog wove around our feet and refused to leave 🐶',
+      'We ate in the warm sun, the wind was mild, nobody talked about anything serious, just small talk while the afternoon slowed down.',
+      'We tidied a little and left the table and chairs out there, sun still shining. Just an ordinary midday, but the kind that quietly fixes your mood ✨',
+    ],
+    image: '/videos/poster-yard-noon-hero.webp',
+    imageAltZh: '院子里的木桌上放着切好的草莓和肉串，一人站在桌边切水果，狗在旁边',
+    imageAltEn: 'A wooden table in the yard with cut strawberries and skewers while someone slices fruit and the dog stands nearby',
+    videos: [
+      {
+        src: '/videos/yard-noon-fruit.mp4',
+        poster: '/videos/poster-yard-noon-fruit.webp',
+        altZh: '一人在院子里的木桌旁切草莓，桌上摆着水果和肉串，狗在脚边转',
+        altEn: 'Someone cutting strawberries at a wooden table in the yard, fruit and skewers laid out, the dog circling at their feet',
+        duration: 'PT3S',
+      },
+      {
+        src: '/videos/yard-noon-grill.mp4',
+        poster: '/videos/poster-yard-noon-grill.webp',
+        altZh: '炉子上烤着肉串，有人伸手翻面，旁边放着蘸料和垫了油纸的盘子',
+        altEn: 'Skewers cooking on the grill while someone turns them, seasoning and a paper-lined plate beside it',
+        duration: 'PT4S',
+      },
+      {
+        src: '/videos/yard-noon-yard.mp4',
+        poster: '/videos/poster-yard-noon-yard.webp',
+        altZh: '院子里摆着木桌和椅子，旁边是开着顶棚的户外厨房，狗走过碎石边',
+        altEn: 'The yard with the wooden table and chairs beside the open-canopy outdoor kitchen as the dog walks past the gravel',
+        duration: 'PT3S',
+      },
+    ],
+    related: [
+      { href: '/about/#factory', zh: '工厂与工艺', en: 'Factory & process' },
+      { href: '/products/', zh: '户外厨房产品', en: 'Outdoor kitchens' },
+    ],
+  },
   {
     slug: 'winter-packing-and-frost',
     date: '2026-12-14',

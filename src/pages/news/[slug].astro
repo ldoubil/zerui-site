@@ -64,6 +64,20 @@ const schema = localized((lang) => [
         }),
       ]
     : []),
+  ...((post.videos || []).map((clip, index) =>
+    videoObject(lang, {
+      path: `/news/${post.slug}/`,
+      id: `video-${index + 1}`,
+      name: { zh: clip.altZh || post.titleZh, en: clip.altEn || post.titleEn },
+      description: { zh: post.summaryZh, en: post.summaryEn },
+      contentUrl: clip.src,
+      thumbnailUrl: clip.poster || post.image || '',
+      uploadDate: `${post.date}T00:00:00+08:00`,
+      duration: clip.duration,
+      width: 720,
+      height: 1280,
+    })
+  )),
   breadcrumb(lang, [
     { name: { zh: '首页', en: 'Home' }, path: '/' },
     { name: { zh: '公司动态', en: 'News' }, path: '/news/' },
@@ -167,6 +181,25 @@ const schema = localized((lang) => [
                   <figcaption data-en={post.videoAltEn}>{post.videoAltZh}</figcaption>
                 )}
               </figure>
+            )
+          }
+
+          {
+            post.videos && post.videos.length > 0 && (
+              <div class={`article-videos${post.videos.length === 1 ? ' article-videos--single' : ''}`}>
+                {post.videos.map((clip) => (
+                  <figure class="article-video">
+                    <video
+                      src={clip.src}
+                      poster={clip.poster}
+                      controls
+                      preload="metadata"
+                      playsinline
+                    ></video>
+                    {clip.altZh && <figcaption data-en={clip.altEn}>{clip.altZh}</figcaption>}
+                  </figure>
+                ))}
+              </div>
             )
           }
 
@@ -892,6 +925,28 @@ const schema = localized((lang) => [
     color: #1d1d1f;
   }
 
+  .article-videos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 780px;
+    margin: 0 auto 32px;
+  }
+
+  .article-videos .article-video {
+    max-width: none;
+    margin: 0;
+  }
+
+  .article-videos .article-video figcaption {
+    text-align: left;
+  }
+
+  .article-videos--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 400px;
+  }
+
   @media (max-width: 760px) {
     .article-title {
       font-size: 32px;
@@ -900,6 +955,23 @@ const schema = localized((lang) => [
     .article-body p,
     .article-body p:first-child {
       font-size: 16px;
+    }
+
+    .article-videos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .article-videos .article-video figcaption {
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .article-videos {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 320px;
     }
   }
 </style>
