@@ -44,6 +44,7 @@ export function organization(lang: Lang): Node {
     '@id': ORGANIZATION_ID,
     name: 'ZERUI Outdoor Kitchens',
     legalName: '临沂弘艺金属制品有限公司',
+    taxID: '91371300MA3PX35F8C',
     alternateName: ['ZERUI', '泽锐 zerui', '泽锐 ZERUI', '泽锐户外厨房', '临沂弘艺金属制品有限公司'],
     url: `${ORIGIN}/`,
     brand: [
