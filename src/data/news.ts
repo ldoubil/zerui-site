@@ -51,6 +51,59 @@ export interface NewsPost {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: 'snow-in-the-yard',
+    date: '2026-12-30',
+    tagZh: '工厂日常',
+    tagEn: 'Factory life',
+    titleZh: '一觉醒来院子下雪了，两台户外厨房站在雪里❄️',
+    titleEn: 'Woke up to snow in the yard — two outdoor kitchens standing in it ❄️',
+    metaTitleZh: '下雪了！院子里的两台户外厨房站在雪里❄️｜ZERUI 泽锐',
+    metaTitleEn: 'Snow in the Yard: Two Outdoor Kitchens Standing in the Snow | ZERUI News',
+    metaDescZh:
+      '早上到厂里，院子一夜之间白了：地面、花坛、棕榈树全盖着雪，两台户外厨房就站在雪里，雪花还在往下落。',
+    metaDescEn:
+      'Arrived at the factory to a yard turned white overnight: paving, planters and palm all under snow, two outdoor kitchens standing in it.',
+    summaryZh:
+      '早上到厂里，院子一夜之间白了：地面、花坛、棕榈树全盖着雪，两台户外厨房就站在雪里，雪花还在往下落。',
+    summaryEn:
+      'Arrived at the factory to a yard turned white overnight: paving, planters and palm all under snow, two outdoor kitchens standing in it.',
+    bodyZh: [
+      '一觉醒来，院子下雪了❄️ 地面、花坛、棕榈树，全盖上了一层白。',
+      '两台户外厨房就站在雪里，一台黑的，一台灰蓝的，顶棚上落了一层，台面上也是。雪花还在往下飘，落在镜头前，落在烤炉边上。',
+      '院子中间那只小长颈鹿还站在那儿，头顶也戴了一撮雪，莫名可爱。',
+      '平时看惯了晴天和雨天的院子，下雪这天还是忍不住多拍了几段——雪落在不锈钢上，一点不违和❄️',
+    ],
+    bodyEn: [
+      'Woke up to snow in the yard ❄️ The paving, the planters, the palm — everything under a layer of white.',
+      'Two outdoor kitchens stood in it, one black, one grey-blue, snow settling on the canopies and on the worktops. Flakes kept falling past the lens and past the grill.',
+      'The little giraffe figure in the middle of the yard was still standing there too, a tuft of snow on its head — somehow very cute.',
+      'We’re used to the yard in sun and rain, but on a snow day I couldn’t stop filming — snow on stainless steel looks just right ❄️',
+    ],
+    image: '/videos/poster-yard-snow-hero.webp',
+    imageAltZh: '雪中的黑色户外厨房，顶棚下是烤炉、台面与小冰箱，雪花飘落',
+    imageAltEn: 'The black outdoor kitchen in falling snow, with grill, worktop and fridge under the canopy',
+    videos: [
+      {
+        src: '/videos/yard-snow-1.mp4',
+        poster: '/videos/poster-yard-snow-1.webp',
+        altZh: '下雪的院子全景：两台户外厨房分列两侧，中间棕榈树和小长颈鹿都落满了雪，雪花不停飘落',
+        altEn: 'Snowy yard: two outdoor kitchens on either side, the palm and the little giraffe figure covered in snow as flakes keep falling',
+        duration: 'PT5S',
+      },
+      {
+        src: '/videos/yard-snow-2.mp4',
+        poster: '/videos/poster-yard-snow-2.webp',
+        altZh: '镜头靠近黑色户外厨房，顶棚下烤炉、水槽与小冰箱清晰可见，雪花在镜头前飘落',
+        altEn: 'Close on the black outdoor kitchen in falling snow, grill, sink and glass-door fridge under the canopy',
+        duration: 'PT3S',
+      },
+    ],
+    related: [
+      { href: '/news/winter-packing-and-frost/', zh: '院子结冰那天，车间里在装箱', en: 'The day the yard froze over' },
+      { href: '/products/', zh: '户外厨房产品', en: 'Outdoor kitchens' },
+    ],
+  },
+  {
     slug: 'rainy-yard-walk',
     date: '2026-12-27',
     tagZh: '工厂日常',
