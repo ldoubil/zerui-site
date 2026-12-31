@@ -535,6 +535,7 @@ export async function initLoading3D() {
       stage.appendChild(tagLayer);
       var unitTags = [];
       var tagTmp = new THREE.Vector3();
+      var colSideState = null;
 
       function hideTag(t) {
         t.el.style.display = 'none';
@@ -651,7 +652,9 @@ export async function initLoading3D() {
           }
         });
         dimPlaced.forEach(function (r) { placed.push(r); });
-        groups.slice().sort(function (a, b) { return a.ay - b.ay; }).forEach(function (g) {
+        // 名称标签统一排成一列放在屏幕一侧，再逐个拉线到箱体顶部锚点
+        var ordered = groups.slice().sort(function (a, b) { return a.ay - b.ay; });
+        ordered.forEach(function (g) {
           var t = g.rep;
           var label = g.text + (g.count > 1 ? ' ×' + g.count : '');
           if (t.shownText !== label) {
@@ -665,45 +668,61 @@ export async function initLoading3D() {
             t.w = t.el.offsetWidth;
             t.h = t.el.offsetHeight;
           }
-          var w = t.w;
-          var h = t.h;
-          var cx = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, g.ax));
-          var baseY = Math.max(h / 2 + 6, Math.min(H - h / 2 - 6, g.ay - h / 2 - 8));
-          var stepY = h + 6;
-          var cands = [0];
-          for (var k = 1; k <= 12; k++) {
-            cands.push(-k * stepY);
-            cands.push(k * stepY);
+        });
+        if (ordered.length) {
+          // 按集装箱投影包围盒左右两侧的空白宽度决定标签列放哪边（带滞回，避免抖动）
+          var curC = currentContainer();
+          var minSX = Infinity;
+          var maxSX = -Infinity;
+          [-1, 1].forEach(function (sx) {
+            [-1, 1].forEach(function (sz) {
+              [0, curC.H].forEach(function (yy) {
+                tagTmp.set(sx * curC.L / 2, yy, sz * curC.W / 2).project(camera);
+                if (tagTmp.z < 1 && tagTmp.z > -1) {
+                  var px = (tagTmp.x * 0.5 + 0.5) * W;
+                  if (px < minSX) minSX = px;
+                  if (px > maxSX) maxSX = px;
+                }
+              });
+            });
+          });
+          var marginL = isFinite(minSX) ? Math.max(0, minSX) : 0;
+          var marginR = isFinite(maxSX) ? Math.max(0, W - maxSX) : 0;
+          if (!colSideState) colSideState = marginL >= marginR ? 'left' : 'right';
+          else if (colSideState === 'left' && marginR > marginL + 40) colSideState = 'right';
+          else if (colSideState === 'right' && marginL > marginR + 40) colSideState = 'left';
+          var colSide = colSideState;
+          var pad = 14;
+          var gap = 6;
+          var sumH = 0;
+          ordered.forEach(function (g) { sumH += g.rep.h; });
+          var total = sumH + gap * (ordered.length - 1);
+          if (total > H - 2 * pad && ordered.length > 1) {
+            gap = Math.max(1, (H - 2 * pad - sumH) / (ordered.length - 1));
+            total = sumH + gap * (ordered.length - 1);
           }
-          var chosen = null;
-          for (var ci = 0; ci < cands.length && !chosen; ci++) {
-            var yy = Math.max(h / 2 + 6, Math.min(H - h / 2 - 6, baseY + cands[ci]));
-            var rect = { x0: cx - w / 2 - 3, x1: cx + w / 2 + 3, y0: yy - h / 2 - 2, y1: yy + h / 2 + 2 };
-            var hit = false;
-            for (var pi = 0; pi < placed.length; pi++) {
-              var r = placed[pi];
-              if (rect.x0 < r.x1 && rect.x1 > r.x0 && rect.y0 < r.y1 && rect.y1 > r.y0) {
-                hit = true;
-                break;
-              }
-            }
-            if (!hit) chosen = { x: cx, y: yy, rect: rect };
-          }
-          if (!chosen) {
-            chosen = {
-              x: cx,
-              y: baseY,
-              rect: { x0: cx - w / 2 - 3, x1: cx + w / 2 + 3, y0: baseY - h / 2 - 2, y1: baseY + h / 2 + 2 }
-            };
-          }
-          placed.push(chosen.rect);
-          t.el.style.left = chosen.x + 'px';
-          t.el.style.top = chosen.y + 'px';
-          t.anchor.style.left = g.ax + 'px';
-          t.anchor.style.top = g.ay + 'px';
+          var meanY = 0;
+          ordered.forEach(function (g) { meanY += g.ay; });
+          meanY /= ordered.length;
+          var cursor = Math.max(pad, Math.min(H - pad - total, meanY - total / 2));
+          ordered.forEach(function (g) {
+            var t = g.rep;
+            var w = t.w;
+            var h = t.h;
+            var x = colSide === 'left' ? pad + w / 2 : W - pad - w / 2;
+            var y = cursor + h / 2;
+            cursor += h + gap;
+            t.el.style.left = x.toFixed(1) + 'px';
+            t.el.style.top = y.toFixed(1) + 'px';
+            t.anchor.style.left = g.ax.toFixed(1) + 'px';
+            t.anchor.style.top = g.ay.toFixed(1) + 'px';
 
-          var moved = Math.abs(chosen.y - baseY) > 1.5 || Math.abs(chosen.x - g.ax) > w / 2;
-          if (moved) {
+            var endSocket = colSide === 'left' ? 'right' : 'left';
+            if (t.line && t.lineSide !== colSide) {
+              try { t.line.remove(); } catch (e) {}
+              t.line = null;
+              t.lineShown = false;
+            }
             if (!t.line) {
               try {
                 t.line = new LeaderLine(t.anchor, t.el, {
@@ -716,8 +735,9 @@ export async function initLoading3D() {
                   outline: true,
                   outlineColor: 'rgba(255,255,255,0.85)',
                   startSocket: 'center',
-                  endSocket: 'auto'
+                  endSocket: endSocket
                 });
+                t.lineSide = colSide;
               } catch (e) {
                 t.line = null;
               }
@@ -729,11 +749,8 @@ export async function initLoading3D() {
                 t.lineShown = true;
               }
             }
-          } else if (t.line && t.lineShown) {
-            t.line.hide();
-            t.lineShown = false;
-          }
-        });
+          });
+        }
       }
 
       var scene = new THREE.Scene();
