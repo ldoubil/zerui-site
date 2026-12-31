@@ -8,7 +8,6 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
-import LeaderLine from 'leader-line-new';
 
 export async function initLoading3D() {
 
@@ -529,230 +528,6 @@ export async function initLoading3D() {
       labelRenderer.domElement.style.pointerEvents = 'none';
       stage.appendChild(labelRenderer.domElement);
 
-      // 货物名称标签层：HTML 标签 + LeaderLine 引线（重叠时错开并拉线）
-      var tagLayer = document.createElement('div');
-      tagLayer.className = 'load-tag-layer';
-      stage.appendChild(tagLayer);
-      var unitTags = [];
-      var tagTmp = new THREE.Vector3();
-      var colSideState = null;
-
-      function hideTag(t) {
-        t.el.style.display = 'none';
-        t.anchor.style.display = 'none';
-        if (t.line && t.lineShown) {
-          t.line.hide();
-          t.lineShown = false;
-        }
-      }
-
-      function clearUnitTags() {
-        unitTags.forEach(function (t) {
-          if (t.line) {
-            try { t.line.remove(); } catch (e) {}
-          }
-          if (t.el.parentNode) t.el.parentNode.removeChild(t.el);
-          if (t.anchor.parentNode) t.anchor.parentNode.removeChild(t.anchor);
-        });
-        unitTags = [];
-      }
-
-      function addUnitTag(mesh, text, topY) {
-        if (!text) return;
-        var el = document.createElement('div');
-        el.className = 'load-unit-tag';
-        el.textContent = text;
-        tagLayer.appendChild(el);
-        var anchor = document.createElement('div');
-        anchor.className = 'load-tag-anchor';
-        tagLayer.appendChild(anchor);
-        unitTags.push({
-          el: el, anchor: anchor, line: null, mesh: mesh, topY: topY,
-          w: 0, h: 0, text: text, shownText: '', lineShown: false
-        });
-      }
-
-      function updateTags() {
-        var W = stage.clientWidth;
-        var H = stage.clientHeight;
-        if (!W || !H) return;
-        var items = [];
-        unitTags.forEach(function (t) {
-          tagTmp.set(0, t.topY, 0).applyMatrix4(t.mesh.matrixWorld);
-          tagTmp.project(camera);
-          var sx = (tagTmp.x * 0.5 + 0.5) * W;
-          var sy = (-tagTmp.y * 0.5 + 0.5) * H;
-          if (tagTmp.z > 1 || tagTmp.z < -1 || sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) return;
-          items.push({ t: t, ax: sx, ay: sy });
-        });
-
-        // 屏幕位置接近且同名的货物合并为一个标签（如 "Foldable 2250 ×4"）
-        var groups = [];
-        items.forEach(function (it) {
-          var g = null;
-          for (var i = 0; i < groups.length; i++) {
-            var c = groups[i];
-            if (c.text === it.t.text && Math.abs(c.ax - it.ax) < 44 && Math.abs(c.ay - it.ay) < 26) {
-              g = c;
-              break;
-            }
-          }
-          if (!g) {
-            g = { text: it.t.text, rep: it.t, ax: it.ax, ay: it.ay, count: 0, members: [] };
-            groups.push(g);
-          }
-          g.count += 1;
-          g.members.push(it.t);
-          g.ax += (it.ax - g.ax) / g.count;
-          g.ay += (it.ay - g.ay) / g.count;
-        });
-
-        var activeSet = {};
-        groups.forEach(function (g) {
-          activeSet[g.rep] = true;
-          g.members.forEach(function (t) {
-            if (t !== g.rep) hideTag(t);
-          });
-        });
-        unitTags.forEach(function (t) {
-          if (!activeSet[t]) hideTag(t);
-        });
-
-        var placed = [];
-        // 尺寸标注标签之间互相避让（用内层 span 做位移，不破坏 CSS2DRenderer 的定位）
-        var stageRect = stage.getBoundingClientRect();
-        var dimTags = Array.prototype.slice.call(labelRenderer.domElement.querySelectorAll('.load-dim-tag'));
-        dimTags.forEach(function (d) {
-          var sp = d.firstElementChild;
-          if (sp) sp.style.transform = '';
-        });
-        var dimPlaced = [];
-        dimTags.map(function (d) {
-          var r = d.getBoundingClientRect();
-          return { el: d, w: r.width, h: r.height, x: r.left - stageRect.left, y: r.top - stageRect.top };
-        }).filter(function (o) { return o.w > 0 && o.h > 0; }).sort(function (a, b) { return a.y - b.y; }).forEach(function (o) {
-          var dy = 0;
-          for (var tries = 0; tries < 12; tries++) {
-            var rect = { x0: o.x - 4, x1: o.x + o.w + 4, y0: o.y + dy - 4, y1: o.y + o.h + dy + 4 };
-            var hit = false;
-            for (var i = 0; i < dimPlaced.length; i++) {
-              var r = dimPlaced[i];
-              if (rect.x0 < r.x1 && rect.x1 > r.x0 && rect.y0 < r.y1 && rect.y1 > r.y0) {
-                dy = r.y1 - o.y + 6;
-                hit = true;
-                break;
-              }
-            }
-            if (!hit) {
-              var sp = o.el.firstElementChild;
-              if (sp && dy) sp.style.transform = 'translateY(' + dy.toFixed(1) + 'px)';
-              dimPlaced.push({ x0: o.x - 4, x1: o.x + o.w + 4, y0: o.y + dy - 4, y1: o.y + o.h + dy + 4 });
-              break;
-            }
-          }
-        });
-        dimPlaced.forEach(function (r) { placed.push(r); });
-        // 名称标签统一排成一列放在屏幕一侧，再逐个拉线到箱体顶部锚点
-        var ordered = groups.slice().sort(function (a, b) { return a.ay - b.ay; });
-        ordered.forEach(function (g) {
-          var t = g.rep;
-          var label = g.text + (g.count > 1 ? ' ×' + g.count : '');
-          if (t.shownText !== label) {
-            t.el.textContent = label;
-            t.shownText = label;
-            t.w = 0;
-          }
-          t.el.style.display = '';
-          t.anchor.style.display = '';
-          if (!t.w) {
-            t.w = t.el.offsetWidth;
-            t.h = t.el.offsetHeight;
-          }
-        });
-        if (ordered.length) {
-          // 按集装箱投影包围盒左右两侧的空白宽度决定标签列放哪边（带滞回，避免抖动）
-          var curC = currentContainer();
-          var minSX = Infinity;
-          var maxSX = -Infinity;
-          [-1, 1].forEach(function (sx) {
-            [-1, 1].forEach(function (sz) {
-              [0, curC.H].forEach(function (yy) {
-                tagTmp.set(sx * curC.L / 2, yy, sz * curC.W / 2).project(camera);
-                if (tagTmp.z < 1 && tagTmp.z > -1) {
-                  var px = (tagTmp.x * 0.5 + 0.5) * W;
-                  if (px < minSX) minSX = px;
-                  if (px > maxSX) maxSX = px;
-                }
-              });
-            });
-          });
-          var marginL = isFinite(minSX) ? Math.max(0, minSX) : 0;
-          var marginR = isFinite(maxSX) ? Math.max(0, W - maxSX) : 0;
-          if (!colSideState) colSideState = marginL >= marginR ? 'left' : 'right';
-          else if (colSideState === 'left' && marginR > marginL + 40) colSideState = 'right';
-          else if (colSideState === 'right' && marginL > marginR + 40) colSideState = 'left';
-          var colSide = colSideState;
-          var pad = 14;
-          var gap = 6;
-          var sumH = 0;
-          ordered.forEach(function (g) { sumH += g.rep.h; });
-          var total = sumH + gap * (ordered.length - 1);
-          if (total > H - 2 * pad && ordered.length > 1) {
-            gap = Math.max(1, (H - 2 * pad - sumH) / (ordered.length - 1));
-            total = sumH + gap * (ordered.length - 1);
-          }
-          var meanY = 0;
-          ordered.forEach(function (g) { meanY += g.ay; });
-          meanY /= ordered.length;
-          var cursor = Math.max(pad, Math.min(H - pad - total, meanY - total / 2));
-          ordered.forEach(function (g) {
-            var t = g.rep;
-            var w = t.w;
-            var h = t.h;
-            var x = colSide === 'left' ? pad + w / 2 : W - pad - w / 2;
-            var y = cursor + h / 2;
-            cursor += h + gap;
-            t.el.style.left = x.toFixed(1) + 'px';
-            t.el.style.top = y.toFixed(1) + 'px';
-            t.anchor.style.left = g.ax.toFixed(1) + 'px';
-            t.anchor.style.top = g.ay.toFixed(1) + 'px';
-
-            var endSocket = colSide === 'left' ? 'right' : 'left';
-            if (t.line && t.lineSide !== colSide) {
-              try { t.line.remove(); } catch (e) {}
-              t.line = null;
-              t.lineShown = false;
-            }
-            if (!t.line) {
-              try {
-                t.line = new LeaderLine(t.anchor, t.el, {
-                  color: 'rgba(29,29,31,0.55)',
-                  size: 1,
-                  path: 'straight',
-                  startPlug: 'disc',
-                  startPlugSize: 4,
-                  startPlugColor: '#1d1d1f',
-                  outline: true,
-                  outlineColor: 'rgba(255,255,255,0.85)',
-                  startSocket: 'center',
-                  endSocket: endSocket
-                });
-                t.lineSide = colSide;
-              } catch (e) {
-                t.line = null;
-              }
-            }
-            if (t.line) {
-              t.line.position();
-              if (!t.lineShown) {
-                t.line.show();
-                t.lineShown = true;
-              }
-            }
-          });
-        }
-      }
-
       var scene = new THREE.Scene();
       var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
       var controls = new OrbitControls(camera, renderer.domElement);
@@ -923,7 +698,7 @@ export async function initLoading3D() {
         g.lineWidth = 6;
         g.strokeRect(3, 3, 506, 122);
         g.fillStyle = '#1d1d1f';
-        g.font = '600 46px "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif';
+        g.font = '700 52px "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif';
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         var label = text;
@@ -936,10 +711,8 @@ export async function initLoading3D() {
         return tex;
       }
 
-      function addNamePlate(mesh, w, h, text) {
+      function addNamePlate(mesh, w, d, h, text) {
         if (!text) return;
-        var pw = Math.min(w * 0.72, 0.95);
-        var ph = pw / 4;
         var mat = new THREE.MeshBasicMaterial({
           map: labelTexture(text),
           toneMapped: false,
@@ -947,10 +720,23 @@ export async function initLoading3D() {
           polygonOffsetFactor: -2,
           polygonOffsetUnits: -2
         });
-        var plate = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), mat);
-        plate.rotation.x = -Math.PI / 2;
-        plate.position.set(0, h / 2 + 0.004, 0);
-        mesh.add(plate);
+        // 顶面铭牌
+        var pw = Math.min(w * 0.78, 1.05);
+        var ph = pw / 4;
+        var top = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), mat);
+        top.rotation.x = -Math.PI / 2;
+        top.position.set(0, h / 2 + 0.004, 0);
+        mesh.add(top);
+        // 两侧长面铭牌（无论相机转到哪一侧都能看到名字）
+        var sw = Math.min(w * 0.7, 0.95);
+        var sh = sw / 4;
+        var sideA = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), mat);
+        sideA.position.set(0, 0, d / 2 + 0.004);
+        mesh.add(sideA);
+        var sideB = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), mat);
+        sideB.rotation.y = Math.PI;
+        sideB.position.set(0, 0, -(d / 2 + 0.004));
+        mesh.add(sideB);
       }
 
       var DIM_COLOR = 0x1d1d1f;
@@ -1086,7 +872,6 @@ export async function initLoading3D() {
         clearGroup(shell);
         clearGroup(units);
         clearGroup(outsideG);
-        clearUnitTags();
         playing = false;
 
         if (!shellCache[container.id]) {
@@ -1246,8 +1031,7 @@ export async function initLoading3D() {
           var model = modelById[pos.id];
           if (model) {
             var nm = isEn ? (model.labelEn || model.label) : model.label;
-            addNamePlate(mesh, pos.w, pos.h, nm);
-            addUnitTag(mesh, nm, pos.h / 2 + 0.03);
+            addNamePlate(mesh, pos.w, pos.d, pos.h, nm);
           }
           units.add(mesh);
         });
@@ -1276,17 +1060,13 @@ export async function initLoading3D() {
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         var nm = isEn ? (m.labelEn || m.label) : m.label;
-        addNamePlate(mesh, m.w, m.h, nm);
-        addUnitTag(mesh, nm, m.h / 2 + 0.03);
+        addNamePlate(mesh, m.w, m.d, m.h, nm);
         outsideG.add(mesh);
       }
 
       rebuild = build;
       build();
 
-      document.addEventListener('astro:before-swap', function () {
-        clearUnitTags();
-      }, { once: true });
 
       playBtn.addEventListener('click', function () {
         var now = performance.now();
@@ -1363,7 +1143,6 @@ export async function initLoading3D() {
         updateWalls();
         renderer.render(scene, camera);
         labelRenderer.render(scene, camera);
-        updateTags();
         if (playing || now - lastInteract < 900) rafId = requestAnimationFrame(tick);
       }
 
