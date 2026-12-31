@@ -1927,3 +1927,23 @@ table.cfg {
 .tool {
   border-radius: 20px;
 }
+
+/* 装柜 3D：货物名称直接标在箱体上；关闭尺寸标注时只隐藏尺寸标签 */
+.load-dim-layer.dims-off .load-dim-tag {
+  display: none;
+}
+
+.load-unit-tag {
+  padding: 1px 5px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
