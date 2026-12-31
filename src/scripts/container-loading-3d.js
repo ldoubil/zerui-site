@@ -24,7 +24,7 @@ export async function initLoading3D(ctx) {
   var GAP = 0.04;
   var COLORS = { gen2: 0x5c6068, gen3: 0x7c8fa6, fold: 0x7e9488, simple: 0xa69a8e };
   // 木箱配色：不同系列用略有差异的木色区分，不再是彩色方块
-  var WOOD_TINTS = { gen2: 0xfff6e6, gen3: 0xffffff, fold: 0xf2e2c8, simple: 0xfbf0de };
+  var WOOD_TINTS = { gen2: 0xfff8ea, gen3: 0xfffbf3, fold: 0xf4e6cf, simple: 0xfbf2e3 };
   var MAX_OUTSIDE_SHOWN = 8;
   var currentContainer = ctx.currentContainer;
     try {
@@ -174,7 +174,7 @@ export async function initLoading3D(ctx) {
       var crateFrameMat = new THREE.MeshStandardMaterial({
         map: plyDiff,
         roughnessMap: plyArm,
-        color: 0xe8cfa6,
+        color: 0xdcbc88,
         roughness: 0.84,
         metalness: 0,
         envMapIntensity: 0.7
@@ -184,6 +184,14 @@ export async function initLoading3D(ctx) {
         metalness: 0.62,
         roughness: 0.4,
         envMapIntensity: 0.9
+      });
+      var cratePalletMat = new THREE.MeshStandardMaterial({
+        map: plyDiff,
+        roughnessMap: plyArm,
+        color: 0xd8b47e,
+        roughness: 0.86,
+        metalness: 0,
+        envMapIntensity: 0.55
       });
 
       function clearGroup(g) {
@@ -267,14 +275,43 @@ export async function initLoading3D(ctx) {
         return merged;
       }
 
+      // 托盘（底部垫木 + 铺板），与单箱视图同款
+      function buildPalletGeo(w, d, ph) {
+        var runnerH = ph - 0.024;
+        var parts = [];
+        function part(sx, sy, sz, x, y, z) {
+          var g = new THREE.BoxGeometry(sx, sy, sz);
+          g.translate(x, y, z);
+          parts.push(g);
+        }
+        [-d / 2 + 0.07, 0, d / 2 - 0.07].forEach(function (z) {
+          part(w - 0.02, runnerH, 0.09, 0, -ph / 2 + runnerH / 2, z);
+        });
+        var n = Math.max(3, Math.round(w / 0.22));
+        for (var i = 0; i < n; i++) {
+          var x = -w / 2 + 0.06 + (i * (w - 0.12)) / (n - 1);
+          part(0.1, 0.024, d - 0.012, x, ph / 2 - 0.012, 0);
+        }
+        var merged = mergeGeometries(parts, false);
+        parts.forEach(function (g) {
+          g.dispose();
+        });
+        return merged;
+      }
+
+      var PALLET_H = 0.1;
+
       function crateGeo(w, h, d) {
         var key = w + '|' + h + '|' + d;
         if (!geoCache[key]) {
-          var r = Math.min(0.012, Math.min(w, h, d) / 4);
+          var hb = Math.max(0.4, h - PALLET_H);
+          var r = Math.min(0.012, Math.min(w, hb, d) / 4);
           geoCache[key] = {
-            body: new RoundedBoxGeometry(w, h, d, 2, r),
-            frame: buildFrameGeo(w, h, d),
-            strap: buildStrapGeo(w, h, d)
+            bodyH: hb,
+            body: new RoundedBoxGeometry(w, hb, d, 2, r),
+            frame: buildFrameGeo(w, hb, d),
+            strap: buildStrapGeo(w, hb, d),
+            pallet: buildPalletGeo(w, d, PALLET_H)
           };
         }
         return geoCache[key];
@@ -283,91 +320,120 @@ export async function initLoading3D(ctx) {
       function unitMaterial(familyId, shade) {
         var key = familyId + '|' + shade;
         if (!matCache[key]) {
-          var color = new THREE.Color(WOOD_TINTS[familyId] || 0xd8bb8f);
+          var color = new THREE.Color(WOOD_TINTS[familyId] || 0xfff8ea);
           if (shade) color.multiplyScalar(0.88);
           matCache[key] = new THREE.MeshStandardMaterial({
             map: plyDiff,
             roughnessMap: plyArm,
             color: color,
             metalness: 0,
-            roughness: 0.82,
+            roughness: 0.84,
             envMapIntensity: 0.75
           });
         }
         return matCache[key];
       }
 
-      // 单个木箱：胶合板箱体 + 木条框架 + 钢带；名称铭牌挂在箱体上
+      // 单个木箱：与「装箱与尺寸」同款（托盘 + 胶合板箱体 + 木条框架 + 钢带）
       function makeCrate(w, h, d, familyId, shade) {
         var geos = crateGeo(w, h, d);
         var g = new THREE.Group();
         var body = new THREE.Mesh(geos.body, unitMaterial(familyId, shade));
+        body.position.y = PALLET_H / 2;
         body.castShadow = true;
         body.receiveShadow = true;
         g.add(body);
         var frame = new THREE.Mesh(geos.frame, crateFrameMat);
+        frame.position.y = PALLET_H / 2;
         frame.castShadow = true;
         frame.receiveShadow = true;
         g.add(frame);
         var strap = new THREE.Mesh(geos.strap, crateStrapMat);
+        strap.position.y = PALLET_H / 2;
         strap.castShadow = true;
         g.add(strap);
+        var pallet = new THREE.Mesh(geos.pallet, cratePalletMat);
+        pallet.position.y = -h / 2 + PALLET_H / 2;
+        pallet.castShadow = true;
+        pallet.receiveShadow = true;
+        g.add(pallet);
         g.userData.body = body;
+        g.userData.bodyH = geos.bodyH;
         return g;
       }
 
-      // 箱体顶面的型号铭牌贴图（每个型号缓存一张）
-      var labelTexCache = {};
-      function labelTexture(text) {
-        if (labelTexCache[text]) return labelTexCache[text];
+      // 木箱喷字（透明底深色油墨，直接喷在木板上，和单箱视图一致）
+      var stencilTexCache = {};
+      var stencilMatCache = {};
+      var stencilGeo = new THREE.PlaneGeometry(1, 1);
+
+      function stencilTexture(text) {
+        if (stencilTexCache[text]) return stencilTexCache[text];
         var c = document.createElement('canvas');
-        c.width = 512;
-        c.height = 128;
+        c.width = 768;
+        c.height = 256;
         var g = c.getContext('2d');
-        g.fillStyle = '#f9f5ec';
-        g.fillRect(0, 0, 512, 128);
-        g.strokeStyle = 'rgba(0,0,0,0.42)';
-        g.lineWidth = 6;
-        g.strokeRect(3, 3, 506, 122);
-        g.fillStyle = '#1d1d1f';
-        g.font = '700 52px "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif';
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        var label = text;
-        while (g.measureText(label).width > 460 && label.length > 4) label = label.slice(0, -2);
-        g.fillText(label, 256, 68);
+        g.clearRect(0, 0, 768, 256);
+        g.fillStyle = 'rgba(38,30,20,0.82)';
+        g.textBaseline = 'top';
+        g.textAlign = 'left';
+        g.font = '700 56px "Outfit", "Arial", sans-serif';
+        g.fillText('ZERUI', 34, 24);
+        g.fillRect(36, 92, 152, 5);
+        g.font = '700 62px "Outfit", "Arial", sans-serif';
+        g.textAlign = 'right';
+        g.fillText('↑↑', 736, 24);
+        g.textAlign = 'left';
+        var name = text;
+        var fs = 96;
+        g.font = '700 ' + fs + 'px "Outfit", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+        while (fs > 42 && g.measureText(name).width > 700) {
+          fs -= 4;
+          g.font = '700 ' + fs + 'px "Outfit", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+        }
+        g.fillText(name, 34, 118);
         var tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = maxAniso;
-        labelTexCache[text] = tex;
+        stencilTexCache[text] = tex;
         return tex;
       }
 
-      function addNamePlate(mesh, w, d, h, text) {
+      function stencilMaterial(text) {
+        if (!stencilMatCache[text]) {
+          stencilMatCache[text] = new THREE.MeshBasicMaterial({
+            map: stencilTexture(text),
+            transparent: true,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -2,
+            polygonOffsetUnits: -2
+          });
+        }
+        return stencilMatCache[text];
+      }
+
+      function addNamePlate(mesh, w, d, hb, text) {
         if (!text) return;
-        var mat = new THREE.MeshBasicMaterial({
-          map: labelTexture(text),
-          toneMapped: false,
-          polygonOffset: true,
-          polygonOffsetFactor: -2,
-          polygonOffsetUnits: -2
-        });
-        // 顶面铭牌
-        var pw = Math.min(w * 0.78, 1.05);
-        var ph = pw / 4;
-        var top = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), mat);
+        var mat = stencilMaterial(text);
+        // 顶面喷字
+        var pw = Math.min(w * 0.55, 1.25);
+        var top = new THREE.Mesh(stencilGeo, mat);
+        top.scale.set(pw, pw / 3, 1);
         top.rotation.x = -Math.PI / 2;
-        top.position.set(0, h / 2 + 0.004, 0);
+        top.position.set(0, hb / 2 + 0.003, 0);
         mesh.add(top);
-        // 两侧长面铭牌（无论相机转到哪一侧都能看到名字）
-        var sw = Math.min(w * 0.7, 0.95);
-        var sh = sw / 4;
-        var sideA = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), mat);
-        sideA.position.set(0, 0, d / 2 + 0.004);
+        // 两侧长面喷字（放在两根竖档之间）
+        var sw = Math.min(w * 0.42, hb * 1.05, 1.2);
+        var sh = sw / 3;
+        var sideA = new THREE.Mesh(stencilGeo, mat);
+        sideA.scale.set(sw, sh, 1);
+        sideA.position.set(0, 0, d / 2 + 0.003);
         mesh.add(sideA);
-        var sideB = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), mat);
+        var sideB = new THREE.Mesh(stencilGeo, mat);
+        sideB.scale.set(sw, sh, 1);
         sideB.rotation.y = Math.PI;
-        sideB.position.set(0, 0, -(d / 2 + 0.004));
+        sideB.position.set(0, 0, -(d / 2 + 0.003));
         mesh.add(sideB);
       }
 
@@ -662,7 +728,7 @@ export async function initLoading3D(ctx) {
           var model = modelById[pos.id];
           if (model) {
             var nm = isEn ? (model.labelEn || model.label) : model.label;
-            addNamePlate(crate.userData.body, pos.w, pos.d, pos.h, nm);
+            addNamePlate(crate.userData.body, pos.w, pos.d, crate.userData.bodyH, nm);
           }
           units.add(crate);
         });
@@ -678,7 +744,7 @@ export async function initLoading3D(ctx) {
         var crate = makeCrate(m.w, m.h, m.d, m.familyId, false);
         crate.position.set(x, y, z);
         var nm = isEn ? (m.labelEn || m.label) : m.label;
-        addNamePlate(crate.userData.body, m.w, m.d, m.h, nm);
+        addNamePlate(crate.userData.body, m.w, m.d, crate.userData.bodyH, nm);
         outsideG.add(crate);
       }
 
