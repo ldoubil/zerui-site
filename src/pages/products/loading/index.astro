@@ -742,6 +742,114 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
       labelRenderer.domElement.style.pointerEvents = 'none';
       stage.appendChild(labelRenderer.domElement);
 
+      // 货物名称标签层：自绘 HTML + SVG 引线，支持重叠避让与拉线
+      var tagLayer = document.createElement('div');
+      tagLayer.className = 'load-tag-layer';
+      stage.appendChild(tagLayer);
+      var leaderSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      leaderSvg.setAttribute('class', 'load-leader');
+      leaderSvg.setAttribute('width', '100%');
+      leaderSvg.setAttribute('height', '100%');
+      stage.appendChild(leaderSvg);
+      var unitTags = [];
+      var tagTmp = new THREE.Vector3();
+
+      function clearUnitTags() {
+        unitTags.forEach(function (t) {
+          if (t.el.parentNode) t.el.parentNode.removeChild(t.el);
+          if (t.line.parentNode) t.line.parentNode.removeChild(t.line);
+        });
+        unitTags = [];
+      }
+
+      function addUnitTag(mesh, text, topY) {
+        if (!text) return;
+        var el = document.createElement('div');
+        el.className = 'load-unit-tag';
+        el.textContent = text;
+        tagLayer.appendChild(el);
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.style.display = 'none';
+        leaderSvg.appendChild(line);
+        unitTags.push({ el: el, line: line, mesh: mesh, topY: topY, w: 0, h: 0 });
+      }
+
+      function updateTags() {
+        var W = stage.clientWidth;
+        var H = stage.clientHeight;
+        if (!W || !H) return;
+        var items = [];
+        unitTags.forEach(function (t) {
+          tagTmp.set(0, t.topY, 0).applyMatrix4(t.mesh.matrixWorld);
+          tagTmp.project(camera);
+          var sx = (tagTmp.x * 0.5 + 0.5) * W;
+          var sy = (-tagTmp.y * 0.5 + 0.5) * H;
+          if (tagTmp.z > 1 || tagTmp.z < -1 || sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) {
+            t.el.style.display = 'none';
+            t.line.style.display = 'none';
+            return;
+          }
+          t.el.style.display = '';
+          if (!t.w) {
+            t.w = t.el.offsetWidth;
+            t.h = t.el.offsetHeight;
+          }
+          items.push({ t: t, ax: sx, ay: sy });
+        });
+        // 按屏幕纵坐标排序，逐个放置，重叠时沿竖直方向错开并拉引线
+        items.sort(function (a, b) { return a.ay - b.ay; });
+        var placed = [];
+        items.forEach(function (it) {
+          var t = it.t;
+          var w = t.w;
+          var h = t.h;
+          var cx = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, it.ax));
+          var baseY = Math.max(h / 2 + 4, Math.min(H - h / 2 - 4, it.ay - h / 2 - 7));
+          var cands = [0, -(h + 5), h + 5, -(2 * h + 10), 2 * h + 10, -(3 * h + 15), 3 * h + 15, -(4 * h + 20), 4 * h + 20];
+          var chosen = null;
+          for (var ci = 0; ci < cands.length; ci++) {
+            var yy = Math.max(h / 2 + 4, Math.min(H - h / 2 - 4, baseY + cands[ci]));
+            var rect = { x0: cx - w / 2 - 3, x1: cx + w / 2 + 3, y0: yy - h / 2 - 2, y1: yy + h / 2 + 2 };
+            var hit = false;
+            for (var pi = 0; pi < placed.length; pi++) {
+              var r = placed[pi];
+              if (rect.x0 < r.x1 && rect.x1 > r.x0 && rect.y0 < r.y1 && rect.y1 > r.y0) {
+                hit = true;
+                break;
+              }
+            }
+            if (!hit) {
+              chosen = { x: cx, y: yy, rect: rect };
+              break;
+            }
+          }
+          if (!chosen) {
+            chosen = {
+              x: cx,
+              y: baseY,
+              rect: { x0: cx - w / 2 - 3, x1: cx + w / 2 + 3, y0: baseY - h / 2 - 2, y1: baseY + h / 2 + 2 }
+            };
+          }
+          placed.push(chosen.rect);
+          t.el.style.left = chosen.x + 'px';
+          t.el.style.top = chosen.y + 'px';
+
+          var moved = Math.abs(chosen.y - baseY) > 1.5 || Math.abs(chosen.x - it.ax) > w / 2;
+          if (moved) {
+            // 引线从箱体顶部锚点连到标签矩形上最近的点
+            var px = Math.max(chosen.x - w / 2, Math.min(chosen.x + w / 2, it.ax));
+            var py = Math.max(chosen.y - h / 2, Math.min(chosen.y + h / 2, it.ay));
+            t.line.setAttribute('x1', it.ax.toFixed(1));
+            t.line.setAttribute('y1', it.ay.toFixed(1));
+            t.line.setAttribute('x2', px.toFixed(1));
+            t.line.setAttribute('y2', py.toFixed(1));
+            t.line.style.display = '';
+          } else {
+            t.line.style.display = 'none';
+          }
+        });
+      }
+
       var scene = new THREE.Scene();
       var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
       var controls = new OrbitControls(camera, renderer.domElement);
@@ -853,10 +961,11 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         return new THREE.MeshStandardMaterial({
           map: map,
           normalMap: normal,
-          normalScale: new THREE.Vector2(1.1, 1.1),
+          normalScale: new THREE.Vector2(1.35, 1.35),
           color: 0xffffff,
-          roughness: 0.6,
-          metalness: 0.35,
+          roughness: 0.46,
+          metalness: 0.5,
+          envMapIntensity: 1.2,
           transparent: true,
           opacity: opacity,
           side: THREE.DoubleSide,
@@ -903,8 +1012,9 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
           if (shade) color.multiplyScalar(0.86);
           matCache[key] = new THREE.MeshStandardMaterial({
             color: color,
-            metalness: 0.25,
-            roughness: 0.62,
+            metalness: 0.35,
+            roughness: 0.45,
+            envMapIntensity: 1.15,
             transparent: true,
             opacity: 0.96,
           });
@@ -1039,16 +1149,6 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         sc.updateProjectionMatrix();
       }
 
-      function addUnitTag(mesh, text, y) {
-        if (!text) return;
-        var div = document.createElement('div');
-        div.className = 'load-unit-tag';
-        div.textContent = text;
-        var obj = new CSS2DObject(div);
-        obj.position.set(0, y, 0);
-        mesh.add(obj);
-      }
-
       var rebuild = null;
 
       function build() {
@@ -1058,6 +1158,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         clearGroup(shell);
         clearGroup(units);
         clearGroup(outsideG);
+        clearUnitTags();
         playing = false;
 
         if (!shellCache[container.id]) {
@@ -1077,40 +1178,74 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
           var endMat = corrugatedWallMaterial(container.W, wallOp);
           var roofMat = corrugatedWallMaterial(container.L, 0.22);
 
+          var EPSW = 0.008;
           var wallBack = new THREE.Mesh(new THREE.PlaneGeometry(container.L, container.H), sideMat);
-          wallBack.position.set(0, container.H / 2, -container.W / 2);
+          wallBack.position.set(0, container.H / 2, -(container.W / 2 + EPSW));
           cg.add(wallBack);
           var wallFront = new THREE.Mesh(new THREE.PlaneGeometry(container.L, container.H), sideMat.clone());
-          wallFront.position.set(0, container.H / 2, container.W / 2);
+          wallFront.position.set(0, container.H / 2, container.W / 2 + EPSW);
           cg.add(wallFront);
           var wallEndL = new THREE.Mesh(new THREE.PlaneGeometry(container.W, container.H), endMat);
           wallEndL.rotation.y = -Math.PI / 2;
-          wallEndL.position.set(-container.L / 2, container.H / 2, 0);
+          wallEndL.position.set(-(container.L / 2 + EPSW), container.H / 2, 0);
           cg.add(wallEndL);
-          var wallDoor = new THREE.Mesh(new THREE.PlaneGeometry(container.W, container.H), corrugatedWallMaterial(container.W, 0.55));
+          var wallDoor = new THREE.Mesh(new THREE.PlaneGeometry(container.W, container.H), corrugatedWallMaterial(container.W, 0.58));
           wallDoor.rotation.y = Math.PI / 2;
-          wallDoor.position.set(container.L / 2, container.H / 2, 0);
+          wallDoor.position.set(container.L / 2 + EPSW, container.H / 2, 0);
           cg.add(wallDoor);
           var roof = new THREE.Mesh(new THREE.PlaneGeometry(container.L, container.W), roofMat);
           roof.rotation.x = Math.PI / 2;
-          roof.position.set(0, container.H, 0);
+          roof.position.set(0, container.H + EPSW, 0);
           cg.add(roof);
 
-          // 箱门锁杆与门缝
-          var rodMat = new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.5, metalness: 0.6 });
+          // 箱门锁杆与门缝（与门板拉开距离，避免共面闪烁）
+          var rodMat = new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.45, metalness: 0.65 });
           for (var ri = 0; ri < 4; ri++) {
             var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, container.H * 0.9, 8), rodMat);
-            rod.position.set(container.L / 2 + 0.025, container.H / 2, -container.W / 2 + container.W * (0.14 + ri * 0.24));
+            rod.position.set(container.L / 2 + 0.06, container.H / 2, -container.W / 2 + container.W * (0.14 + ri * 0.24));
             cg.add(rod);
           }
           var seam = new THREE.Line(
             new THREE.BufferGeometry().setFromPoints([
-              new THREE.Vector3(container.L / 2 + 0.02, 0.02, 0),
-              new THREE.Vector3(container.L / 2 + 0.02, container.H - 0.02, 0)
+              new THREE.Vector3(container.L / 2 + 0.045, 0.02, 0),
+              new THREE.Vector3(container.L / 2 + 0.045, container.H - 0.02, 0)
             ]),
             new THREE.LineBasicMaterial({ color: 0x3a3d42, transparent: true, opacity: 0.6 })
           );
           cg.add(seam);
+
+          // 集装箱钢框架：四角立柱、上下侧梁、角件
+          var frameMat = new THREE.MeshStandardMaterial({ color: 0x3d4147, roughness: 0.45, metalness: 0.65, envMapIntensity: 1.1 });
+          var postGeo = new THREE.BoxGeometry(0.12, container.H, 0.12);
+          [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (s) {
+            var post = new THREE.Mesh(postGeo, frameMat);
+            post.position.set(s[0] * (container.L / 2 - 0.03), container.H / 2, s[1] * (container.W / 2 - 0.03));
+            post.castShadow = true;
+            cg.add(post);
+          });
+          var railGeoX = new THREE.BoxGeometry(container.L, 0.1, 0.1);
+          var railGeoZ = new THREE.BoxGeometry(0.1, 0.1, container.W);
+          [0.06, container.H - 0.06].forEach(function (yy) {
+            [-1, 1].forEach(function (s) {
+              var railX = new THREE.Mesh(railGeoX, frameMat);
+              railX.position.set(0, yy, s * (container.W / 2 - 0.03));
+              railX.castShadow = true;
+              cg.add(railX);
+              var railZ = new THREE.Mesh(railGeoZ, frameMat);
+              railZ.position.set(s * (container.L / 2 - 0.03), yy, 0);
+              railZ.castShadow = true;
+              cg.add(railZ);
+            });
+          });
+          var castGeo = new THREE.BoxGeometry(0.19, 0.15, 0.19);
+          [0.08, container.H - 0.08].forEach(function (yy) {
+            [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (s) {
+              var cast = new THREE.Mesh(castGeo, frameMat);
+              cast.position.set(s[0] * (container.L / 2 - 0.01), yy, s[1] * (container.W / 2 - 0.01));
+              cast.castShadow = true;
+              cg.add(cast);
+            });
+          });
 
           // 集装箱木地板
           var fMap = floorTex.clone();
@@ -1121,7 +1256,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
             new THREE.MeshStandardMaterial({ map: fMap, roughness: 0.82, metalness: 0.05 })
           );
           cFloor.rotation.x = -Math.PI / 2;
-          cFloor.position.set(0, 0.006, 0);
+          cFloor.position.set(0, 0.02, 0);
           cFloor.receiveShadow = true;
           cg.add(cFloor);
 
@@ -1171,10 +1306,10 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
             new THREE.MeshStandardMaterial({ color: 0xe9e9ed, roughness: 1, metalness: 0 })
           );
           shellParts.floor.rotation.x = -Math.PI / 2;
-          shellParts.floor.position.set(centerX, 0.001, 0);
+          shellParts.floor.position.set(centerX, 0, 0);
           shellParts.floor.receiveShadow = true;
           shellParts.grid = new THREE.GridHelper(Math.max(spanX, container.W) + 2, 20, 0xd2d2d7, 0xe4e4e9);
-          shellParts.grid.position.set(centerX, 0.012, 0);
+          shellParts.grid.position.set(centerX, 0.003, 0);
         }
         shell.add(shellParts.floor);
         shell.add(shellParts.grid);
@@ -1211,10 +1346,11 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         if (!outsideMatCache[m.familyId]) {
           outsideMatCache[m.familyId] = new THREE.MeshStandardMaterial({
             color: COLORS[m.familyId] || 0x9aa3b2,
-            metalness: 0.15,
-            roughness: 0.75,
+            metalness: 0.32,
+            roughness: 0.5,
+            envMapIntensity: 1.1,
             transparent: true,
-            opacity: 0.22
+            opacity: 0.55
           });
         }
         var mesh = new THREE.Mesh(geo.geo, outsideMatCache[m.familyId]);
@@ -1265,6 +1401,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         if (dims) frame(dims.x, dims.z, dims.h, dims.cx, dims.cz);
+        wake();
       }
       new ResizeObserver(resize).observe(stage);
       resize();
@@ -1292,6 +1429,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
         controls.update();
         renderer.render(scene, camera);
         labelRenderer.render(scene, camera);
+        updateTags();
         if (playing || now - lastInteract < 900) rafId = requestAnimationFrame(tick);
       }
 
