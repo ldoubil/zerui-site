@@ -221,10 +221,10 @@ export async function initLoading3D(ctx) {
         });
         [hy - post / 2, -hy + post / 2].forEach(function (y) {
           [1, -1].forEach(function (sz) {
-            part(w - post * 2 + 0.002, post, tb, 0, y, sz * (hz - tb / 2));
+            part(w - post * 2, post, tb, 0, y, sz * (hz - tb / 2));
           });
           [1, -1].forEach(function (sx) {
-            part(tb, post, d - post * 2 + 0.002, sx * (hx - tb / 2), y, 0);
+            part(tb, post, d - post * 2, sx * (hx - tb / 2), y, 0);
           });
         });
         var innerH = h - post * 2;
@@ -257,14 +257,17 @@ export async function initLoading3D(ctx) {
         var sw = 0.05;
         var hy = h / 2;
         var hz = d / 2;
+        var gap = 0.001;
         var parts = [];
         [-w * 0.26, w * 0.26].forEach(function (x) {
-          var top = new THREE.BoxGeometry(sw, st, d + 0.012);
-          top.translate(x, hy + st / 2, 0);
+          // 顶部钢带比侧面钢带略长，让端面与侧面钢带外沿齐平但不重叠
+          var top = new THREE.BoxGeometry(sw, st, d + 2 * st + 2 * gap);
+          top.translate(x, hy + st / 2 + gap, 0);
           parts.push(top);
           [1, -1].forEach(function (sz) {
-            var side = new THREE.BoxGeometry(sw, h + 0.006, st);
-            side.translate(x, 0, sz * (hz + st / 2));
+            // 侧面钢带高度与箱体齐平，顶面与顶部钢带底面相接，不穿插
+            var side = new THREE.BoxGeometry(sw, h, st);
+            side.translate(x, 0, sz * (hz + st / 2 + gap));
             parts.push(side);
           });
         });
@@ -305,10 +308,14 @@ export async function initLoading3D(ctx) {
         var key = w + '|' + h + '|' + d;
         if (!geoCache[key]) {
           var hb = Math.max(0.4, h - PALLET_H);
-          var r = Math.min(0.012, Math.min(w, hb, d) / 4);
+          // 箱体四周内缩 4mm，让木条框架凸出在外，避免与箱体共面闪烁
+          var bw = w - 0.008;
+          var bh = hb - 0.008;
+          var bd = d - 0.008;
+          var r = Math.min(0.012, Math.min(bw, bh, bd) / 4);
           geoCache[key] = {
             bodyH: hb,
-            body: new RoundedBoxGeometry(w, hb, d, 2, r),
+            body: new RoundedBoxGeometry(bw, bh, bd, 2, r),
             frame: buildFrameGeo(w, hb, d),
             strap: buildStrapGeo(w, hb, d),
             pallet: buildPalletGeo(w, d, PALLET_H)
@@ -353,7 +360,7 @@ export async function initLoading3D(ctx) {
         strap.castShadow = true;
         g.add(strap);
         var pallet = new THREE.Mesh(geos.pallet, cratePalletMat);
-        pallet.position.y = -h / 2 + PALLET_H / 2;
+        pallet.position.y = -h / 2 + PALLET_H / 2 - 0.0015;
         pallet.castShadow = true;
         pallet.receiveShadow = true;
         g.add(pallet);

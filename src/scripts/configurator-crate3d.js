@@ -398,14 +398,14 @@ export async function createCrateViewer(options) {
     const runnerH = palletH - 0.024;
     [-hz + 0.07, 0, hz - 0.07].forEach((z) => {
       const skid = woodBox(L - 0.02, runnerH, 0.09, palletMat, 0.45);
-      skid.position.set(0, -palletH + runnerH / 2, z);
+      skid.position.set(0, -palletH + runnerH / 2 - 0.0015, z);
       boxGroup.add(skid);
     });
     const boardN = Math.max(3, Math.round(L / 0.22));
     for (let i = 0; i < boardN; i++) {
       const x = -hx + 0.06 + (i * (L - 0.12)) / (boardN - 1);
       const board = woodBox(0.1, 0.024, W - 0.012, palletMat, 0.45);
-      board.position.set(x, -0.012, 0);
+      board.position.set(x, -0.012 - 0.0015, 0);
       boxGroup.add(board);
     }
 
@@ -413,19 +413,19 @@ export async function createCrateViewer(options) {
     const panelH = H - 0.004;
     [1, -1].forEach((s) => {
       const p = woodBox(L - 0.004, panelH, tPanel, panelMat, 0.6);
-      p.position.set(0, H / 2, s * (hz - tb - tPanel / 2));
+      p.position.set(0, H / 2, s * (hz - tb - tPanel / 2 - 0.0015));
       boxGroup.add(p);
     });
     [1, -1].forEach((s) => {
       const p = woodBox(tPanel, panelH, W - 0.004, panelMat, 0.6);
-      p.position.set(s * (hx - tb - tPanel / 2), H / 2, 0);
+      p.position.set(s * (hx - tb - tPanel / 2 - 0.0015), H / 2, 0);
       boxGroup.add(p);
     });
     const topPanel = woodBox(L - 0.004, tPanel, W - 0.004, panelMat, 0.6);
-    topPanel.position.set(0, H - tb - tPanel / 2, 0);
+    topPanel.position.set(0, H - tb - tPanel / 2 - 0.0015, 0);
     boxGroup.add(topPanel);
     const bottomPanel = woodBox(L - 0.004, tPanel, W - 0.004, panelMat, 0.6);
-    bottomPanel.position.set(0, tb + tPanel / 2, 0);
+    bottomPanel.position.set(0, tb + tPanel / 2 + 0.0015, 0);
     boxGroup.add(bottomPanel);
 
     /* ---------------- 木条框架：角柱 / 上下横档 / 中间竖档 ---------------- */
@@ -442,12 +442,12 @@ export async function createCrateViewer(options) {
 
     [0.035, H - 0.035].forEach((y) => {
       [1, -1].forEach((sz) => {
-        const r = woodBox(L - post * 2 + 0.002, railH, tb, frameMat, 0.5);
+        const r = woodBox(L - post * 2, railH, tb, frameMat, 0.5);
         r.position.set(0, y, sz * (hz - tb / 2));
         boxGroup.add(r);
       });
       [1, -1].forEach((sx) => {
-        const r = woodBox(tb, railH, W - post * 2 + 0.002, frameMat, 0.5);
+        const r = woodBox(tb, railH, W - post * 2, frameMat, 0.5);
         r.position.set(sx * (hx - tb / 2), y, 0);
         boxGroup.add(r);
       });
@@ -478,7 +478,7 @@ export async function createCrateViewer(options) {
     const lidN = L > 1.6 ? 2 : L > 0.9 ? 1 : 0;
     const lidXs = lidN === 2 ? [-L / 4, L / 4] : lidN === 1 ? [0] : [];
     lidXs.forEach((x) => {
-      const b = woodBox(0.06, tb, W - post * 2 + 0.002, frameMat, 0.5);
+      const b = woodBox(0.06, tb, W - post * 2, frameMat, 0.5);
       b.position.set(x, H - tb / 2, 0);
       boxGroup.add(b);
     });
@@ -486,14 +486,15 @@ export async function createCrateViewer(options) {
     /* ---------------- 钢带 ---------------- */
     const strapT = 0.006;
     const strapW = 0.05;
+    const strapGap = 0.001;
     const strapFrac = longN === 2 ? 0.38 : longN === 1 ? 0.3 : 0.26;
     [-L * strapFrac, L * strapFrac].forEach((x) => {
-      const top = metalBox(strapW, strapT, W + 0.012, strapMat);
-      top.position.set(x, H + strapT / 2, 0);
+      const top = metalBox(strapW, strapT, W + 2 * strapT + 2 * strapGap, strapMat);
+      top.position.set(x, H + strapT / 2 + strapGap, 0);
       boxGroup.add(top);
       [1, -1].forEach((sz) => {
-        const side = metalBox(strapW, H + 0.004, strapT, strapMat);
-        side.position.set(x, H / 2, sz * (hz + strapT / 2));
+        const side = metalBox(strapW, H, strapT, strapMat);
+        side.position.set(x, H / 2, sz * (hz + strapT / 2 + strapGap));
         boxGroup.add(side);
       });
     });
@@ -521,7 +522,7 @@ export async function createCrateViewer(options) {
         polygonOffsetUnits: -2
       });
       const mark = new THREE.Mesh(new THREE.PlaneGeometry(markW, markH), markMat);
-      mark.position.set(markX, H * 0.52, hz - tb + 0.0015);
+      mark.position.set(markX, H * 0.52, hz - tb - 0.0005);
       boxGroup.add(mark);
     }
 
