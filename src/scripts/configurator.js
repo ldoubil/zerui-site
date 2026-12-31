@@ -317,6 +317,7 @@ function initConfigurator() {
       w: c.w,
       h: c.h,
       gross: m.gross,
+      name: fullName(m),
       labels: {
         l: L(ui.dimCrateL),
         w: L(ui.dimCrateW),

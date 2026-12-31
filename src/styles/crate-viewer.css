@@ -44,6 +44,8 @@
   overflow: hidden;
   touch-action: none;
   cursor: grab;
+  border-radius: 14px;
+  background: radial-gradient(120% 100% at 50% 26%, #ffffff 0%, #f8f5ef 55%, #efeae0 100%);
 }
 
 .cfg-crate-stage.is-dragging {

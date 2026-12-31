@@ -251,7 +251,7 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
     const current = () => {
       const m = models.find((x) => x.id === sel.value) || models[0];
       const c = cartonSize(m);
-      return c ? { l: c.l, w: c.w, h: c.h, gross: m.gross, labels } : null;
+      return c ? { l: c.l, w: c.w, h: c.h, gross: m.gross, name: isEn ? m.en : m.zh, labels } : null;
     };
 
     let section = null;
