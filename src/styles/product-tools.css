@@ -1559,6 +1559,8 @@ table.cfg {
 }
 
 .load-stage {
+  position: relative;
+  overflow: hidden;
   min-height: 560px;
 }
 
@@ -1941,17 +1943,16 @@ table.cfg {
   pointer-events: none;
 }
 
-.load-leader {
+.load-tag-anchor {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: visible;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
-.load-leader line {
-  stroke: rgba(29, 29, 31, 0.55);
-  stroke-width: 1;
+.load-dim-tag > span {
+  display: inline-block;
 }
 
 .load-unit-tag {
