@@ -51,6 +51,52 @@ export interface NewsPost {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: 'rainy-yard-walk',
+    date: '2026-12-27',
+    tagZh: '工厂日常',
+    tagEn: 'Factory life',
+    titleZh: '雨还没停，走到这一台前面就走不动了🌧️',
+    titleEn: 'It was still raining, and I couldn’t walk past this one 🌧️',
+    metaTitleZh: '下雨天的院子：灰蓝柜门配镜面背板，走到这一台就走不动了🌧️｜ZERUI 泽锐',
+    metaTitleEn: 'A Rainy Walk Around the Yard: Grill, Pizza Oven and Mirror Back Panel | ZERUI News',
+    metaDescZh:
+      '雨还没停，慢慢走过院子：灰蓝色柜门、镜面背板、烤炉和披萨炉并排，旁边一只红瓶子，灯亮着。下雨天的院子，越看越好看。',
+    metaDescEn:
+      'Still raining, walking slowly across the yard: grey-blue doors, mirror back panel, grill and pizza oven side by side, a red bottle, lights on.',
+    summaryZh:
+      '雨还没停，慢慢走过院子：灰蓝色柜门、镜面背板、烤炉和披萨炉并排，旁边一只红瓶子，灯亮着。下雨天的院子，越看越好看。',
+    summaryEn:
+      'Still raining, walking slowly across the yard: grey-blue doors, mirror back panel, grill and pizza oven side by side, a red bottle, lights on.',
+    bodyZh: [
+      '雨还没停，地上全是水光。慢慢走过院子，走到这一台前面就走不动了。',
+      '灰蓝色的柜门，配一整面镜面背板——院子里那排木栅栏、屋顶、还有天，全被它收了进去。',
+      '中间是烤炉，旁边并排一台披萨炉，再往右是个小冰箱。台面上还放着一只红瓶子，灰蓝配一点红，莫名好看。',
+      '灯开着，蓝蓝的一排。下雨天没什么事，就站在檐下看它，越看越好看🌧️',
+    ],
+    bodyEn: [
+      'The rain hadn’t stopped and the ground was all water and light. Walking slowly across the yard, I couldn’t walk past this one.',
+      'Grey-blue doors under a full mirror back panel — the wooden fence, the roof and the sky all got caught in it.',
+      'A grill in the middle, a pizza oven right beside it, a small fridge further right. A red bottle left on the worktop — grey-blue with a touch of red, somehow just right.',
+      'The lights are on, a row of blue. Nothing much to do on a rainy day — just standing under the eave looking at it, and it keeps looking better 🌧️',
+    ],
+    image: '/videos/poster-rainy-walk-hero.webp',
+    imageAltZh: '下雨天的院子里，灰蓝色柜门的户外厨房，镜面背板映着木栅栏与天，烤炉旁放着一只红瓶子',
+    imageAltEn: 'Grey-blue outdoor kitchen in the rain, its mirror back panel reflecting the fence and sky, a red bottle beside the grill',
+    videos: [
+      {
+        src: '/videos/rainy-walk.mp4',
+        poster: '/videos/poster-rainy-walk.webp',
+        altZh: '镜头沿雨中户外厨房缓慢横移：烤炉、披萨炉、玻璃门小冰箱依次出现，镜面背板映着院子',
+        altEn: 'The camera pans slowly along the outdoor kitchen in the rain: grill, pizza oven and a glass-door fridge, with the yard reflected in the mirror back panel',
+        duration: 'PT6S',
+      },
+    ],
+    related: [
+      { href: '/news/rain-in-the-yard/', zh: '下雨了，它还在院子里站着', en: 'Rain in the yard' },
+      { href: '/products/', zh: '户外厨房产品', en: 'Outdoor kitchens' },
+    ],
+  },
+  {
     slug: 'rain-in-the-yard',
     date: '2026-12-26',
     tagZh: '工厂日常',
