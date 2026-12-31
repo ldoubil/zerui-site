@@ -699,14 +699,44 @@
     transition: opacity 0.2s, background 0.2s;
   }
 
-  .load-actions button.primary {
+  .load-actions button.primary,
+  .load-actions .load-quote {
     background: #1d1d1f;
     border-color: #1d1d1f;
     color: #ffffff;
     font-weight: 600;
   }
 
-  .load-actions button:hover {
+  .load-actions a {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border-radius: var(--r-pill);
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.2s;
+  }
+
+  .load-actions--share {
+    margin-top: 0;
+  }
+
+  .load-actions--share button,
+  .load-actions--share a {
+    padding: 9px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .load-actions button:hover,
+  .load-actions a:hover {
     opacity: 0.86;
   }
 

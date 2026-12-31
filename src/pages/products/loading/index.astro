@@ -109,6 +109,11 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
             <button type="button" class="primary" id="loadPlay" data-en="Play loading">播放装柜</button>
             <button type="button" id="loadRotate" data-en="Auto-rotate">自动旋转</button>
           </div>
+          <div class="load-actions load-actions--share">
+            <button type="button" id="loadShare" data-en="Copy link">复制链接</button>
+            <button type="button" id="loadExport" data-en="Export list">导出清单</button>
+            <a id="loadQuote" class="load-quote" href="#" data-en="Get a quote">按此方案询价</a>
+          </div>
 
           <p class="load-note" data-en="Packs by loaded volume, searching many placement and gap combinations. Overflow units are staged outside the container. Final loading is subject to packed dimensions and carrier weight limits.">
             按装载体积优先，自动搜索多种摆放与插空组合；未装下的型号陈列在柜外。实际以包装尺寸与船公司限重为准。
@@ -209,15 +214,15 @@ const count20 = (m: (typeof rangeModels)[number]) => packModel(m, containers[1])
 <script type="application/json" id="crate-data" set:html={JSON.stringify(crateModels)}></script>
 
 <script>
-  import { initLoading3D } from '../../../scripts/container-loading-3d.js';
-  function bootLoading3D() {
+  import { initLoadingUI } from '../../../scripts/container-loading-ui.js';
+  function bootLoadingUI() {
     var stage = document.getElementById('loadCanvas');
     if (!stage || stage.dataset.ready === '1') return;
     stage.dataset.ready = '1';
-    initLoading3D();
+    initLoadingUI();
   }
-  bootLoading3D();
-  document.addEventListener('astro:page-load', bootLoading3D);
+  bootLoadingUI();
+  document.addEventListener('astro:page-load', bootLoadingUI);
 </script>
 
 <script>
