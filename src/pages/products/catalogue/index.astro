@@ -55,6 +55,7 @@ const catalogueSchema = (lang: Lang) => {
           image: [`${ORIGIN}${family.image}`],
           sku: `ZERUI-${family.id.toUpperCase()}-${model.model}`,
           brand: { '@type': 'Brand', name: 'ZERUI' },
+          manufacturer: { '@id': ORGANIZATION_ID },
           offers: {
             '@type': 'Offer',
             url: abs('/products/configurator/', lang),

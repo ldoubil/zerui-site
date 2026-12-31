@@ -62,7 +62,7 @@ export const newsPosts: NewsPost[] = [
     metaDescZh:
       '中午太阳一出来就坐不住了：桌子搬到院子，切盘草莓、烤点肉串，狗子在脚边转来转去。记录 ZERUI 临沂工厂里一个松弛的午后。',
     metaDescEn:
-      'The sun came out at noon and nobody could stay inside: table out in the yard, strawberries cut, skewers on, the dog circling our feet. A slow afternoon at the ZERUI factory.',
+      'The sun came out at noon and nobody could stay inside: table into the yard, strawberries cut, skewers on the grill, the dog circling our feet.',
     summaryZh:
       '中午太阳一出来就坐不住了！桌子搬到院子，切盘草莓、烤点肉串，狗子在脚边转来转去，谁懂这种松弛感啊～',
     summaryEn:
