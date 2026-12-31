@@ -51,6 +51,52 @@ export interface NewsPost {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: 'rain-in-the-yard',
+    date: '2026-12-26',
+    tagZh: '工厂日常',
+    tagEn: 'Factory life',
+    titleZh: '下雨了，它还在院子里站着，灯还亮着🌧️',
+    titleEn: 'It rained this morning, and it just stood there in the yard with the lights on 🌧️',
+    metaTitleZh: '下雨天的院子：户外厨房还在淋雨，灯还亮着🌧️｜ZERUI 泽锐',
+    metaTitleEn: 'Rain in the Yard: The Outdoor Kitchen Still Standing | ZERUI News',
+    metaDescZh:
+      '早上到厂里天就在下雨，院子里的 KC30 还站在那儿，顶棚边上滴答滴答往下掉水珠，灯还亮着。下雨天的院子，安静得有点治愈。',
+    metaDescEn:
+      'It rained at the factory this morning: the KC30 outdoor kitchen stood in the yard, water dripping off the canopy, lights still on. A quiet, soothing rain.',
+    summaryZh:
+      '早上到厂里天就在下雨，院子里的 KC30 还站在那儿，顶棚边上滴答滴答往下掉水珠，灯还亮着。下雨天的院子，安静得有点治愈。',
+    summaryEn:
+      'It rained at the factory this morning: the KC30 outdoor kitchen stood in the yard, water dripping off the canopy, lights still on. A quiet, soothing rain.',
+    bodyZh: [
+      '早上到厂里，天就在下雨。路过院子，看到 KC30 还站在那儿，顶棚边上挂着一排水珠，滴答滴答往下掉。',
+      '地是湿的，顶棚是湿的，台面上也是湿的——但它看起来一点都不狼狈，反而比晴天更好看，不锈钢台面被雨一洗，亮得像新的。',
+      '里面灯还开着，蓝蓝的一排。雨在外面，灯在里面，画面安静得有点治愈。',
+      '下雨天也不用急着搬，院子里的东西，本来就该经得起院子里的天气🌧️',
+    ],
+    bodyEn: [
+      'Got to the factory this morning and it was already raining. Walking past the yard, there was KC30 still standing there, a row of drops hanging off the edge of the canopy, drip by drip.',
+      'The ground was wet, the canopy was wet, the worktop was wet — but it didn’t look the least bit sorry for itself. If anything it looked better than on a sunny day: the stainless worktop washed clean and bright.',
+      'The lights inside were still on, a little row of blue. Rain outside, light inside, quiet enough to feel soothing.',
+      'No need to rush it indoors on a rainy day. Things made for the garden should stand up to the garden’s weather 🌧️',
+    ],
+    image: '/videos/poster-rain-noon-hero.webp',
+    imageAltZh: '下雨天的院子里，黑色 KC30 户外厨房顶棚上挂着水珠，水从棚边滴落',
+    imageAltEn: 'Water dripping off the canopy of the black KC30 outdoor kitchen in the rain',
+    videos: [
+      {
+        src: '/videos/rain-noon.mp4',
+        poster: '/videos/poster-rain-noon.webp',
+        altZh: '雨中的 KC30 户外厨房，顶棚边缘不断滴水，柜内灯亮着，地面湿透',
+        altEn: 'The KC30 outdoor kitchen in the rain, water dripping from the canopy edge, interior lights on and wet paving below',
+        duration: 'PT1S',
+      },
+    ],
+    related: [
+      { href: '/news/stainless-steel-vs-aluminium/', zh: '为什么我们用不锈钢，不用铝', en: 'Why we use stainless steel, not aluminium' },
+      { href: '/products/', zh: '户外厨房产品', en: 'Outdoor kitchens' },
+    ],
+  },
+  {
     slug: 'mirror-noon',
     date: '2026-12-24',
     tagZh: '产品',
